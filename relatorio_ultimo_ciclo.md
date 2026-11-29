@@ -1,8 +1,8 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (28/11/2026)
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (29/11/2026)
 **Ciclos executados:** Diaria | **Novos editais:** 0 | **Retificações:** 0 | **Alertas (<= 7 dias):** 3
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (147 ms)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (133 ms)
 - **Base JSON Pública:** OK (67 editais publicados | 28 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
