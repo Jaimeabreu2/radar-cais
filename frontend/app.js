@@ -2974,40 +2974,46 @@ ${ed.parceiros_sugeridos}
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Mapa de Bolso CAIS — Top 5 Editais Prioritários (${hojeBR})</title>
         <style>
-          * { box-sizing: border-box; }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
           body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background: #DCE3EC;
+            background-color: #1B3B5C;
+            background-image:
+              radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.22), transparent 72%),
+              radial-gradient(ellipse 60% 40% at 85% 22%, rgba(96, 165, 250, 0.14), transparent 68%),
+              linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
+            background-attachment: fixed;
             color: #090D16;
             line-height: 1.58;
-            padding: 24px 16px 48px 16px;
+            padding: 24px 16px 52px 16px;
+            min-height: 100vh;
           }
-          .container { max-width: 920px; margin: 0 auto; }
+          .container { max-width: 960px; margin: 0 auto; }
           .topo-pagina {
-            background: linear-gradient(135deg, #071933 0%, #0B2545 100%);
+            background: linear-gradient(135deg, rgba(25, 102, 168, 0.96) 0%, rgba(36, 128, 198, 0.96) 52%, rgba(45, 146, 218, 0.96) 100%);
             color: #FFFFFF;
-            border: 1px solid #1E3A5F;
-            border-radius: 12px;
-            padding: 22px 24px;
+            border: 1px solid rgba(186, 230, 253, 0.48);
+            border-radius: 14px;
+            padding: 22px 26px;
             margin-bottom: 20px;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             gap: 16px;
             flex-wrap: wrap;
-            box-shadow: 0 6px 18px rgba(7, 25, 51, 0.22);
+            box-shadow: 0 10px 28px rgba(11, 37, 69, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24);
           }
           .eyebrow {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #38BDF8;
+            color: #FDE047;
             margin-bottom: 4px;
           }
-          h1 { margin: 0; font-size: 21px; line-height: 1.3; color: #FFFFFF; }
-          .sub { margin: 6px 0 0 0; font-size: 13.5px; color: #E2E8F0; max-width: 580px; }
+          h1 { margin: 0; font-size: 21px; line-height: 1.3; color: #FFFFFF; letter-spacing: -0.01em; }
+          .sub { margin: 5px 0 0 0; font-size: 13.5px; color: #E0F2FE; max-width: 580px; }
           .acoes-topo { display: flex; gap: 8px; flex-wrap: wrap; }
           .btn {
             font-family: inherit;
@@ -3017,21 +3023,28 @@ ${ed.parceiros_sugeridos}
             border-radius: 8px;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: all 0.15s ease;
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
           }
-          .btn-primario { background: #0284C7; color: #FFFFFF; border-color: #0369A1; }
-          .btn-primario:hover { background: #0369A1; }
-          .btn-claro { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.38); }
-          .btn-claro:hover { background: rgba(255,255,255,0.26); }
+          .btn-primario {
+            background: linear-gradient(180deg, #0B2545 0%, #07192E 100%);
+            color: #FFFFFF;
+            border-color: rgba(186, 230, 253, 0.48);
+            box-shadow: 0 4px 12px rgba(4, 15, 30, 0.34);
+          }
+          .btn-primario:hover { background: #0F3460; border-color: #7DD3FC; transform: translateY(-1px); }
+          .btn-claro { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(224,242,254,0.45); }
+          .btn-claro:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
 
           .box-mensagem-chefe {
-            background: #FFFFFF;
-            border: 1px solid #64748B;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.58);
             border-left: 5px solid #0B2545;
-            border-radius: 10px;
-            padding: 18px 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.10);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 24px -6px rgba(11, 37, 69, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
           }
           .topo-box-msg {
             display: flex;
@@ -3041,33 +3054,42 @@ ${ed.parceiros_sugeridos}
             flex-wrap: wrap;
             margin-bottom: 10px;
           }
-          .topo-box-msg h2 { margin: 0; font-size: 16px; color: #090D16; }
+          .topo-box-msg h2 { margin: 0; font-size: 16px; color: #0B2545; }
           .dica-msg { font-size: 12.5px; color: #334155; font-weight: 500; margin: 2px 0 0 0; }
           .area-msg {
             width: 100%;
-            min-height: 185px;
+            min-height: 175px;
             font-family: inherit;
             font-size: 13.5px;
             font-weight: 500;
-            line-height: 1.55;
+            line-height: 1.58;
             color: #090D16;
-            background: #F8FAFC;
-            border: 1.5px solid #64748B;
+            background: rgba(248, 251, 255, 0.88);
+            border: 1.5px solid rgba(100, 116, 139, 0.55);
             border-radius: 8px;
-            padding: 12px;
+            padding: 12px 14px;
             resize: vertical;
           }
           .area-msg:focus { outline: none; border-color: #0284C7; background: #FFFFFF; }
 
           .card-top5 {
-            background: #FFFFFF;
-            border: 1px solid #94A3B8;
-            border-top: 4px solid #0B2545;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.56);
+            border-top: 4px solid #0284C7;
             border-radius: 12px;
             padding: 20px 22px;
             margin-bottom: 18px;
-            box-shadow: 0 4px 14px rgba(11, 37, 69, 0.10);
+            box-shadow: 0 8px 24px -6px rgba(11, 37, 69, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
             page-break-inside: avoid;
+            break-inside: avoid;
+          }
+          .card-top5:hover {
+            background: rgba(255, 255, 255, 0.94);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px -6px rgba(11, 37, 69, 0.36);
           }
           .card-topo {
             display: flex;
