@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261202_ux_v19">
+  <link rel="stylesheet" href="style.css?v=20261202_ux_v20">
 </head>
 
 <body>
@@ -50,39 +50,50 @@
           <span id="textoStatus">Base Sincronizada</span>
         </div>
 
-        <!-- Botão Assistente Inteligente (abre sob demanda, sem poluir a tela inicial) -->
+        <!-- Botão Assistente Inteligente (destaque principal com estrela amarela) -->
         <button class="botao botao-copiloto-topo" id="btnAbrirCopilotoTopo" type="button"
           title="Abrir Assistente Inteligente para encontrar o edital ideal para sua ideia">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg class="estrela-ia-amarela" width="16" height="16" viewBox="0 0 24 24" fill="#FACC15" stroke="#FACC15" stroke-width="1.6"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
           </svg>
           <span>Assistente IA</span>
         </button>
 
-        <!-- Botão Relatório Executivo PDF -->
-        <button class="botao botao-secundario" id="btnRelatorioExecutivo"
-          title="Gerar relatório executivo formatado para reunião de diretoria (Impressão / PDF)">
+        <!-- Botão Mapa Top 5 com destaque executivo -->
+        <button class="botao botao-mapa-topo" id="btnMapaBolso" type="button"
+          title="Abrir tela limpa com os Top 5 editais mais compatíveis e mensagem pronta para a diretoria">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          <span>Mapa Top 5</span>
+        </button>
+
+        <!-- Botões utilitários discretos (PDF e CSV) -->
+        <button class="botao botao-secundario botao-utilitario-discreto" id="btnRelatorioExecutivo"
+          title="Gerar relatório executivo formatado para reunião de diretoria (Impressão / PDF)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
             <line x1="16" y1="13" x2="8" y2="13" />
             <line x1="16" y1="17" x2="8" y2="17" />
           </svg>
-          <span>Relatório PDF</span>
+          <span>PDF</span>
         </button>
 
-        <!-- Botão Baixar Planilha -->
-        <button class="botao botao-secundario" id="btnExportarCsv"
+        <button class="botao botao-secundario botao-utilitario-discreto" id="btnExportarCsv"
           title="Exportar pipeline completo em formato CSV compatível com Excel">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span>Exportar CSV</span>
+          <span>CSV</span>
         </button>
 
         <!-- Botão Principal de Varredura -->
@@ -98,47 +109,50 @@
     </div>
   </header>
 
-  <!-- PAINEL DE GOVERNANÇA E METODOLOGIA -->
+  <!-- PAINEL DE GOVERNANÇA E METODOLOGIA (INICIA ENCOLHIDO PARA TELA MAIS OBJETIVA) -->
   <section class="banner-didatico" id="bannerDidatico">
     <div class="container">
-      <div class="caixa-passo-a-passo">
+      <div class="caixa-passo-a-passo recolhida" id="caixaGuiaMetodologia">
         <div class="titulo-passos">
           <div class="titulo-passos-esquerda">
             <span class="indicador-secao">COMO FUNCIONA</span>
-            <strong>Triagem Inteligente em 20 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
+            <span class="resumo-guia-encolhido">Triagem em 20 Portais Oficiais • Semáforo e Critérios da Nota CAIS</span>
           </div>
           <div class="legenda-semaforo-topo">
-            <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO:
-              Priorizar</span>
-            <span class="semaforo-mini amarelo" title="Bom potencial, mas exige parceria ou avaliação de escopo">●
-              AVALIAR: Articular</span>
-            <span class="semaforo-mini vermelho" title="Prazo encerrando em até 7 dias">● URGENTE: &le; 7 dias</span>
-            <button class="btn-toggle-guia" id="btnToggleGuia" title="Exibir ou ocultar critérios de nota">
-              <span id="textoToggleGuia">Entender Nota</span>
-            </button>
-            <button class="btn-mapa-bolso" id="btnMapaBolso" type="button"
-              title="Abrir nova tela limpa com os Top 5 editais mais compatíveis, pontos fortes, escopo de submissão e mensagem pronta para apresentar à chefia">
-              <span>Mapa Top 5</span>
+            <button class="btn-toggle-guia" id="btnToggleGuia" type="button" aria-expanded="false"
+              title="Expandir legenda de cores e critérios de cálculo da Nota CAIS">
+              <span id="textoToggleGuia">▼ Expandir guia</span>
             </button>
           </div>
         </div>
-        <div class="grid-passos" id="gridPassos" style="display:none;">
-          <div class="card-passo">
-            <div class="numero-passo">01. Coleta Oficial Verificada</div>
-            <p>Monitoramento direto em <strong>20 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
-              EMBRAPII, CONFAP, MDIC, BNDES e Horizon Europe) com link original auditado.</p>
+
+        <div class="conteudo-guia-expandido" id="conteudoGuiaExpandido" style="display:none;">
+          <div class="linha-legenda-expandida">
+            <strong>Triagem Inteligente em 20 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
+            <div class="badges-semaforo-expandidos">
+              <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO: Priorizar</span>
+              <span class="semaforo-mini amarelo" title="Bom potencial, mas exige parceria ou avaliação de escopo">● AVALIAR: Articular</span>
+              <span class="semaforo-mini vermelho" title="Prazo encerrando em até 7 dias">● URGENTE: &le; 7 dias</span>
+            </div>
           </div>
-          <div class="card-passo">
-            <div class="numero-passo">02. Cálculo da Nota (0 a 10)</div>
-            <p>Média ponderada entre <strong>Aderência ao CAIS (40%)</strong>, <strong>Chance de Aprovação
-                (25%)</strong>, <strong>Atratividade Financeira (20%)</strong> e <strong>Facilidade Operacional
-                (15%)</strong>.</p>
-          </div>
-          <div class="card-passo">
-            <div class="numero-passo">03. Plano Prático por Edital</div>
-            <p>Clique em qualquer edital para ver <strong>o que é</strong>, <strong>quem pode participar</strong>,
-              <strong>qual projeto propor</strong> e <strong>quais parceiros convidar</strong>.
-            </p>
+          <div class="grid-passos" id="gridPassos" style="display:none;">
+            <div class="card-passo">
+              <div class="numero-passo">01. Coleta Oficial Verificada</div>
+              <p>Monitoramento direto em <strong>20 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
+                EMBRAPII, CONFAP, MDIC, BNDES e Horizon Europe) com link original auditado.</p>
+            </div>
+            <div class="card-passo">
+              <div class="numero-passo">02. Cálculo da Nota (0 a 10)</div>
+              <p>Média ponderada entre <strong>Aderência ao CAIS (40%)</strong>, <strong>Chance de Aprovação
+                  (25%)</strong>, <strong>Atratividade Financeira (20%)</strong> e <strong>Facilidade Operacional
+                  (15%)</strong>.</p>
+            </div>
+            <div class="card-passo">
+              <div class="numero-passo">03. Plano Prático por Edital</div>
+              <p>Clique em qualquer edital para ver <strong>o que é</strong>, <strong>quem pode participar</strong>,
+                <strong>qual projeto propor</strong> e <strong>quais parceiros convidar</strong>.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -341,17 +355,17 @@
       </div>
     </section>
 
-    <!-- PAINEL DE FILTROS -->
-    <section class="painel-filtros" id="painelFiltros" style="display:none;">
+    <!-- PAINEL DE FILTROS (INICIA ENCOLHIDO PARA TELA INICIAL MAIS OBJETIVA) -->
+    <section class="painel-filtros recolhido" id="painelFiltros" style="display:none;">
       <div class="cabecalho-painel-filtros">
-        <span class="titulo-painel-filtros">Busca e Filtros Rápidos</span>
-        <button type="button" class="btn-toggle-filtros" id="btnToggleFiltros" aria-expanded="true"
-          title="Encolher ou expandir a barra de filtros para deixar a tela ainda mais limpa">
-          <span id="textoToggleFiltros">▲ Encolher filtros</span>
+        <span class="titulo-painel-filtros">Busca e Filtros Rápidos <span class="dica-atalho-inline">(pressione <code>/</code> ou clique para filtrar)</span></span>
+        <button type="button" class="btn-toggle-filtros" id="btnToggleFiltros" aria-expanded="false"
+          title="Expandir ou encolher a barra de busca, atalhos e filtros">
+          <span id="textoToggleFiltros">▼ Mostrar filtros</span>
         </button>
       </div>
 
-      <div class="corpo-painel-filtros" id="corpoPainelFiltros">
+      <div class="corpo-painel-filtros" id="corpoPainelFiltros" style="display:none;">
         <div class="busca-amigavel">
           <span class="icone-lupa">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -839,7 +853,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261202_ux_v19"></script>
+  <script src="app.js?v=20261202_ux_v20"></script>
 </body>
 
 </html>

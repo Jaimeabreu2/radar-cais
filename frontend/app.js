@@ -272,13 +272,24 @@ document.addEventListener('DOMContentLoaded', () => {
     vincularKpiAtalho(cardKpiGo, 'go');
     vincularKpiAtalho(cardKpiUrgentes, 'urgente');
 
-    // Toggle do Guia Metodológico
+    // Toggle do Guia Metodológico ("Como Funciona" inicia encolhido e abre ao clicar)
+    const conteudoGuiaExpandido = document.getElementById('conteudoGuiaExpandido');
+    const caixaGuiaMetodologia = document.getElementById('caixaGuiaMetodologia');
     if (btnToggleGuia && gridPassos) {
       btnToggleGuia.addEventListener('click', () => {
-        const estaOculto = gridPassos.style.display === 'none';
+        const estaOculto = conteudoGuiaExpandido
+          ? conteudoGuiaExpandido.style.display === 'none'
+          : gridPassos.style.display === 'none';
+        if (conteudoGuiaExpandido) {
+          conteudoGuiaExpandido.style.display = estaOculto ? 'block' : 'none';
+        }
         gridPassos.style.display = estaOculto ? 'grid' : 'none';
+        if (caixaGuiaMetodologia) {
+          caixaGuiaMetodologia.classList.toggle('recolhida', !estaOculto);
+        }
+        btnToggleGuia.setAttribute('aria-expanded', estaOculto ? 'true' : 'false');
         if (textoToggleGuia) {
-          textoToggleGuia.textContent = estaOculto ? 'Ocultar Critérios' : 'Entender Nota';
+          textoToggleGuia.textContent = estaOculto ? '▲ Recolher guia' : '▼ Expandir guia';
         }
       });
     }
