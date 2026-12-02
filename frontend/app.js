@@ -2451,24 +2451,70 @@ ${ed.parceiros_sugeridos}
 
     const listaRelatorio = prioritarios.length > 0 ? prioritarios : editaisFiltrados;
 
+    // Identifica se o relatório reflete a carteira completa ou um recorte filtrado ativo
+    const filtrosAtivos = [];
+    if (filtroOrgao && filtroOrgao.value) filtrosAtivos.push(`Órgão: ${filtroOrgao.value}`);
+    if (filtroDecisao && filtroDecisao.value) filtrosAtivos.push(`Decisão: ${filtroDecisao.value}`);
+    if (filtroPrazo && filtroPrazo.value) filtrosAtivos.push(`Prazo: ${filtroPrazo.value}`);
+    if (filtroLaboratorio && filtroLaboratorio.value) filtrosAtivos.push(`Núcleo: ${filtroLaboratorio.value}`);
+    if (filtrarApenasNovos7d) filtrosAtivos.push('Novos (7d)');
+    if (filtrarApenasFavoritos) filtrosAtivos.push('Favoritos');
+    if (campoBusca && campoBusca.value.trim()) filtrosAtivos.push(`Busca: "${campoBusca.value.trim()}"`);
+    const rotuloRecorte = filtrosAtivos.length > 0
+      ? `Recorte filtrado: ${filtrosAtivos.join(' • ')}`
+      : 'Carteira completa de editais vigentes';
+
     const linhasHtml = listaRelatorio.map((ed, idx) => {
       const infoG = obterGestaoEdital(ed.id_edital);
       const etapaTxt = rotuloEtapaFunil(infoG.etapa || 'triagem');
       const liderTxt = infoG.responsavel ? ` • Líder: ${escapeHtml(infoG.responsavel)}` : '';
+      const dias = calcularDiasRestantes(ed.prazo_submissao);
+      const decUp = String(ed.decisao_recomendada || '').toUpperCase();
+      const isGo = decUp.includes('GO') && !decUp.includes('NO-GO');
+      const badgeDec = isGo
+        ? '<span class="pill-dec pill-go">● GO</span>'
+        : '<span class="pill-dec pill-av">● AVALIAR</span>';
+      const prazoExtra = (dias !== null && dias >= 0 && dias <= 7)
+        ? `<div class="tag-urgente-pdf">⚠️ ${dias === 0 ? 'Vence hoje' : `Faltam ${dias}d`}</div>`
+        : (dias !== null && dias > 7 ? `<div class="tag-dias-pdf">Em ${dias} dias</div>` : '');
+      const urlOficial = sanitizarUrlSegura(ed.link);
+      const urlRadar = obterLinkDiretoEdital(ed);
+      const linksLinha = urlOficial
+        ? `<div class="links-linha-pdf"><a href="${escapeHtml(urlOficial)}" target="_blank" rel="noopener noreferrer">Abrir edital oficial ↗</a> &nbsp;•&nbsp; <a href="${escapeHtml(urlRadar)}" target="_blank" rel="noopener noreferrer">Abrir no Radar CAIS</a></div>`
+        : '';
+
       return `
         <tr>
-          <td style="font-weight:700; color:#0B2545;">${idx + 1}. ${escapeHtml(ed.orgao)}</td>
-          <td>
-            <div style="font-weight:700; color:#0F172A; margin-bottom:4px;">${escapeHtml(ed.titulo)}</div>
-            <div style="font-size:11.5px; color:#334155; margin-bottom:4px;"><strong>Proposta Sugerida CAIS:</strong> ${escapeHtml(ed.ideia_projeto_cais || ed.resumo_objetivo)}</div>
-            <div style="font-size:11px; color:#475569;"><strong>Parceiros:</strong> ${escapeHtml(ed.parceiros_sugeridos || 'UECE / LDI')} &nbsp;|&nbsp; <strong>Status Interno:</strong> ${escapeHtml(etapaTxt)}${liderTxt}</div>
+          <td class="col-orgao">
+            <div class="orgao-num">${idx + 1}. ${escapeHtml(ed.orgao)}</div>
+            <div style="margin-top:6px;">${badgeDec}</div>
           </td>
-          <td style="font-family:monospace; font-weight:600; color:#0369A1;">${escapeHtml(ed.valor_financiado)}</td>
-          <td style="font-family:monospace; white-space:nowrap;">${escapeHtml(ed.prazo_submissao)}</td>
-          <td style="font-family:monospace; font-weight:700; text-align:center;">${Number(ed.score_ponderado || 0).toFixed(1)}/10</td>
+          <td class="col-detalhes">
+            <div class="titulo-ed-pdf">${escapeHtml(ed.titulo)}</div>
+            <div class="proposta-pdf"><strong>Proposta CAIS:</strong> ${escapeHtml(ed.ideia_projeto_cais || ed.resumo_objetivo)}</div>
+            <div class="meta-ed-pdf"><strong>Parceiros:</strong> ${escapeHtml(ed.parceiros_sugeridos || 'UECE / LDI')} &nbsp;|&nbsp; <strong>Etapa:</strong> ${escapeHtml(etapaTxt)}${liderTxt}</div>
+            ${linksLinha}
+          </td>
+          <td class="col-valor">${escapeHtml(ed.valor_financiado)}</td>
+          <td class="col-prazo">
+            <div class="prazo-txt-pdf">${escapeHtml(ed.prazo_submissao)}</div>
+            ${prazoExtra}
+          </td>
+          <td class="col-nota">
+            <span class="nota-pill-pdf">${Number(ed.score_ponderado || 0).toFixed(1)}</span>
+          </td>
         </tr>
       `;
     }).join('');
+
+    const textoPautaResumo = [
+      `Pauta Executiva Radar CAIS (${hojeBR}) — ${rotuloRecorte}`,
+      `Total listado: ${listaRelatorio.length} editais vigentes`,
+      '',
+      ...listaRelatorio.slice(0, 10).map((ed, i) =>
+        `${i + 1}. [${ed.orgao}] ${ed.titulo} — Nota ${Number(ed.score_ponderado || 0).toFixed(1)}/10 | Valor: ${ed.valor_financiado} | Prazo: ${ed.prazo_submissao} | Link: ${obterLinkDiretoEdital(ed)}`
+      )
+    ].join('\n');
 
     const janelaPrint = window.open('', '_blank');
     if (!janelaPrint) {
@@ -2483,58 +2529,209 @@ ${ed.parceiros_sugeridos}
         <meta charset="UTF-8">
         <title>Relatório Executivo de Editais e Fomento — Instituto CAIS (${hojeBR})</title>
         <style>
-          body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #0F172A; margin: 24px; line-height: 1.45; }
-          .cabecalho { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0B2545; padding-bottom: 12px; margin-bottom: 18px; }
-          .titulo { font-size: 20px; font-weight: 700; color: #0B2545; margin: 0; }
-          .subtitulo { font-size: 12.5px; color: #475569; margin: 4px 0 0 0; }
-          .meta { font-size: 12px; color: #334155; text-align: right; }
-          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-          .kpi-box { border: 1px solid #CBD5E1; border-top: 3px solid #0B2545; border-radius: 6px; padding: 10px 14px; background: #F8FAFC; }
-          .kpi-label { font-size: 10.5px; text-transform: uppercase; color: #475569; font-weight: 700; }
-          .kpi-val { font-size: 20px; font-weight: 700; color: #0F172A; margin-top: 2px; }
-          table { width: 100%; border-collapse: collapse; font-size: 12px; }
-          th { background: #0B2545; color: #FFFFFF; text-align: left; padding: 9px 10px; font-size: 11px; text-transform: uppercase; }
-          td { border-bottom: 1px solid #CBD5E1; padding: 10px; vertical-align: top; }
-          tr:nth-child(even) { background: #F8FAFC; }
-          .acoes-topo { margin-bottom: 16px; display: flex; justify-content: flex-end; gap: 10px; }
-          .btn-print { background: #0284C7; color: #FFF; border: none; padding: 8px 16px; border-radius: 5px; font-weight: 600; cursor: pointer; }
-          @media print { .acoes-topo { display: none; } body { margin: 10mm; } }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #090D16;
+            background: #DCE5F0;
+            margin: 0;
+            padding: 24px 16px 40px;
+            line-height: 1.5;
+          }
+          .folha {
+            max-width: 1140px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border: 1px solid #94A3B8;
+            border-radius: 10px;
+            padding: 26px 28px;
+            box-shadow: 0 12px 32px rgba(11, 37, 69, 0.14);
+          }
+          .acoes-topo {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+          .badge-recorte {
+            display: inline-block;
+            background: #E0F2FE;
+            color: #075985;
+            border: 1px solid #7DD3FC;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+          }
+          .botoes-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+          .btn-print {
+            background: #0B2545;
+            color: #FFFFFF;
+            border: 1px solid #0B2545;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .btn-print:hover { background: #0284C7; border-color: #0284C7; }
+          .btn-copiar-pauta {
+            background: #FFFFFF;
+            color: #0B2545;
+            border: 1px solid #64748B;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .btn-copiar-pauta:hover { background: #F1F5F9; border-color: #0B2545; }
+          .cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 3px solid #0B2545;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            gap: 14px;
+          }
+          .titulo { font-size: 21px; font-weight: 800; color: #0B2545; margin: 0; letter-spacing: -0.01em; }
+          .subtitulo { font-size: 12.5px; color: #334155; margin: 4px 0 0 0; font-weight: 500; }
+          .meta { font-size: 12px; color: #1E293B; text-align: right; line-height: 1.6; }
+          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+          .kpi-box {
+            border: 1px solid #94A3B8;
+            border-top: 4px solid #0B2545;
+            border-radius: 6px;
+            padding: 10px 14px;
+            background: #F1F5F9;
+          }
+          .kpi-label { font-size: 10.5px; text-transform: uppercase; color: #334155; font-weight: 800; letter-spacing: 0.04em; }
+          .kpi-val { font-size: 20px; font-weight: 800; color: #090D16; margin-top: 2px; }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            border: 1px solid #94A3B8;
+          }
+          thead th {
+            background: #0B2545;
+            color: #FFFFFF;
+            text-align: left;
+            padding: 11px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 2px solid #0284C7;
+          }
+          tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
+          tbody tr:nth-child(odd) { background: #FFFFFF; }
+          tbody tr:nth-child(even) { background: #EBF2FA; }
+          tbody tr:hover { background: #DBEAFE; }
+          td {
+            border-bottom: 1px solid #94A3B8;
+            border-right: 1px solid #CBD5E1;
+            padding: 11px 12px;
+            vertical-align: top;
+          }
+          td:last-child { border-right: none; }
+          .orgao-num { font-weight: 800; color: #0B2545; font-size: 12.5px; }
+          .pill-dec {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+          }
+          .pill-go { background: #D1FAE5; color: #064E3B; border: 1px solid #10B981; }
+          .pill-av { background: #FEF3C7; color: #78350F; border: 1px solid #F59E0B; }
+          .titulo-ed-pdf { font-weight: 800; color: #090D16; font-size: 13px; margin-bottom: 5px; line-height: 1.35; }
+          .proposta-pdf { font-size: 12px; color: #1E293B; margin-bottom: 5px; }
+          .meta-ed-pdf { font-size: 11.5px; color: #334155; }
+          .links-linha-pdf { margin-top: 6px; font-size: 11.5px; }
+          .links-linha-pdf a { color: #0369A1; font-weight: 700; text-decoration: none; }
+          .links-linha-pdf a:hover { text-decoration: underline; }
+          .col-valor { font-family: 'Consolas', monospace; font-weight: 700; color: #075985; font-size: 12px; }
+          .col-prazo { font-family: 'Consolas', monospace; white-space: nowrap; }
+          .prazo-txt-pdf { font-weight: 700; color: #090D16; }
+          .tag-urgente-pdf {
+            display: inline-block;
+            margin-top: 5px;
+            background: #FFE4E6;
+            color: #9F1239;
+            border: 1px solid #FB7185;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+          }
+          .tag-dias-pdf { margin-top: 4px; font-family: 'Segoe UI', sans-serif; font-size: 11px; color: #334155; font-weight: 600; }
+          .col-nota { text-align: center; vertical-align: middle; }
+          .nota-pill-pdf {
+            display: inline-block;
+            font-family: 'Consolas', monospace;
+            font-weight: 800;
+            font-size: 13px;
+            background: #0B2545;
+            color: #FFFFFF;
+            padding: 4px 9px;
+            border-radius: 6px;
+          }
+          @media print {
+            body { background: #FFFFFF; padding: 0; margin: 8mm; }
+            .folha { max-width: none; border: none; box-shadow: none; padding: 0; }
+            .acoes-topo { display: none; }
+            tbody tr:hover { background: inherit; }
+          }
         </style>
       </head>
       <body>
-        <div class="acoes-topo">
-          <button class="btn-print" id="btnImprimirRelatorio" type="button">Imprimir / Salvar como PDF</button>
-        </div>
-        <div class="cabecalho">
-          <div>
-            <h1 class="titulo">Radar CAIS — Pauta Executiva de Captação e Fomento em PD&amp;I</h1>
-            <p class="subtitulo">Instituto CAIS (Centro Ágil de Inovação e Saber) • Base Oficial Auditada</p>
+        <div class="folha">
+          <div class="acoes-topo">
+            <span class="badge-recorte">${escapeHtml(rotuloRecorte)}</span>
+            <div class="botoes-acoes">
+              <button class="btn-copiar-pauta" id="btnCopiarPautaRelatorio" type="button">📋 Copiar Pauta (Top 10)</button>
+              <button class="btn-print" id="btnImprimirRelatorio" type="button">🖨️ Imprimir / Salvar PDF</button>
+            </div>
           </div>
-          <div class="meta">
-            <div><strong>Data de Emissão:</strong> ${hojeBR}</div>
-            <div><strong>Oportunidades Qualificadas:</strong> ${listaRelatorio.length} vigentes</div>
+          <div class="cabecalho">
+            <div>
+              <h1 class="titulo">Radar CAIS — Pauta Executiva de Captação e Fomento em PD&amp;I</h1>
+              <p class="subtitulo">Instituto CAIS (Centro Ágil de Inovação e Saber) • Base Oficial Auditada (20 Portais)</p>
+            </div>
+            <div class="meta">
+              <div><strong>Data de Emissão:</strong> ${hojeBR}</div>
+              <div><strong>Oportunidades no Relatório:</strong> ${listaRelatorio.length} vigentes</div>
+            </div>
           </div>
+          <div class="kpis">
+            <div class="kpi-box"><div class="kpi-label">Total Mapeado</div><div class="kpi-val">${editais.length} editais</div></div>
+            <div class="kpi-box" style="border-top-color:#047857;"><div class="kpi-label">Recomendados (GO)</div><div class="kpi-val" style="color:#065F46;">${kpiGo.textContent} prioritários</div></div>
+            <div class="kpi-box" style="border-top-color:#BE123C;"><div class="kpi-label">Prazo Crítico (&le; 7d)</div><div class="kpi-val" style="color:#9F1239;">${kpiUrgentes.textContent} urgentes</div></div>
+            <div class="kpi-box" style="border-top-color:#0284C7;"><div class="kpi-label">Nota Média CAIS</div><div class="kpi-val">${kpiMediaScore.textContent}</div></div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:13%;">Órgão</th>
+                <th style="width:52%;">Chamada Pública &amp; Plano de Ação Sugerido para o CAIS</th>
+                <th style="width:16%;">Recurso / Teto</th>
+                <th style="width:11%;">Prazo</th>
+                <th style="width:8%; text-align:center;">Nota</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${linhasHtml}
+            </tbody>
+          </table>
         </div>
-        <div class="kpis">
-          <div class="kpi-box"><div class="kpi-label">Total Mapeado</div><div class="kpi-val">${editais.length} editais</div></div>
-          <div class="kpi-box"><div class="kpi-label">Recomendados (GO)</div><div class="kpi-val" style="color:#065F46;">${kpiGo.textContent} prioritários</div></div>
-          <div class="kpi-box"><div class="kpi-label">Prazo Crítico (&le; 7d)</div><div class="kpi-val" style="color:#9F1239;">${kpiUrgentes.textContent} urgentes</div></div>
-          <div class="kpi-box"><div class="kpi-label">Nota Média CAIS</div><div class="kpi-val">${kpiMediaScore.textContent}</div></div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th style="width:13%;">Órgão</th>
-              <th style="width:52%;">Chamada Pública &amp; Plano de Ação Sugerido para o CAIS</th>
-              <th style="width:16%;">Recurso / Teto</th>
-              <th style="width:11%;">Prazo</th>
-              <th style="width:8%;">Nota</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${linhasHtml}
-          </tbody>
-        </table>
       </body>
       </html>
     `);
@@ -2542,6 +2739,14 @@ ${ed.parceiros_sugeridos}
     const btnImprimirRel = janelaPrint.document.querySelector('#btnImprimirRelatorio');
     if (btnImprimirRel) {
       btnImprimirRel.addEventListener('click', () => janelaPrint.print());
+    }
+    const btnCopiarPauta = janelaPrint.document.querySelector('#btnCopiarPautaRelatorio');
+    if (btnCopiarPauta) {
+      btnCopiarPauta.addEventListener('click', () => {
+        copiarParaAreaDeTransferencia(textoPautaResumo, 'Pauta executiva copiada!');
+        btnCopiarPauta.textContent = '✅ Pauta copiada!';
+        setTimeout(() => { btnCopiarPauta.textContent = '📋 Copiar Pauta (Top 10)'; }, 2200);
+      });
     }
   }
 
