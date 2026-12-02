@@ -4697,3 +4697,147 @@ mark.grifo-busca {
     font-size: 11.5px;
   }
 }
+
+/* ==============================================================================
+   ATMOSFERA AZUL CAIS + FUNDO MAIS SUAVE + CARDS TRANSLÚCIDOS (~82%) + COMPACTO
+   ============================================================================== */
+body {
+  background-color: #1B3B5C;
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.20), transparent 72%),
+    radial-gradient(ellipse 60% 40% at 85% 22%, rgba(96, 165, 250, 0.12), transparent 68%),
+    linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
+}
+
+/* Cabeçalho principal na tonalidade Azul CAIS (azul bebê encorpado / cerúleo vivo) */
+.header-didatico {
+  background: linear-gradient(135deg, rgba(25, 102, 168, 0.95) 0%, rgba(36, 128, 198, 0.95) 52%, rgba(45, 146, 218, 0.95) 100%);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.42);
+  box-shadow: 0 6px 22px rgba(11, 37, 69, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.logo-icone {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(224, 242, 254, 0.48);
+}
+
+.logo-subtitulo {
+  color: #E0F2FE;
+}
+
+.tag-versao {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-color: rgba(224, 242, 254, 0.45);
+}
+
+.badge-status-conexao {
+  background: rgba(11, 37, 69, 0.28);
+  border-color: rgba(224, 242, 254, 0.35);
+  color: #F0F9FF;
+}
+
+.header-acoes .botao-utilitario-discreto {
+  background: rgba(11, 37, 69, 0.18) !important;
+  border-color: rgba(224, 242, 254, 0.30) !important;
+  color: #E0F2FE !important;
+}
+
+.header-acoes .botao-utilitario-discreto:hover {
+  background: rgba(11, 37, 69, 0.34) !important;
+  border-color: rgba(255, 255, 255, 0.60) !important;
+  color: #FFFFFF !important;
+}
+
+/* Cards e painéis translúcidos (~82% opacidade) para conforto visual sem branco estourado */
+.kpi-card,
+.painel-filtros,
+.caixa-passo-a-passo,
+.caixa-passo-a-passo.recolhida {
+  background: rgba(255, 255, 255, 0.84) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.cartao-edital {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 2px 6px rgba(11, 37, 69, 0.12),
+    0 10px 24px -6px rgba(11, 37, 69, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.cartao-edital:hover,
+.kpi-card:hover {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(186, 230, 253, 0.90);
+}
+
+.cartao-edital .pilares-card {
+  background: rgba(241, 247, 253, 0.78);
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+/* Selo discreto "✓ Visto" nos cartões já consultados nesta sessão */
+.badge-visto-hoje {
+  background: rgba(15, 23, 42, 0.08);
+  color: #475569;
+  border: 1px solid rgba(100, 116, 139, 0.30);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.cartao-edital.card-visto-hoje {
+  background: rgba(248, 251, 255, 0.76) !important;
+}
+
+/* Botão discreto de densidade + Modo Compacto */
+.btn-densidade-compacta {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(186, 230, 253, 0.35);
+  color: #E0F2FE;
+  font-family: var(--font-principal);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-densidade-compacta:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+}
+
+.btn-densidade-compacta.ativo {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+  color: #0B2545;
+}
+
+.grid-cartoes.densidade-compacta {
+  gap: 12px;
+}
+
+.grid-cartoes.densidade-compacta .corpo-card-minimal {
+  padding: 12px 14px 10px;
+}
+
+.grid-cartoes.densidade-compacta .resumo-curto-card {
+  display: none;
+}
+
+.grid-cartoes.densidade-compacta .pilares-card {
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+
+.grid-cartoes.densidade-compacta .rodape-acao-card {
+  padding: 8px 14px;
+}

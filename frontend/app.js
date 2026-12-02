@@ -165,19 +165,48 @@ document.addEventListener('DOMContentLoaded', () => {
       campoBusca.focus();
     });
 
-    // Atalho "/" para focar na busca rapidamente (expande filtros se estiverem recolhidos)
+    // Atalhos silenciosos de teclado fora de campos de texto:
+    // "/" busca | "A" Assistente IA | "T" Mapa Top 5
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== campoBusca && !fundoModal.classList.contains('aberto')) {
-        const tag = (document.activeElement && document.activeElement.tagName) || '';
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-          e.preventDefault();
-          if (corpoPainelFiltros && corpoPainelFiltros.style.display === 'none' && btnToggleFiltros) {
-            btnToggleFiltros.click();
-          }
-          campoBusca.focus();
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (fundoModal.classList.contains('aberto')) return;
+
+      if (e.key === '/' && document.activeElement !== campoBusca) {
+        e.preventDefault();
+        if (corpoPainelFiltros && corpoPainelFiltros.style.display === 'none' && btnToggleFiltros) {
+          btnToggleFiltros.click();
         }
+        campoBusca.focus();
+      } else if ((e.key === 'a' || e.key === 'A') && btnAbrirCopilotoTopo) {
+        e.preventDefault();
+        btnAbrirCopilotoTopo.click();
+      } else if ((e.key === 't' || e.key === 'T') && btnMapaBolso) {
+        e.preventDefault();
+        btnMapaBolso.click();
       }
     });
+
+    // Alternador discreto de densidade (Normal / Compacto)
+    const btnDensidadeCompacta = document.getElementById('btnDensidadeCompacta');
+    const CHAVE_DENSIDADE = 'radar_cais_densidade_compacta_v1';
+    if (btnDensidadeCompacta && gridCartoes) {
+      const aplicarDensidade = (compacto) => {
+        gridCartoes.classList.toggle('densidade-compacta', compacto);
+        btnDensidadeCompacta.classList.toggle('ativo', compacto);
+        btnDensidadeCompacta.setAttribute('aria-pressed', compacto ? 'true' : 'false');
+        btnDensidadeCompacta.innerHTML = compacto ? '<span>✓ Compacto</span>' : '<span>Compacto</span>';
+      };
+      if (localStorage.getItem(CHAVE_DENSIDADE) === '1') {
+        aplicarDensidade(true);
+      }
+      btnDensidadeCompacta.addEventListener('click', () => {
+        const proximo = !gridCartoes.classList.contains('densidade-compacta');
+        aplicarDensidade(proximo);
+        try { localStorage.setItem(CHAVE_DENSIDADE, proximo ? '1' : '0'); } catch (_) {}
+      });
+    }
 
     // Filtros dropdown padrão
     filtroDecisao.addEventListener('change', () => {
@@ -423,14 +452,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (!fundoModal.classList.contains('aberto')) return;
+      if (!fundoModal.classList.contains('aberto') || e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (e.key === 'Escape') {
         fecharModal();
-      } else if (e.key === 'ArrowLeft' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-        navegarEditalModal(-1);
-      } else if (e.key === 'ArrowRight' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-        navegarEditalModal(1);
+      } else if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+        if (e.key === 'ArrowLeft') {
+          navegarEditalModal(-1);
+        } else if (e.key === 'ArrowRight') {
+          navegarEditalModal(1);
+        } else if ((e.key === 'f' || e.key === 'F') && btnFavoritoModal) {
+          e.preventDefault();
+          btnFavoritoModal.click();
+        } else if ((e.key === 'c' || e.key === 'C') && btnCopiarLinkEdital) {
+          e.preventDefault();
+          btnCopiarLinkEdital.click();
+        }
       }
     });
 
@@ -1088,6 +1125,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const scoreNum = Number(ed.score_ponderado || 0);
       const pctNota = Math.min(100, Math.round(scoreNum * 10));
+      let vistoHoje = false;
+      try {
+        const vistosArr = JSON.parse(sessionStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
+        vistoHoje = Array.isArray(vistosArr) && vistosArr.includes(ed.id_edital);
+      } catch (_) {}
+      const badgeVisto = vistoHoje
+        ? '<span class="badge-tag badge-visto-hoje" title="Edital já aberto nesta sessão">✓ Visto</span>'
+        : '';
+      if (vistoHoje) card.classList.add('card-visto-hoje');
 
       card.innerHTML = `
         <div class="corpo-card-minimal">
@@ -1099,6 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${badgeUrgente}
               ${badgeRetificacao}
               ${badgeEtapaInterna}
+              ${badgeVisto}
             </div>
             <div class="nota-circulo nota-circulo-didatica" title="Nota Ponderada CAIS (${scoreNum.toFixed(1)} de 10)">
               <span>Nota ${scoreNum.toFixed(1)}/10</span>
@@ -1509,6 +1556,15 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   function abrirModal(ed, preservarAba = false) {
     editalSelecionado = ed;
+    // Marca silenciosamente o edital como "Visto" nesta sessão (evita abrir 2x na triagem)
+    try {
+      const vistosArr = JSON.parse(sessionStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
+      if (Array.isArray(vistosArr) && !vistosArr.includes(ed.id_edital)) {
+        vistosArr.push(ed.id_edital);
+        sessionStorage.setItem('radar_cais_vistos_sessao_v1', JSON.stringify(vistosArr.slice(-120)));
+        if (modoAtual === 'cards') renderizarCards();
+      }
+    } catch (_) {}
 
     const modalTitulo = document.getElementById('modalTitulo');
     const tagsModal = document.getElementById('tagsModal');
