@@ -246,6 +246,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Suporte a Deep Link (#edital=ID) ao mudar a URL
     window.addEventListener('hashchange', abrirEditalPorHashUrl);
 
+    // Botão discreto "Voltar ao topo" ao rolar a página
+    const btnVoltarTopo = document.getElementById('btnVoltarTopo');
+    if (btnVoltarTopo) {
+      window.addEventListener('scroll', () => {
+        btnVoltarTopo.classList.toggle('visivel', window.scrollY > 480);
+      }, { passive: true });
+      btnVoltarTopo.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
     // Clique e Teclado (Enter/Espaço) nos KPIs Superiores para Filtragem Rápida
     const vincularKpiAtalho = (el, tipo) => {
       if (!el) return;

@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#091D36">
+  <meta name="description" content="Radar CAIS — Plataforma de inteligência e monitoramento diário de 20 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radar CAIS — Inteligência de Editais e Fomento em PD&amp;I">
+  <meta property="og:description" content="Monitoramento diário de 20 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -15,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126_petro_collab_v14">
+  <link rel="stylesheet" href="style.css?v=20261202_ui_polish_v18">
 </head>
 
 <body>
@@ -120,8 +125,8 @@
         <div class="grid-passos" id="gridPassos" style="display:none;">
           <div class="card-passo">
             <div class="numero-passo">01. Coleta Oficial Verificada</div>
-            <p>Monitoramento direto em <strong>19 fontes</strong> (FINEP, CNPq, FUNCAP, ETICE, EMBRAPII, CONFAP, MDIC,
-              BNDES e Horizon Europe) com link original auditado.</p>
+            <p>Monitoramento direto em <strong>20 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
+              EMBRAPII, CONFAP, MDIC, BNDES e Horizon Europe) com link original auditado.</p>
           </div>
           <div class="card-passo">
             <div class="numero-passo">02. Cálculo da Nota (0 a 10)</div>
@@ -217,7 +222,7 @@
           <button class="botao botao-primario botao-gigante" id="btnIniciarVarreduraCentral">
             <span>Executar Varredura nos Portais Oficiais</span>
           </button>
-          <div class="texto-dica-botao">Inspeção concorrente em 19 fontes nacionais e internacionais de PD&amp;I.</div>
+          <div class="texto-dica-botao">Inspeção concorrente em 20 fontes nacionais e internacionais de PD&amp;I.</div>
         </div>
 
         <div class="portais-mapeados-lista">
@@ -814,6 +819,9 @@
     </div>
   </div>
 
+  <!-- BOTÃO DISCRETO VOLTAR AO TOPO (APARECE APENAS AO ROLAR) -->
+  <button type="button" class="btn-voltar-topo" id="btnVoltarTopo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
   <!-- TOAST DE NOTIFICAÇÃO -->
   <div class="container-toasts" id="containerToasts"></div>
 
@@ -831,7 +839,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261126_csp_fix_v17"></script>
+  <script src="app.js?v=20261202_ai_ml_v18"></script>
 </body>
 
 </html>

@@ -4327,3 +4327,130 @@ mark.grifo-busca {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==============================================================================
+   ACABAMENTO SUTIL: CONTRASTE LEVE DE BORDAS, CONFORTO DE LEITURA E PROFUNDIDADE
+   ============================================================================== */
+:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+/* Hierarquia mais calma nos botões utilitários do topo */
+.header-acoes .botao-secundario {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.30);
+  color: #E2E8F0;
+}
+
+.header-acoes .botao-secundario:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(186, 230, 253, 0.55);
+  color: #FFFFFF;
+}
+
+/* Realce sutil de borda, profundidade viva e leitura confortável nos cartões e KPIs */
+.kpi-card,
+.cartao-edital,
+.painel-filtros,
+.caixa-passo-a-passo {
+  border-color: rgba(148, 163, 184, 0.42);
+  transition: transform 0.22s var(--ease-premium), box-shadow 0.22s var(--ease-premium), border-color 0.22s var(--ease-premium);
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: var(--sombra-hover);
+}
+
+.cartao-edital {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%);
+  box-shadow:
+    0 1px 2px rgba(7, 22, 44, 0.08),
+    0 8px 20px -6px rgba(7, 22, 44, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.cartao-edital:hover {
+  transform: translateY(-3px);
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow:
+    0 4px 10px -2px rgba(7, 22, 44, 0.16),
+    0 18px 34px -8px rgba(7, 22, 44, 0.34),
+    0 0 0 1px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.cartao-edital .resumo-edital,
+.modal-bloco-texto,
+.card-passo p {
+  line-height: 1.58;
+  color: #1E293B;
+}
+
+.tabela-editais tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.tabela-editais tbody tr:hover {
+  background-color: #F0F9FF;
+}
+
+/* Botão flutuante discreto Voltar ao Topo */
+.btn-voltar-topo {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 95;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(11, 37, 69, 0.92);
+  color: #F8FAFC;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(2, 8, 18, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-premium), background-color 0.15s ease;
+}
+
+.btn-voltar-topo.visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.btn-voltar-topo:hover {
+  background: #0284C7;
+  border-color: #7DD3FC;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .btn-voltar-topo {
+    right: 14px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
