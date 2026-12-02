@@ -3069,13 +3069,172 @@ ${ed.parceiros_sugeridos}
     bolsa: ['bolsas', 'mestrado', 'doutorado', 'fixacao', 'pesquisadores', 'funcap', 'cnpq', 'capes', 'profix'],
     bolsas: ['bolsa', 'mestrado', 'doutorado', 'fixacao', 'pesquisadores', 'funcap', 'cnpq', 'capes'],
     uece: ['universidade', 'ict', 'doutores', 'bolsas', 'pesquisa', 'academica', 'funcap'],
+    ict: ['icts', 'universidade', 'uece', 'pesquisa', 'laboratorio', 'doutores', 'funcap', 'finep'],
+    icts: ['ict', 'universidade', 'uece', 'pesquisa', 'laboratorio'],
     empresa: ['industria', 'industrial', 'startup', 'startups', 'embrapii', 'subvencao', 'mover', 'sebrae', 'parceria'],
     industria: ['empresa', 'industrial', 'embrapii', 'mover', 'senai', 'bndes', 'subvencao'],
-    startup: ['startups', 'sebrae', 'centelha', 'catalisa', 'spin', 'inovacao', 'subvencao'],
+    startup: ['startups', 'sebrae', 'centelha', 'catalisa', 'spin', 'inovacao', 'subvencao', 'fip'],
     nuvem: ['cloud', 'ciberseguranca', 'redes', 'etice', 'governo', 'digital', 'software'],
-    energia: ['energetica', 'hidrogenio', 'clima', 'sustentabilidade', 'renovavel', 'descarbonizacao', 'florestal'],
+    energia: ['energetica', 'hidrogenio', 'clima', 'sustentabilidade', 'renovavel', 'descarbonizacao', 'florestal', 'petrobras', 'biorrefino'],
+    petrobras: ['anp', 'cenpes', 'energia', 'biorrefino', 'hidrogenio', 'conexoes', 'inspiracao'],
+    saude: ['sus', 'clinica', 'ceis', 'ensaios', 'biotecnologia', 'vida', 'hospital', 'digital'],
+    sus: ['saude', 'clinica', 'ceis', 'ensaios', 'finep', 'ict'],
+    agro: ['agricultura', 'familiar', 'semiarido', 'cooperativas', 'irrigacao', 'biomassa', 'alimentos'],
+    defesa: ['aeroespacial', 'seguranca', 'ciberseguranca', 'soberania', 'autonomia'],
+    governo: ['govtech', 'publico', 'publica', 'etice', 'funcap', 'ceara', 'estado'],
+    finep: ['fndct', 'subvencao', 'cooperamais', 'proinfra', 'reembolsavel'],
     rapido: ['continuo', 'fluxo', 'credenciamento', 'simplificado', 'embrapii', 'etice']
   };
+
+  function extrairValorEmReais(textoValor) {
+    const t = normalizarTextoRag(textoValor || '');
+    if (!t) return 0;
+    const matches = [...String(textoValor || '').matchAll(/(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(bilh[õo]es|bilh[ãa]o|bi|milh[õo]es|milh[ãa]o|mi|mil)?/gi)];
+    let maior = 0;
+    for (const m of matches) {
+      let numStr = m[1];
+      if (numStr.includes('.') && numStr.includes(',')) {
+        numStr = numStr.replace(/\./g, '').replace(',', '.');
+      } else if (numStr.includes(',')) {
+        numStr = numStr.replace(',', '.');
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(numStr)) {
+        numStr = numStr.replace(/\./g, '');
+      }
+      let val = parseFloat(numStr);
+      if (Number.isNaN(val)) continue;
+      const mult = (m[2] || '').toLowerCase();
+      if (mult.startsWith('bi')) val *= 1e9;
+      else if (mult.startsWith('mi')) val *= 1e6;
+      else if (mult === 'mil') val *= 1e3;
+      if (val >= 1000 && val > maior) maior = val;
+    }
+    return maior;
+  }
+
+  function extrairRestricoesConsultaRag(consulta) {
+    const norm = normalizarTextoRag(consulta);
+    const restricoes = {
+      valorMinimoReais: 0,
+      prazoMaximoDias: null,
+      orgaoAlvo: '',
+      apenasIct: false,
+      etiquetas: []
+    };
+
+    // Detecta piso financeiro (ex.: "acima de 50 milhões", "mais de 10 mi", "100 milhões")
+    const mVal = String(consulta || '').match(/(?:acima de|mais de|maior que|minimo de|mínimo de|>=?|a partir de)?\s*(?:r\$\s*)?(\d+(?:[.,]\d+)?)\s*(bilh[õo]es|bilh[ãa]o|bi|milh[õo]es|milh[ãa]o|mi|mil)\b/i);
+    if (mVal) {
+      let n = parseFloat(mVal[1].replace(',', '.'));
+      const u = mVal[2].toLowerCase();
+      if (u.startsWith('bi')) n *= 1e9;
+      else if (u.startsWith('mi')) n *= 1e6;
+      else if (u === 'mil') n *= 1e3;
+      if (!Number.isNaN(n) && n > 0) {
+        restricoes.valorMinimoReais = n;
+        const rot = n >= 1e6 ? `R$ ${Math.round(n / 1e6)}M` : `R$ ${Math.round(n / 1e3)} mil`;
+        restricoes.etiquetas.push(`≥ ${rot}`);
+      }
+    }
+
+    // Detecta janela de prazo (ex.: "próximos 15 dias", "até 30 dias", "esta semana", "urgentes")
+    const mDias = norm.match(/(?:proximos?|ate|em|nos proximos?|menos de)\s+(\d{1,3})\s+dias?/);
+    if (mDias) {
+      const d = parseInt(mDias[1], 10);
+      if (d > 0 && d <= 365) {
+        restricoes.prazoMaximoDias = d;
+        restricoes.etiquetas.push(`≤ ${d} dias`);
+      }
+    } else if (norm.includes('esta semana') || norm.includes('essa semana') || norm.includes('urgente') || norm.includes('vencendo')) {
+      restricoes.prazoMaximoDias = 10;
+      restricoes.etiquetas.push('≤ 10 dias');
+    } else if (norm.includes('este mes') || norm.includes('esse mes')) {
+      restricoes.prazoMaximoDias = 30;
+      restricoes.etiquetas.push('≤ 30 dias');
+    }
+
+    // Detecta órgão citado diretamente na pergunta
+    const orgaosMap = [
+      ['petrobras', 'Petrobras'], ['finep', 'FINEP'], ['cnpq', 'CNPq'],
+      ['funcap', 'FUNCAP'], ['embrapii', 'EMBRAPII'], ['capes', 'CAPES'],
+      ['etice', 'ETICE'], ['horizon', 'Horizon Europe'], ['bndes', 'BNDES'],
+      ['senai', 'SENAI'], ['sebrae', 'SEBRAE'], ['confap', 'CONFAP']
+    ];
+    for (const [chave, nome] of orgaosMap) {
+      if (new RegExp(`\\b${chave}\\b`).test(norm)) {
+        restricoes.orgaoAlvo = nome;
+        restricoes.etiquetas.push(nome);
+        break;
+      }
+    }
+
+    if (/\b(so ict|apenas ict|exclusivo ict|para ict|para icts)\b/.test(norm)) {
+      restricoes.apenasIct = true;
+      restricoes.etiquetas.push('Foco ICT');
+    }
+
+    return restricoes;
+  }
+
+  /**
+   * Aprendizado Online (Rocchio / Relevance Feedback):
+   * Constrói dinamicamente o vetor de preferências reais da equipe CAIS a partir de Favoritos e Kanban.
+   */
+  function construirPerfilAprendizadoEquipe() {
+    if (!indiceVetorialRag || typeof gestaoInterna === 'undefined' || !gestaoInterna) return { ativo: false, totalSinais: 0 };
+    const pesoPos = {};
+    const pesoNeg = {};
+    let totalPos = 0;
+    let totalNeg = 0;
+
+    indiceVetorialRag.vetoresDocs.forEach(doc => {
+      const g = gestaoInterna[doc.id];
+      if (!g) return;
+      let w = 0;
+      const st = String(g.status || '').toLowerCase();
+      if (g.favorito) w += 1.0;
+      if (st.includes('analise') || st.includes('análise')) w += 0.7;
+      else if (st.includes('redigindo') || st.includes('redacao') || st.includes('proposta')) w += 1.2;
+      else if (st.includes('submetido') || st.includes('aprovado')) w += 1.5;
+      else if (st.includes('descartado') || st.includes('no-go')) w -= 1.0;
+
+      if (w > 0) {
+        totalPos += 1;
+        Object.keys(doc.vec).forEach(t => {
+          pesoPos[t] = (pesoPos[t] || 0) + (doc.vec[t] * w);
+        });
+      } else if (w < 0) {
+        totalNeg += 1;
+        Object.keys(doc.vec).forEach(t => {
+          pesoNeg[t] = (pesoNeg[t] || 0) + (doc.vec[t] * Math.abs(w));
+        });
+      }
+    });
+
+    const calcNorma = (vec) => Math.sqrt(Object.values(vec).reduce((acc, v) => acc + v * v, 0)) || 0;
+    const normaPos = calcNorma(pesoPos);
+    const normaNeg = calcNorma(pesoNeg);
+    return {
+      ativo: (totalPos + totalNeg) > 0,
+      totalSinais: totalPos + totalNeg,
+      perfilPositivo: pesoPos,
+      normaPos,
+      perfilNegativo: pesoNeg,
+      normaNeg
+    };
+  }
+
+  function calcularAjusteAprendizadoEquipe(ed, perfilEquipe) {
+    if (!perfilEquipe || !perfilEquipe.ativo || !indiceVetorialRag || !ed) return 0;
+    const doc = indiceVetorialRag.vetoresDocs.find(d => d.id === ed.id_edital);
+    if (!doc) return 0;
+    const simPos = perfilEquipe.normaPos > 0
+      ? calcularSimilaridadeCossenoVetores(doc.vec, doc.norma, perfilEquipe.perfilPositivo, perfilEquipe.normaPos)
+      : 0;
+    const simNeg = perfilEquipe.normaNeg > 0
+      ? calcularSimilaridadeCossenoVetores(doc.vec, doc.norma, perfilEquipe.perfilNegativo, perfilEquipe.normaNeg)
+      : 0;
+    return Math.max(-5, Math.min(6, Math.round((simPos * 9) - (simNeg * 7))));
+  }
 
   function normalizarTextoRag(texto) {
     return String(texto || '')
@@ -3159,6 +3318,8 @@ ${ed.parceiros_sugeridos}
     const eficienciaEsforco = Math.max(2, 10 - complexidade);
     const bonusSemContrapartida = semContrapartida ? 4 : 0;
     const bonusRegional = (orgaoUp.includes('FUNCAP') || orgaoUp.includes('ETICE') || orgaoUp.includes('BNB')) ? 4 : 0;
+    const perfilEquipe = construirPerfilAprendizadoEquipe();
+    const ajusteEquipe = calcularAjusteAprendizadoEquipe(ed, perfilEquipe);
 
     const scoreRoiBruto =
       (aderencia * 3.6) +
@@ -3166,11 +3327,23 @@ ${ed.parceiros_sugeridos}
       (financeira * 1.7) +
       (eficienciaEsforco * 1.5) +
       bonusSemContrapartida +
-      bonusRegional -
+      bonusRegional +
+      ajusteEquipe -
       penalidadePrazo;
 
     const indiceRoi = isEncerrado ? 0 : Math.min(99, Math.max(45, Math.round(scoreRoiBruto)));
-    const probConversao = isEncerrado ? 0 : Math.min(95, Math.max(35, Math.round((chance * 6.5) + (aderencia * 2.5) + bonusRegional - (penalidadePrazo * 0.6))));
+    const probConversao = isEncerrado ? 0 : Math.min(95, Math.max(35, Math.round((chance * 6.5) + (aderencia * 2.5) + bonusRegional + (ajusteEquipe * 0.8) - (penalidadePrazo * 0.6))));
+
+    // Explicabilidade (XAI): até 3 micro-fatores objetivos que explicam a predição
+    const fatoresXai = [];
+    if (aderencia >= 8.5) fatoresXai.push({ texto: '+Alta aderência CAIS', tipo: 'pos' });
+    if (semContrapartida) fatoresXai.push({ texto: '+Sem contrapartida', tipo: 'pos' });
+    if (bonusRegional > 0) fatoresXai.push({ texto: '+Foco Regional CE', tipo: 'pos' });
+    if (ajusteEquipe >= 2) fatoresXai.push({ texto: `+Alinhado às escolhas da equipe (+${ajusteEquipe})`, tipo: 'pos' });
+    if (statusGargalo === 'critico') fatoresXai.push({ texto: '-Prazo apertado', tipo: 'neg' });
+    else if (statusGargalo === 'atencao') fatoresXai.push({ texto: '•Iniciar articulação já', tipo: 'neu' });
+    if (complexidade >= 6) fatoresXai.push({ texto: '-Alta complexidade', tipo: 'neg' });
+    if (ajusteEquipe <= -2) fatoresXai.push({ texto: '-Perfil próximo a descartados', tipo: 'neg' });
 
     const explicacaoCurta = `Predição ML: ROI do esforço ${indiceRoi}% | Chance estimada ${probConversao}% | Tempo médio de preparo documental: ~${diasPreparo} dias.`;
 
@@ -3183,12 +3356,14 @@ ${ed.parceiros_sugeridos}
       indiceRoi,
       probConversao,
       semContrapartida,
+      ajusteEquipe,
+      fatoresXai: fatoresXai.slice(0, 3),
       explicacaoCurta
     };
   }
 
   /**
-   * Constrói o índice vetorial TF-IDF sobre todos os editais para busca RAG e clustering por similaridade de cosseno.
+   * Constrói o índice híbrido BM25 + Vetorial TF-IDF sobre todos os editais para busca RAG e clustering.
    */
   function construirIndiceVetorialRag() {
     if (!editais || editais.length === 0) {
@@ -3199,6 +3374,7 @@ ${ed.parceiros_sugeridos}
     const docsTokens = [];
     const df = {};
     const N = editais.length;
+    let somaComprimentos = 0;
 
     editais.forEach(ed => {
       const lab = obterLaboratorioCais(ed);
@@ -3217,6 +3393,7 @@ ${ed.parceiros_sugeridos}
       ].join(' ');
 
       const tokens = tokenizarRag(textoPonderado, false);
+      somaComprimentos += tokens.length;
       docsTokens.push({ id: ed.id_edital, ed, tokens });
 
       const unicos = new Set(tokens);
@@ -3225,9 +3402,12 @@ ${ed.parceiros_sugeridos}
       });
     });
 
+    const avgDocLen = somaComprimentos / Math.max(1, N);
     const idf = {};
+    const idfBm25 = {};
     Object.keys(df).forEach(t => {
       idf[t] = Math.log(1 + (N / (1 + df[t])));
+      idfBm25[t] = Math.log(((N - df[t] + 0.5) / (df[t] + 0.5)) + 1);
     });
 
     const vetoresDocs = docsTokens.map(doc => {
@@ -3245,12 +3425,31 @@ ${ed.parceiros_sugeridos}
       return {
         id: doc.id,
         ed: doc.ed,
+        tf,
+        docLen: doc.tokens.length || 1,
         vec,
         norma: Math.sqrt(normaSq) || 1
       };
     });
 
-    indiceVetorialRag = { idf, vetoresDocs };
+    indiceVetorialRag = { idf, idfBm25, avgDocLen, vetoresDocs };
+  }
+
+  function calcularScoreBm25(tokensConsulta, doc) {
+    if (!indiceVetorialRag || !doc || !doc.tf) return 0;
+    const k1 = 1.5;
+    const b = 0.75;
+    const avgLen = indiceVetorialRag.avgDocLen || 1;
+    let score = 0;
+    const unicosQ = new Set(tokensConsulta);
+    unicosQ.forEach(t => {
+      const freq = doc.tf[t] || 0;
+      if (freq > 0) {
+        const idf = indiceVetorialRag.idfBm25[t] || 0.8;
+        score += idf * ((freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (doc.docLen / avgLen))));
+      }
+    });
+    return score;
   }
 
   function calcularSimilaridadeCossenoVetores(vecA, normaA, vecB, normaB) {
@@ -3412,6 +3611,12 @@ ${ed.parceiros_sugeridos}
          </div>`
       : '';
 
+    const fatoresXaiHtml = (ml.fatoresXai && ml.fatoresXai.length > 0)
+      ? `<div class="lista-fatores-xai" aria-label="Fatores da predição">
+           ${ml.fatoresXai.map(f => `<span class="tag-xai tag-xai-${f.tipo}">${escapeHtml(f.texto)}</span>`).join('')}
+         </div>`
+      : '';
+
     boxPredicaoMlModal.innerHTML = `
       <div class="cabecalho-predicao-modal">
         <span class="tag-modulo-ia tag-ml">⏱️ PLANEJAMENTO PRÁTICO DE SUBMISSÃO</span>
@@ -3430,6 +3635,7 @@ ${ed.parceiros_sugeridos}
           <strong class="valor-metrica-ml">${escapeHtml(ml.rotuloJanela)}</strong>
         </div>
       </div>
+      ${fatoresXaiHtml}
       ${similaresHtml}
     `;
 
@@ -3476,7 +3682,8 @@ ${ed.parceiros_sugeridos}
     });
     const normaQ = Math.sqrt(normaQSq) || 1;
 
-    // Intenções semânticas detectadas na pergunta
+    // Intenções semânticas + restrições estruturadas (valor, prazo, órgão, ICT) detectadas na pergunta
+    const restricoes = extrairRestricoesConsultaRag(consulta);
     const pedeSemContrapartida = normConsulta.includes('sem contrapartida') || normConsulta.includes('fundo perdido') || normConsulta.includes('100') || normConsulta.includes('nao reembolsavel');
     const pedeBolsa = normConsulta.includes('bolsa') || normConsulta.includes('doutor') || normConsulta.includes('mestrado') || normConsulta.includes('uece') || normConsulta.includes('fixacao');
     const pedeEmpresa = normConsulta.includes('empresa') || normConsulta.includes('industria') || normConsulta.includes('startup') || normConsulta.includes('parceria');
@@ -3490,6 +3697,8 @@ ${ed.parceiros_sugeridos}
       if (isEncerrado) return; // RAG foca nos editais vigentes para ação prática
 
       const simCosseno = calcularSimilaridadeCossenoVetores(vecQ, normaQ, doc.vec, doc.norma);
+      const bm25Raw = calcularScoreBm25(tokensConsulta, doc);
+      const bm25Norm = Math.min(1, bm25Raw / 12);
       const ml = calcularPredicaoMlEdital(ed);
       const textoDocNorm = normalizarTextoRag(`${ed.orgao} ${ed.titulo} ${ed.valor_financiado} ${ed.contrapartida} ${ed.publico_elegivel} ${ed.ideia_projeto_cais}`);
 
@@ -3499,13 +3708,35 @@ ${ed.parceiros_sugeridos}
       if (pedeEmpresa && (textoDocNorm.includes('empresa') || textoDocNorm.includes('industria') || textoDocNorm.includes('startup') || textoDocNorm.includes('embrapii'))) boostIntencao += 0.22;
       if (pedeRapidoRoi) boostIntencao += (ml.indiceRoi / 400);
 
-      const scoreCombinado = (simCosseno * 0.68) + boostIntencao + ((Number(ed.score_ponderado) || 7) * 0.025) + (ml.indiceRoi * 0.0015);
-      const pctMatch = Math.min(99, Math.max(68, Math.round(58 + (simCosseno * 175) + (boostIntencao * 85))));
+      // Restrições naturais (valor mínimo, prazo máximo, órgão, foco ICT)
+      if (restricoes.valorMinimoReais > 0) {
+        const valEd = extrairValorEmReais(ed.valor_financiado);
+        if (valEd >= restricoes.valorMinimoReais) boostIntencao += 0.45;
+        else if (valEd > 0) boostIntencao -= 0.35;
+      }
+      if (restricoes.prazoMaximoDias !== null) {
+        if (dias !== null && dias >= 0 && dias <= restricoes.prazoMaximoDias) boostIntencao += 0.50;
+        else boostIntencao -= 0.40;
+      }
+      if (restricoes.orgaoAlvo) {
+        const bateOrgao = restricoes.orgaoAlvo === 'Petrobras'
+          ? editalEnvolvePetrobras(ed)
+          : String(ed.orgao || '').toLowerCase().includes(restricoes.orgaoAlvo.toLowerCase());
+        boostIntencao += bateOrgao ? 0.45 : -0.25;
+      }
+      if (restricoes.apenasIct) {
+        if (textoDocNorm.includes('ict') || textoDocNorm.includes('universidade')) boostIntencao += 0.25;
+      }
+
+      const relevanciaHibrida = (bm25Norm * 0.42) + (simCosseno * 0.38);
+      const scoreCombinado = relevanciaHibrida + boostIntencao + ((Number(ed.score_ponderado) || 7) * 0.025) + (ml.indiceRoi * 0.0018);
+      const pctMatch = Math.min(99, Math.max(68, Math.round(58 + (relevanciaHibrida * 135) + (Math.max(0, boostIntencao) * 45))));
 
       ranqueados.push({
         ed,
         ml,
         simCosseno,
+        bm25Norm,
         scoreCombinado,
         pctMatch,
         lab: obterLaboratorioCais(ed)
@@ -3525,12 +3756,16 @@ ${ed.parceiros_sugeridos}
     const tituloPrimeiro = String(primeiro.ed.titulo || '').toLowerCase().startsWith(String(primeiro.ed.orgao || '').toLowerCase())
       ? primeiro.ed.titulo
       : `${primeiro.ed.orgao} — ${primeiro.ed.titulo}`;
+    const pillFiltrosEntendidos = restricoes.etiquetas.length > 0
+      ? `<span class="pill-rag-meta">🎯 ${escapeHtml(restricoes.etiquetas.join(' • '))}</span>`
+      : '';
 
     // Resumo em 1 linha direta + etiquetas curtas (sem paredão de texto)
     let sinteseRagHtml = `
       <div class="parecer-rag-linha">
         <span><strong>💡 Melhor opção hoje:</strong> ${escapeHtml(truncarTexto(tituloPrimeiro, 78))}</span>
         <div class="parecer-rag-pills">
+          ${pillFiltrosEntendidos}
           <span class="pill-rag-meta">${primeiro.pctMatch}% compatível</span>
           <span class="pill-rag-meta">⏱️ ~${primeiro.ml.diasPreparo}d preparo</span>
           <span class="pill-rag-meta">${escapeHtml(contrapartidaCurta)}</span>
