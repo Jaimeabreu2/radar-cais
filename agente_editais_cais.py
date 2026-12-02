@@ -966,6 +966,45 @@ def _extrair_cronograma_resumo_texto(texto: str, prazo_submissao: str = "") -> s
     return f"Prazo limite de submissão verificado na fonte oficial: {prazo_submissao}" if prazo_submissao else ""
 
 
+def _normalizar_titulo_caixa_alta(titulo: str) -> str:
+    """Converte títulos 100% em CAIXA ALTA vindos de portais públicos para leitura limpa, preservando siglas."""
+    t = " ".join(str(titulo or "").split()).strip()
+    if len(t) < 25:
+        return t
+    letras = [ch for ch in t if ch.isalpha()]
+    if not letras or (sum(1 for ch in letras if ch.isupper()) / len(letras)) < 0.85:
+        return t
+    siglas = {
+        "cnpq": "CNPq", "finep": "FINEP", "mcti": "MCTI", "fndct": "FNDCT",
+        "capes": "CAPES", "funcap": "FUNCAP", "etice": "ETICE", "embrapii": "EMBRAPII",
+        "bndes": "BNDES", "senai": "SENAI", "sebrae": "SEBRAE", "abdi": "ABDI",
+        "confap": "CONFAP", "petrobras": "Petrobras", "anp": "ANP", "sus": "SUS",
+        "ceis": "CEIS", "ia": "IA", "iot": "IoT", "ict": "ICT", "icts": "ICTs",
+        "pd&i": "PD&I", "p,d&i": "P,D&I", "ti": "TI", "tic": "TIC", "uece": "UECE",
+        "cais": "CAIS", "ce": "CE", "br": "BR", "mdic": "MDIC", "fundep": "FUNDEP",
+        "proinfra": "PROINFRA", "fip": "FIP", "cooperamais": "COOPERAMAIS",
+        "n°": "nº", "nº": "nº", "brasil": "Brasil",
+    }
+    preposicoes = {"de", "da", "do", "das", "dos", "e", "em", "para", "por", "com", "sem", "ao", "aos", "à", "às", "a", "o", "as", "os", "no", "na", "nos", "nas", "ou", "que"}
+    palavras = t.split(" ")
+    resultado = []
+    for idx, p in enumerate(palavras):
+        m = re.match(r"^([^\wÀ-ÿ]*)(.+?)([^\wÀ-ÿ]*)$", p)
+        if not m:
+            resultado.append(p)
+            continue
+        pref, nucleo, suf = m.groups()
+        low = nucleo.lower()
+        if low in siglas:
+            novo = siglas[low]
+        elif idx > 0 and low in preposicoes and not (resultado and resultado[-1].endswith(("-", "–", "—", ":"))):
+            novo = low
+        else:
+            novo = nucleo.capitalize()
+        resultado.append(f"{pref}{novo}{suf}")
+    return " ".join(resultado)
+
+
 def _limpar_ruido_portal(texto: str) -> str:
     """Remove cabeçalhos de acessibilidade e menus repetitivos de portais legados (FINEP, SENAI, etc.)."""
     if not texto:
@@ -2614,6 +2653,16 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
     )
     ed["valor_verificado_fonte"] = bool(REGEX_VALOR_MOEDA.search(str(ed.get("valor_financiado", ""))))
     ed["score_ponderado"] = calcular_score_ponderado(ed)
+
+    if not ed.get("cronograma_etapas"):
+        prazo_ref = ed.get("prazo_submissao") or ""
+        if prazo_ref == "Fluxo Contínuo":
+            ed["cronograma_etapas"] = "Recebimento contínuo de propostas durante todo o ano (sem data de fechamento fixa)."
+        elif prazo_ref and "consultar" not in prazo_ref.lower():
+            ed["cronograma_etapas"] = f"Prazo limite de submissão verificado na fonte oficial: {prazo_ref}"
+
+    if ed.get("titulo"):
+        ed["titulo"] = _normalizar_titulo_caixa_alta(ed["titulo"])
 
     # Classificação coerente com o Score Ponderado e com a vigência real do prazo
     score_final = ed["score_ponderado"]

@@ -141,9 +141,47 @@ class TestRadarCais(unittest.TestCase):
         """Verifica se o workflow diário executa os testes antes de publicar e não bloqueia o build do GitHub Pages."""
         wf_txt = (BASE_DIR / ".github" / "workflows" / "monitor_editais.yml").read_text(encoding="utf-8")
         self.assertIn("unittest", wf_txt, "O workflow diário deve rodar a suíte de testes antes de publicar")
+        self.assertIn("concurrency:", wf_txt, "O workflow deve declarar concurrency para evitar conflito de push")
         # O commit da branch gh-pages não pode ter [skip ci], senão o GitHub Pages ignora o deploy do site
         linhas_gh_pages = wf_txt.split("gh-pages")[-2] if "gh-pages" in wf_txt else ""
         self.assertNotIn("[skip ci]", linhas_gh_pages, "O commit na branch gh-pages não deve conter [skip ci]")
+
+    def test_07_conectores_api_e_saude_diaria(self):
+        """Garante que a API FINEP, o filtro de ruído externo e o monitoramento diário seguem íntegros."""
+        self.assertTrue(hasattr(ag, "_extrair_finep_api_liferay"), "Conector API REST da FINEP ausente")
+        self.assertTrue(hasattr(ag, "verificar_saude_sistema_online"), "Health-check diário ausente")
+        self.assertTrue(hasattr(ag, "_formatar_erro_portal_amigavel"), "Formatador amigável de erros ausente")
+
+        msg_amigavel = ag._formatar_erro_portal_amigavel("HTTPSConnectionPool(host='www.gov.br'): Max retries exceeded")
+        self.assertNotIn("HTTPSConnectionPool", msg_amigavel, "Mensagem amigável não deve expor stack técnico")
+
+        # Bloqueio externo/timeout de 3+ dias NÃO deve disparar spam; erro 404 real SIM
+        mem_fake = {}
+        for _ in range(3):
+            alertas_ext = ag.atualizar_saude_fontes(
+                mem_fake,
+                {
+                    "https://www.gov.br/cnpq": {"orgao": "CNPq", "ok": False, "erro": "Max retries exceeded"},
+                    "https://exemplo.org/404": {"orgao": "Teste404", "ok": False, "erro": "HTTP 404 Not Found"},
+                },
+            )
+        orgaos_alertados = [a["orgao"] for a in alertas_ext]
+        self.assertNotIn("CNPq", orgaos_alertados, "Timeout externo não deve gerar alerta de spam")
+        self.assertIn("Teste404", orgaos_alertados, "Erro 404 persistente (3 dias) deve gerar alerta")
+
+        tit_norm = ag._normalizar_titulo_caixa_alta("CHAMADA CNPQ Nº 38/2026 - INOVAÇÃO EM IA PARA O SUS E ICTS NO BRASIL")
+        self.assertEqual(tit_norm, "Chamada CNPq nº 38/2026 - Inovação em IA para o SUS e ICTs no Brasil")
+
+    def test_08_integridade_metadados_e_urls_seguras(self):
+        """Garante metadados válidos (score 0-10, data_descoberta DD/MM/AAAA e URLs seguras) em 100% da base."""
+        for id_ed, ed in self.editais.items():
+            score = float(ed.get("score_ponderado", -1))
+            self.assertGreaterEqual(score, 0.0, f"Score negativo em {id_ed}")
+            self.assertLessEqual(score, 10.0, f"Score acima de 10 em {id_ed}")
+            link_low = str(ed.get("link", "")).strip().lower()
+            self.assertFalse(link_low.startswith(("javascript:", "data:", "vbscript:")), f"Protocolo inseguro em {id_ed}")
+            data_desc = str(ed.get("data_descoberta", ""))
+            self.assertRegex(data_desc, r"^\d{2}/\d{2}/20\d{2}$", f"data_descoberta inválida em {id_ed}: {data_desc}")
 
 
 if __name__ == "__main__":
