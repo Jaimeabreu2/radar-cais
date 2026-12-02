@@ -654,7 +654,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       painelInicialLimpo.style.display = 'none';
       painelFiltros.style.display = 'block';
-      if (painelCopilotoRagMl) painelCopilotoRagMl.style.display = 'block';
+      // Mantém o Assistente IA oculto até o usuário clicar em "Assistente IA" no topo (evita redundância visual na 1ª dobra)
+      if (painelCopilotoRagMl && (!corpoCopilotoRagMl || corpoCopilotoRagMl.style.display === 'none')) {
+        painelCopilotoRagMl.style.display = 'none';
+      }
       areaResultados.style.display = 'block';
       btnExportarCsv.style.opacity = '1';
     }
@@ -3892,9 +3895,9 @@ ${ed.parceiros_sugeridos}
 
     if (btnAbrirCopilotoTopo && painelCopilotoRagMl) {
       btnAbrirCopilotoTopo.addEventListener('click', () => {
-        painelCopilotoRagMl.style.display = 'block';
         if (corpoCopilotoRagMl) {
-          const estavaOculto = corpoCopilotoRagMl.style.display === 'none';
+          const estavaOculto = painelCopilotoRagMl.style.display === 'none' || corpoCopilotoRagMl.style.display === 'none';
+          painelCopilotoRagMl.style.display = estavaOculto ? 'block' : 'none';
           corpoCopilotoRagMl.style.display = estavaOculto ? 'block' : 'none';
           if (textoToggleCopiloto) {
             textoToggleCopiloto.textContent = estavaOculto ? 'Fechar Assistente' : 'Abrir Assistente Inteligente';
@@ -3914,6 +3917,9 @@ ${ed.parceiros_sugeridos}
       btnToggleCorpoCopiloto.addEventListener('click', () => {
         const oculto = corpoCopilotoRagMl.style.display === 'none';
         corpoCopilotoRagMl.style.display = oculto ? 'block' : 'none';
+        if (!oculto && painelCopilotoRagMl) {
+          painelCopilotoRagMl.style.display = 'none';
+        }
         btnToggleCorpoCopiloto.setAttribute('aria-expanded', oculto ? 'true' : 'false');
         if (textoToggleCopiloto) {
           textoToggleCopiloto.textContent = oculto ? 'Fechar Assistente' : 'Abrir Assistente Inteligente';
