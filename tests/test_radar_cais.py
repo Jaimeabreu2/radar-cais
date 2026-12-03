@@ -176,6 +176,11 @@ class TestRadarCais(unittest.TestCase):
         tit_norm = ag._normalizar_titulo_caixa_alta("CHAMADA CNPQ Nº 38/2026 - INOVAÇÃO EM IA PARA O SUS E ICTS NO BRASIL")
         self.assertEqual(tit_norm, "Chamada CNPq nº 38/2026 - Inovação em IA para o SUS e ICTs no Brasil")
 
+        # Trava de recência: nunca aceitar cronograma antigo de 2024 como edital atual
+        self.assertFalse(ag._eh_data_edital_recente("15/10/2024"), "Cronograma de 2024 deve ser rejeitado")
+        self.assertTrue(ag._eh_data_edital_recente("03/04/2027"), "Cronograma vigente de 2027 deve ser aceito")
+        self.assertTrue(ag._eh_data_edital_recente("Fluxo Contínuo"), "Fluxo Contínuo deve ser aceito")
+
     def test_08_integridade_metadados_e_urls_seguras(self):
         """Garante metadados válidos (score 0-10, data_descoberta DD/MM/AAAA e URLs seguras) em 100% da base."""
         for id_ed, ed in self.editais.items():

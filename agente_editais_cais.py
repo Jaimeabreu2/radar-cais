@@ -195,7 +195,7 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
             "orgao": "Petrobras",
             "esfera": "Nacional / Energia & PD&I",
             "foco": "Conexões para Inovação (CENPES): Parcerias Tecnológicas com ICTs (Cláusula ANP), Radar de Soluções, IA, Robótica e Transição Energética",
-            "url": "https://conexoes-inovacao.petrobras.com.br/s/?language=pt_BR",
+            "url": "https://petrobras.com.br/inovacao-e-tecnologia",
         },
         {
             "orgao": "FUNCAP",
@@ -231,13 +231,13 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
             "orgao": "CAPES",
             "esfera": "Federal",
             "foco": "Bolsas de pós-graduação e parcerias institucionais de capacitação",
-            "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/editais-e-resultados",
+            "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais",
         },
         {
             "orgao": "Programa Mover (MDIC/FUNDEP)",
             "esfera": "Nacional / Industrial",
             "foco": "Mobilidade verde, inovação automotiva, semicondutores e descarbonização",
-            "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/programa-mover",
+            "url": "https://mover.fundep.ufmg.br/",
         },
     ],
     "semanal": [
@@ -1036,8 +1036,22 @@ def _limpar_ruido_portal(texto: str) -> str:
     return " ".join(limpo.split()).strip()
 
 
+def _eh_data_edital_recente(prazo_str: str, ano_minimo: Optional[int] = None) -> bool:
+    """Garante que o prazo extraído pertence ao ano corrente ou futuro (evita cronogramas antigos de 2024/2025)."""
+    p = str(prazo_str or "").strip()
+    if not p:
+        return False
+    if "fluxo" in p.lower() and "cont" in p.lower():
+        return True
+    m = re.search(r"\b\d{2}/\d{2}/(20\d{2})\b", p)
+    if not m:
+        return False
+    ano_min = ano_minimo if ano_minimo is not None else datetime.date.today().year
+    return int(m.group(1)) >= ano_min
+
+
 def enriquecer_detalhes_pagina(
-    sessao: requests.Session, url: str
+    sessao: requests.Session, url: str, seguir_pdf: bool = True
 ) -> Dict[str, str]:
     info = {"texto_interno": "", "datas_detectadas": "", "valores_detectados": "", "cronograma_etapas": ""}
     caminho_url = urlparse(url.lower()).path
@@ -1091,10 +1105,44 @@ def enriquecer_detalhes_pagina(
         # 1. Identificação cirúrgica de Prazo de Submissão (sem adivinhação)
         texto_completo_busca = " ".join(soup.get_text(" ", strip=True).split())[:15000]
         prazo_detectado = _extrair_prazo_submissao_real(texto[:12000]) or _extrair_prazo_submissao_real(texto_completo_busca)
+        if prazo_detectado and not _eh_data_edital_recente(prazo_detectado):
+            prazo_detectado = ""
         if not prazo_detectado and re.search(r"\binscri[cç][õo]es\s+encerradas\b", texto_completo_busca, re.IGNORECASE):
             prazo_detectado = "01/01/2025"
+
+        # Leitura dupla: se a página HTML não trouxe prazo recente (ou trouxe aditivo/edital em PDF), segue o PDF mais relevante
+        if seguir_pdf and not _eh_data_edital_recente(prazo_detectado):
+            candidatos_pdf = []
+            for a_pdf in (area_principal or soup).find_all("a", href=True):
+                href_pdf = a_pdf["href"].strip()
+                txt_pdf = " ".join(a_pdf.get_text(" ", strip=True).split()).lower()
+                if ".pdf" not in href_pdf.lower():
+                    continue
+                if any(old_y in txt_pdf or old_y in href_pdf.lower() for old_y in ("2020", "2021", "2022", "2023", "2024")):
+                    continue
+                prio = 0
+                if any(k in txt_pdf or k in href_pdf.lower() for k in ("aditivo", "retifica", "prorroga", "cronograma")):
+                    prio = 3
+                elif any(k in txt_pdf or k in href_pdf.lower() for k in ("edital", "chamada", "selecao", "seleção")):
+                    prio = 2
+                else:
+                    prio = 1
+                candidatos_pdf.append((prio, urljoin(url, href_pdf)))
+            candidatos_pdf.sort(key=lambda x: x[0], reverse=True)
+            for _, pdf_url in candidatos_pdf[:2]:
+                det_pdf = enriquecer_detalhes_pagina(sessao, pdf_url, seguir_pdf=False)
+                prazo_pdf = det_pdf.get("datas_detectadas", "")
+                if _eh_data_edital_recente(prazo_pdf):
+                    prazo_detectado = prazo_pdf
+                    if det_pdf.get("cronograma_etapas"):
+                        info["cronograma_etapas"] = det_pdf["cronograma_etapas"]
+                    if not info["valores_detectados"] and det_pdf.get("valores_detectados"):
+                        info["valores_detectados"] = det_pdf["valores_detectados"]
+                    break
+
         info["datas_detectadas"] = prazo_detectado
-        info["cronograma_etapas"] = _extrair_cronograma_resumo_texto(texto_completo_busca, prazo_detectado)
+        if not info["cronograma_etapas"]:
+            info["cronograma_etapas"] = _extrair_cronograma_resumo_texto(texto_completo_busca, prazo_detectado)
 
         # 2. Identificação factual de Valor Financiado (apenas no corpo real da chamada)
         match_valor_global = re.search(
@@ -1141,7 +1189,8 @@ def _extrair_funcap_montenegro(
             tr_edital = a.find_parent("tr")
             outer_tr = tr_edital.find_parent("tr") if tr_edital else None
             next_doc = outer_tr.find_next_sibling("tr", class_="linha-documento-edital") if outer_tr else None
-            link_oficial = urljoin(url_base, a["href"])
+            link_pagina_web = urljoin(url_base, a["href"])
+            link_oficial = link_pagina_web
             pub_date = ""
             if next_doc:
                 a_pdf = next_doc.find("a", class_="link2", href=True)
@@ -1156,14 +1205,20 @@ def _extrair_funcap_montenegro(
             id_ed = gerar_id_edital(orgao, link_oficial)
             if id_ed in ids_conhecidos:
                 continue
-            det = enriquecer_detalhes_pagina(sessao, link_oficial)
+            det = enriquecer_detalhes_pagina(sessao, link_oficial, seguir_pdf=False)
             prazo_fc = det.get("datas_detectadas") or ""
-            if prazo_fc:
+            # Leitura dupla: se o PDF não trouxe data recente (ex.: PDF escaneado), tenta a página web da chamada
+            if not _eh_data_edital_recente(prazo_fc) and link_pagina_web != link_oficial:
+                det_web = enriquecer_detalhes_pagina(sessao, link_pagina_web, seguir_pdf=False)
+                if _eh_data_edital_recente(det_web.get("datas_detectadas", "")):
+                    det = det_web
+                    prazo_fc = det_web["datas_detectadas"]
+            if _eh_data_edital_recente(prazo_fc):
                 dias_fc = calcular_dias_restantes(prazo_fc)
                 if dias_fc is not None and dias_fc < 0:
                     continue
             else:
-                # Sem prazo identificável no PDF/página: evita inserir registro incompleto na base
+                # Sem prazo recente verificável no PDF nem na página web: evita registro incompleto/antigo
                 continue
             candidatos.append(
                 {
