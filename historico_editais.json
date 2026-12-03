@@ -1,5 +1,5 @@
 {
-  "ultima_execucao": "2026-12-02T16:14:08.660908",
+  "ultima_execucao": "2026-12-03T08:24:03.080324",
   "editais": {
     "97cdc23387068d1a": {
       "id_edital": "97cdc23387068d1a",
@@ -285,8 +285,8 @@
       "nota_financeira": 8.5,
       "nota_complexidade": 4.5,
       "nota_chance_aprovacao": 7.9,
-      "prioridade": "Média",
-      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "prioridade": "Baixa",
+      "decisao_recomendada": "NO-GO (Prazo Encerrado)",
       "ideia_projeto_cais": "Fornecer a arquitetura de Visão Computacional Aérea (Drones/LiDAR) e modelos de IA para inventário florestal automatizado, detecção precoce de queimadas e métrica de carbono.",
       "parceiros_sugeridos": "Centros europeus de sensoriamento remoto, FUNCAP, UECE e Secretaria do Meio Ambiente (SEMA-CE).",
       "justificativa_cais": "Consórcios europeus de ecologia e florestas buscam ativamente parceiros de Computação e IA no Brasil para processar dados de sensoriamento remoto.",

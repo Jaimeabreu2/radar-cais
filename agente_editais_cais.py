@@ -150,7 +150,7 @@ PALAVRAS_NEGATIVAS = (
     "todas as notícias", "todas as chamadas", "acesso à informação", "acesso a informacao",
     "menu de relevância", "serviços do portal", "notícias anteriores", "resultado final",
     "serviços para imigrantes", "declaração de tempo", "declaracao de tempo",
-    "reúnem especialistas", "adendo ao edital", "2016", "2017", "2018", "2019", "2020", "2021"
+    "reúnem especialistas", "adendo ao edital", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"
 )
 
 MESES_PT = {
@@ -1156,6 +1156,15 @@ def _extrair_funcap_montenegro(
             id_ed = gerar_id_edital(orgao, link_oficial)
             if id_ed in ids_conhecidos:
                 continue
+            det = enriquecer_detalhes_pagina(sessao, link_oficial)
+            prazo_fc = det.get("datas_detectadas") or ""
+            if prazo_fc:
+                dias_fc = calcular_dias_restantes(prazo_fc)
+                if dias_fc is not None and dias_fc < 0:
+                    continue
+            else:
+                # Sem prazo identificável no PDF/página: evita inserir registro incompleto na base
+                continue
             candidatos.append(
                 {
                     "id_edital": id_ed,
@@ -1165,8 +1174,10 @@ def _extrair_funcap_montenegro(
                     "titulo_bruto": tit[:180],
                     "link": link_oficial,
                     "contexto_listagem": f"{tit} (Publicado na Plataforma Montenegro FUNCAP em {pub_date})" if pub_date else tit,
-                    "datas_detectadas": "",
-                    "valores_detectados": "",
+                    "texto_interno": det.get("texto_interno", ""),
+                    "datas_detectadas": prazo_fc,
+                    "cronograma_etapas": det.get("cronograma_etapas") or f"Prazo limite verificado no edital FUNCAP: {prazo_fc}",
+                    "valores_detectados": det.get("valores_detectados", ""),
                 }
             )
     except Exception as e:
@@ -3584,13 +3595,26 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
         hoje_br = datetime.date.today().strftime("%d/%m/%Y")
         novos_count = 0
         retificacoes_detectadas: List[Dict[str, Any]] = []
+        titulos_existentes = {str(e.get("titulo", "")).strip().lower() for e in historico_editais.values()}
+        links_existentes = {str(e.get("link", "")).strip() for e in historico_editais.values()}
         for ed in novos_qualificados:
             id_ed = ed.get("id_edital") or gerar_id_edital(ed["orgao"], ed["link"])
             ed["id_edital"] = id_ed
             ed = calibrar_edital_cais(ed, atualizar_timestamp=True)
+            # Blindagem automática de qualidade: nunca persiste item sem prazo extraído ou duplicado
+            prazo_low = str(ed.get("prazo_submissao", "")).lower()
+            if "consultar cronograma" in prazo_low or not ed.get("cronograma_etapas"):
+                logger.info(f"Ignorando candidato sem prazo/cronograma verificável: {ed.get('titulo', '')[:70]}")
+                continue
+            tit_norm = str(ed.get("titulo", "")).strip().lower()
+            lnk_norm = str(ed.get("link", "")).strip()
             if id_ed not in historico_editais:
+                if tit_norm in titulos_existentes or lnk_norm in links_existentes:
+                    continue
                 ed["data_descoberta"] = hoje_br
                 novos_count += 1
+                titulos_existentes.add(tit_norm)
+                links_existentes.add(lnk_norm)
             else:
                 ed_anterior = historico_editais[id_ed]
                 ed["data_descoberta"] = ed_anterior.get("data_descoberta") or hoje_br
