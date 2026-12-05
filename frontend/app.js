@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btnDensidadeCompacta.addEventListener('click', () => {
         const proximo = !gridCartoes.classList.contains('densidade-compacta');
         aplicarDensidade(proximo);
-        try { localStorage.setItem(CHAVE_DENSIDADE, proximo ? '1' : '0'); } catch (_) {}
+        try { localStorage.setItem(CHAVE_DENSIDADE, proximo ? '1' : '0'); } catch (_) { }
       });
     }
 
@@ -462,189 +462,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fecharPopoverNota();
       }
     }, { passive: true });
-
-    // Popover / Hover Card da Nota CAIS (hover mostra cálculo objetivo; clique expande detalhes inline no mesmo popover)
-    const popoverNotaFlutuante = document.getElementById('popoverNotaFlutuante');
-    const popoverNotaTitulo = document.getElementById('popoverNotaTitulo');
-    const popoverNotaBadge = document.getElementById('popoverNotaBadge');
-    const popoverNotaSub = document.getElementById('popoverNotaSub');
-    const popoverNotaPilares = document.getElementById('popoverNotaPilares');
-    const popoverNotaContaAberta = document.getElementById('popoverNotaContaAberta');
-    const secaoDetalhesPopoverNota = document.getElementById('secaoDetalhesPopoverNota');
-    const btnExpandirPopoverNota = document.getElementById('btnExpandirPopoverNota');
-    const textoExpandirPopoverNota = document.getElementById('textoExpandirPopoverNota');
-    const btnFecharPopoverNota = document.getElementById('btnFecharPopoverNota');
-    let timerFecharPopoverNota = null;
-    let popoverNotaFixado = false;
-    let ancoraAtualPopoverNota = null;
-
-    const atualizarBotaoExpandirNota = (expandido) => {
-      if (secaoDetalhesPopoverNota) {
-        secaoDetalhesPopoverNota.style.display = expandido ? 'flex' : 'none';
-      }
-      if (btnExpandirPopoverNota) {
-        btnExpandirPopoverNota.setAttribute('aria-expanded', expandido ? 'true' : 'false');
-      }
-      if (textoExpandirPopoverNota) {
-        textoExpandirPopoverNota.textContent = expandido
-          ? 'Ocultar critérios e régua ↑'
-          : 'Clique na nota para ver critérios e régua ↓';
-      }
-    };
-
-    const posicionarPopoverNota = (ancoraEl) => {
-      if (!popoverNotaFlutuante || !ancoraEl) return;
-      const rect = ancoraEl.getBoundingClientRect();
-      const margem = 10;
-      const popW = popoverNotaFlutuante.offsetWidth || 316;
-      const popH = popoverNotaFlutuante.offsetHeight || 220;
-      let left = rect.right - popW;
-      if (left < margem) left = margem;
-      if (left + popW > window.innerWidth - margem) {
-        left = Math.max(margem, window.innerWidth - popW - margem);
-      }
-      let top = rect.bottom + 8;
-      if (top + popH > window.innerHeight - margem) {
-        const acima = rect.top - popH - 8;
-        top = acima >= margem ? acima : Math.max(margem, window.innerHeight - popH - margem);
-      }
-      popoverNotaFlutuante.style.left = `${Math.round(left)}px`;
-      popoverNotaFlutuante.style.top = `${Math.round(top)}px`;
-    };
-
-    const fecharPopoverNota = () => {
-      clearTimeout(timerFecharPopoverNota);
-      popoverNotaFixado = false;
-      ancoraAtualPopoverNota = null;
-      atualizarBotaoExpandirNota(false);
-      if (popoverNotaFlutuante) popoverNotaFlutuante.style.display = 'none';
-    };
-
-    const agendarFecharPopoverNota = () => {
-      if (popoverNotaFixado) return;
-      clearTimeout(timerFecharPopoverNota);
-      timerFecharPopoverNota = setTimeout(() => {
-        if (!popoverNotaFixado) fecharPopoverNota();
-      }, 180);
-    };
-
-    window._abrirPopoverNotaCais = (ancoraEl, ed, expandirDetalhes = false) => {
-      if (!popoverNotaFlutuante || !ancoraEl) return;
-      clearTimeout(timerFecharPopoverNota);
-      ancoraAtualPopoverNota = ancoraEl;
-
-      if (ed) {
-        const ad = Number(ed.nota_aderencia || 0);
-        const ch = Number(ed.nota_chance_aprovacao || 0);
-        const fi = Number(ed.nota_financeira || 0);
-        const comp = Number(ed.nota_complexidade || 5);
-        const vi = Math.max(0, Number((10 - comp).toFixed(1)));
-        const sf = Number(ed.score_ponderado || 0).toFixed(1);
-
-        if (popoverNotaTitulo) popoverNotaTitulo.textContent = `Nota CAIS — ${ed.orgao || 'Edital'}`;
-        if (popoverNotaBadge) popoverNotaBadge.textContent = `${sf}/10`;
-        if (popoverNotaSub) popoverNotaSub.textContent = 'Cálculo ponderado deste edital (4 critérios):';
-        if (popoverNotaPilares) {
-          popoverNotaPilares.innerHTML = `
-            <div class="linha-pilar-popover"><span><span class="peso-tag">40%</span>Aderência ao CAIS</span><span class="valor-pilar-pop">${ad.toFixed(1)}/10</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">25%</span>Chance de Aprovação</span><span class="valor-pilar-pop">${ch.toFixed(1)}/10</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">20%</span>Atratividade Financeira</span><span class="valor-pilar-pop">${fi.toFixed(1)}/10</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">15%</span>Facilidade Operacional</span><span class="valor-pilar-pop">${vi.toFixed(1)}/10</span></div>
-          `;
-        }
-        if (popoverNotaContaAberta) {
-          popoverNotaContaAberta.textContent = `(${ad.toFixed(1)}×40%) + (${ch.toFixed(1)}×25%) + (${fi.toFixed(1)}×20%) + (${vi.toFixed(1)}×15%) = ${sf}/10`;
-        }
-      } else {
-        const mediaTxt = kpiMediaScore ? kpiMediaScore.textContent.trim() : '0.0/10';
-        if (popoverNotaTitulo) popoverNotaTitulo.textContent = 'Cálculo da Nota CAIS';
-        if (popoverNotaBadge) popoverNotaBadge.textContent = mediaTxt;
-        if (popoverNotaSub) popoverNotaSub.textContent = 'Cada edital recebe uma nota de 0 a 10 pela média ponderada:';
-        if (popoverNotaPilares) {
-          popoverNotaPilares.innerHTML = `
-            <div class="linha-pilar-popover"><span><span class="peso-tag">40%</span>Aderência ao CAIS</span><span class="valor-pilar-pop">Peso 0,40</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">25%</span>Chance de Aprovação</span><span class="valor-pilar-pop">Peso 0,25</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">20%</span>Atratividade Financeira</span><span class="valor-pilar-pop">Peso 0,20</span></div>
-            <div class="linha-pilar-popover"><span><span class="peso-tag">15%</span>Facilidade Operacional</span><span class="valor-pilar-pop">Peso 0,15</span></div>
-          `;
-        }
-        if (popoverNotaContaAberta) {
-          popoverNotaContaAberta.textContent = 'Nota = (Aderência×40%) + (Aprovação×25%) + (Financeiro×20%) + (Operacional×15%)';
-        }
-      }
-
-      if (expandirDetalhes) {
-        popoverNotaFixado = true;
-      }
-      atualizarBotaoExpandirNota(expandirDetalhes);
-      popoverNotaFlutuante.style.display = 'block';
-      posicionarPopoverNota(ancoraEl);
-    };
-
-    window._agendarFecharPopoverNota = agendarFecharPopoverNota;
-    window._isPopoverNotaFixado = () => popoverNotaFixado;
-
-    if (popoverNotaFlutuante) {
-      popoverNotaFlutuante.addEventListener('mouseenter', () => clearTimeout(timerFecharPopoverNota));
-      popoverNotaFlutuante.addEventListener('mouseleave', agendarFecharPopoverNota);
-      popoverNotaFlutuante.addEventListener('click', (e) => e.stopPropagation());
-    }
-    if (btnFecharPopoverNota) {
-      btnFecharPopoverNota.addEventListener('click', (e) => {
-        e.stopPropagation();
-        fecharPopoverNota();
-      });
-    }
-    if (btnExpandirPopoverNota) {
-      btnExpandirPopoverNota.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const abertoAgora = secaoDetalhesPopoverNota && secaoDetalhesPopoverNota.style.display !== 'none';
-        popoverNotaFixado = true;
-        atualizarBotaoExpandirNota(!abertoAgora);
-        if (ancoraAtualPopoverNota) posicionarPopoverNota(ancoraAtualPopoverNota);
-      });
-    }
-    document.addEventListener('click', (e) => {
-      if (
-        popoverNotaFlutuante &&
-        popoverNotaFlutuante.style.display !== 'none' &&
-        !popoverNotaFlutuante.contains(e.target) &&
-        !(ancoraAtualPopoverNota && ancoraAtualPopoverNota.contains(e.target))
-      ) {
-        fecharPopoverNota();
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && popoverNotaFlutuante && popoverNotaFlutuante.style.display !== 'none') {
-        fecharPopoverNota();
-      }
-    });
-    window.addEventListener('scroll', () => {
-      if (popoverNotaFlutuante && popoverNotaFlutuante.style.display !== 'none' && !popoverNotaFixado) {
-        fecharPopoverNota();
-      }
-    }, { passive: true });
-
-    // KPI "Nota Média CAIS" + botão discreto "Como é calculada?": usa o mesmo Popover (hover + clique expande inline)
-    const btnComoCalculada = document.getElementById('btnComoCalculada');
-    [btnComoCalculada, kpiMediaScore].forEach(el => {
-      if (!el) return;
-      el.addEventListener('mouseenter', () => {
-        if (!popoverNotaFixado) window._abrirPopoverNotaCais(el, null, false);
-      });
-      el.addEventListener('mouseleave', agendarFecharPopoverNota);
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        window._abrirPopoverNotaCais(el, null, true);
-      });
-    });
-
-    // Mantém fechamento seguro do modal de metodologia caso referenciado
-    const fundoModalMetodologia = document.getElementById('fundoModalMetodologia');
-    const btnFecharModalMetodologia = document.getElementById('btnFecharModalMetodologia');
-    if (btnFecharModalMetodologia && fundoModalMetodologia) {
-      btnFecharModalMetodologia.addEventListener('click', () => fundoModalMetodologia.classList.remove('aberto'));
-    }
 
     // KPI "Nota Média CAIS" + botão discreto "Como é calculada?": usa o mesmo Popover (hover + clique expande inline)
     const btnComoCalculada = document.getElementById('btnComoCalculada');
@@ -1572,7 +1389,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const vistosArr = JSON.parse(sessionStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
         vistoHoje = Array.isArray(vistosArr) && vistosArr.includes(ed.id_edital);
-      } catch (_) {}
+      } catch (_) { }
       const badgeVisto = vistoHoje
         ? '<span class="badge-tag badge-visto-hoje" title="Edital já aberto nesta sessão">✓ Visto</span>'
         : '';
@@ -2030,7 +1847,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionStorage.setItem('radar_cais_vistos_sessao_v1', JSON.stringify(vistosArr.slice(-120)));
         if (modoAtual === 'cards') renderizarCards();
       }
-    } catch (_) {}
+    } catch (_) { }
 
     const modalTitulo = document.getElementById('modalTitulo');
     const tagsModal = document.getElementById('tagsModal');
@@ -2224,7 +2041,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ed.id_edital && window.history && typeof window.history.replaceState === 'function') {
       try {
         window.history.replaceState(null, '', `#edital=${encodeURIComponent(ed.id_edital)}`);
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
@@ -2244,7 +2061,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.location.hash.startsWith('#edital=') && window.history && typeof window.history.replaceState === 'function') {
       try {
         window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
@@ -3782,7 +3599,7 @@ ${ed.parceiros_sugeridos}
           janelaMapa.document.execCommand('copy');
           ta.remove();
           mostrarAvisoMapa(rotulo);
-        } catch (e) {}
+        } catch (e) { }
       };
       if (janelaMapa.navigator && janelaMapa.navigator.clipboard && janelaMapa.navigator.clipboard.writeText) {
         janelaMapa.navigator.clipboard.writeText(texto).then(() => mostrarAvisoMapa(rotulo)).catch(fallbackMapa);
@@ -3819,7 +3636,7 @@ ${ed.parceiros_sugeridos}
           janelaFilha.close();
           return;
         }
-      } catch (_) {}
+      } catch (_) { }
       janelaFilha.location.href = `${window.location.origin}${window.location.pathname}`;
     };
     const btnVoltar = janelaFilha.document.querySelector('#btnVoltarHomeSecundaria');
@@ -3880,12 +3697,12 @@ ${ed.parceiros_sugeridos}
 
     const itensHtml = listaOrdenada.length > 0
       ? listaOrdenada.map((n, pos) => {
-          const isFocada = indiceDestaque >= 0 && n._origIdx === indiceDestaque;
-          const urlSeg = sanitizarUrlSegura(n.link || '');
-          const linkBtn = urlSeg
-            ? `<a href="${escapeHtml(urlSeg)}" target="_blank" rel="noopener noreferrer" class="btn-ler-noticia">Ler na fonte oficial ↗</a>`
-            : '';
-          return `
+        const isFocada = indiceDestaque >= 0 && n._origIdx === indiceDestaque;
+        const urlSeg = sanitizarUrlSegura(n.link || '');
+        const linkBtn = urlSeg
+          ? `<a href="${escapeHtml(urlSeg)}" target="_blank" rel="noopener noreferrer" class="btn-ler-noticia">Ler na fonte oficial ↗</a>`
+          : '';
+        return `
             <article class="card-noticia ${isFocada ? 'card-noticia-destaque' : ''}" id="noticiaItem${n._origIdx}">
               <div class="topo-noticia">
                 <div class="tags-noticia">
@@ -3900,7 +3717,7 @@ ${ed.parceiros_sugeridos}
               <div class="rodape-noticia">${linkBtn}</div>
             </article>
           `;
-        }).join('')
+      }).join('')
       : `<div class="vazio-noticias">Nenhuma notícia recente registrada no momento. Novos anúncios e resultados dos órgãos de fomento aparecerão aqui automaticamente, separados da lista principal de editais.</div>`;
 
     janelaNot.document.write(`
