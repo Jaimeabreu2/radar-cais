@@ -264,8 +264,60 @@ document.addEventListener('DOMContentLoaded', () => {
       badgeFiltroAtivoTopo.addEventListener('click', resetarFiltros);
     }
     const btnAbrirNoticias = document.getElementById('btnAbrirNoticias');
-    if (btnAbrirNoticias) {
-      btnAbrirNoticias.addEventListener('click', abrirTelaNoticias);
+    const popoverNoticias = document.getElementById('popoverNoticias');
+    const btnFecharPopoverNoticias = document.getElementById('btnFecharPopoverNoticias');
+    const btnVerTodasNoticias = document.getElementById('btnVerTodasNoticias');
+    const wrapperSinoNoticias = document.getElementById('wrapperSinoNoticias');
+    const fecharPopoverNoticias = () => {
+      if (popoverNoticias) popoverNoticias.style.display = 'none';
+      if (btnAbrirNoticias) btnAbrirNoticias.setAttribute('aria-expanded', 'false');
+    };
+    if (btnAbrirNoticias && popoverNoticias) {
+      btnAbrirNoticias.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const abrir = popoverNoticias.style.display === 'none';
+        if (abrir) renderizarPopoverNoticias();
+        popoverNoticias.style.display = abrir ? 'block' : 'none';
+        btnAbrirNoticias.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      });
+    }
+    if (btnFecharPopoverNoticias) {
+      btnFecharPopoverNoticias.addEventListener('click', fecharPopoverNoticias);
+    }
+    if (btnVerTodasNoticias) {
+      btnVerTodasNoticias.addEventListener('click', () => {
+        fecharPopoverNoticias();
+        abrirTelaNoticias(-1);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (popoverNoticias && popoverNoticias.style.display !== 'none' && wrapperSinoNoticias && !wrapperSinoNoticias.contains(e.target)) {
+        fecharPopoverNoticias();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popoverNoticias && popoverNoticias.style.display !== 'none') {
+        fecharPopoverNoticias();
+      }
+    });
+
+    // Logo clicável volta ao início limpo (padrão Home)
+    const btnLogoHome = document.getElementById('btnLogoHome');
+    if (btnLogoHome) {
+      const irParaInicio = () => {
+        fecharPopoverNoticias();
+        if (painelCopilotoRagMl) painelCopilotoRagMl.style.display = 'none';
+        if (corpoCopilotoRagMl) corpoCopilotoRagMl.style.display = 'none';
+        resetarFiltros();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      btnLogoHome.addEventListener('click', irParaInicio);
+      btnLogoHome.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          irParaInicio();
+        }
+      });
     }
 
     // Encolher / Expandir painel de filtros para visual ainda mais limpo
@@ -2776,7 +2828,10 @@ ${ed.parceiros_sugeridos}
       <body>
         <div class="folha">
           <div class="acoes-topo">
-            <span class="badge-recorte">${escapeHtml(rotuloRecorte)}</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button class="btn-copiar-pauta" id="btnVoltarHomeSecundaria" type="button" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
+              <span class="badge-recorte">${escapeHtml(rotuloRecorte)}</span>
+            </div>
             <div class="botoes-acoes">
               <button class="btn-copiar-pauta" id="btnCopiarPautaRelatorio" type="button">📋 Copiar Pauta (Top 10)</button>
               <button class="btn-print" id="btnImprimirRelatorio" type="button">🖨️ Imprimir / Salvar PDF</button>
@@ -2829,6 +2884,7 @@ ${ed.parceiros_sugeridos}
         setTimeout(() => { btnCopiarPauta.textContent = '📋 Copiar Pauta (Top 10)'; }, 2200);
       });
     }
+    vincularBotaoVoltarHome(janelaPrint);
   }
 
   function montarMensagemChefeTop5(top5, totalVigentes) {
@@ -3288,6 +3344,7 @@ ${ed.parceiros_sugeridos}
               </p>
             </div>
             <div class="acoes-topo">
+              <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
               <button type="button" class="btn btn-primario" id="btnCopiarChefeTopo">Copiar Mensagem para o Chefe</button>
               <button type="button" class="btn btn-claro" id="btnImprimirMapa">Imprimir / Salvar PDF</button>
             </div>
@@ -3361,9 +3418,54 @@ ${ed.parceiros_sugeridos}
         btn.addEventListener('click', () => copiarNoMapa(txtItem, 'Resumo do edital copiado!'));
       }
     });
+    vincularBotaoVoltarHome(janelaMapa);
   }
 
-  function abrirTelaNoticias() {
+  function vincularBotaoVoltarHome(janelaFilha) {
+    if (!janelaFilha || !janelaFilha.document) return;
+    const btnVoltar = janelaFilha.document.querySelector('#btnVoltarHomeSecundaria');
+    if (!btnVoltar) return;
+    btnVoltar.addEventListener('click', () => {
+      try {
+        if (janelaFilha.opener && !janelaFilha.opener.closed) {
+          janelaFilha.opener.focus();
+          janelaFilha.close();
+          return;
+        }
+      } catch (_) {}
+      janelaFilha.location.href = `${window.location.origin}${window.location.pathname}`;
+    });
+  }
+
+  function renderizarPopoverNoticias() {
+    const listaEl = document.getElementById('listaPopoverNoticias');
+    const popoverEl = document.getElementById('popoverNoticias');
+    const btnSino = document.getElementById('btnAbrirNoticias');
+    if (!listaEl) return;
+    if (!noticiasFomento || noticiasFomento.length === 0) {
+      listaEl.innerHTML = '<div style="padding:16px;text-align:center;font-size:12.5px;color:#475569;">Nenhuma notícia recente registrada.</div>';
+      return;
+    }
+    listaEl.innerHTML = noticiasFomento.map((n, idx) => `
+      <button type="button" class="item-popover-noticia" data-idx="${idx}">
+        <div class="meta-item-popover">
+          <span class="orgao-item-popover">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
+          <span>${escapeHtml(n.data || '')}</span>
+        </div>
+        <div class="titulo-item-popover">${escapeHtml(n.titulo || '')}</div>
+      </button>
+    `).join('');
+    listaEl.querySelectorAll('.item-popover-noticia').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-idx') || '-1', 10);
+        if (popoverEl) popoverEl.style.display = 'none';
+        if (btnSino) btnSino.setAttribute('aria-expanded', 'false');
+        abrirTelaNoticias(idx);
+      });
+    });
+  }
+
+  function abrirTelaNoticias(indiceDestaque = -1) {
     const hojeBR = obterDataHojeBR();
     const janelaNot = window.open('', '_blank');
     if (!janelaNot) {
@@ -3371,22 +3473,30 @@ ${ed.parceiros_sugeridos}
       return;
     }
 
-    const itensHtml = noticiasFomento.length > 0
-      ? noticiasFomento.map((n, idx) => {
+    const listaOrdenada = noticiasFomento.map((n, i) => ({ ...n, _origIdx: i }));
+    if (indiceDestaque >= 0 && indiceDestaque < listaOrdenada.length) {
+      const [selecionada] = listaOrdenada.splice(indiceDestaque, 1);
+      listaOrdenada.unshift(selecionada);
+    }
+
+    const itensHtml = listaOrdenada.length > 0
+      ? listaOrdenada.map((n, pos) => {
+          const isFocada = indiceDestaque >= 0 && n._origIdx === indiceDestaque;
           const urlSeg = sanitizarUrlSegura(n.link || '');
           const linkBtn = urlSeg
             ? `<a href="${escapeHtml(urlSeg)}" target="_blank" rel="noopener noreferrer" class="btn-ler-noticia">Ler na fonte oficial ↗</a>`
             : '';
           return `
-            <article class="card-noticia">
+            <article class="card-noticia ${isFocada ? 'card-noticia-destaque' : ''}" id="noticiaItem${n._origIdx}">
               <div class="topo-noticia">
                 <div class="tags-noticia">
+                  ${isFocada ? '<span class="tag-selecionada">★ SELECIONADA</span>' : ''}
                   <span class="tag-tipo-noticia">📰 NOTÍCIA / ANÚNCIO</span>
                   <span class="tag-orgao-noticia">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
                 </div>
                 <span class="data-noticia">${escapeHtml(n.data || hojeBR)}</span>
               </div>
-              <h2 class="titulo-noticia">${idx + 1}. ${escapeHtml(n.titulo || '')}</h2>
+              <h2 class="titulo-noticia">${pos + 1}. ${escapeHtml(n.titulo || '')}</h2>
               <p class="resumo-noticia">${escapeHtml(n.resumo || n.titulo || '')}</p>
               <div class="rodape-noticia">${linkBtn}</div>
             </article>
@@ -3416,7 +3526,7 @@ ${ed.parceiros_sugeridos}
             padding: 24px 16px 48px;
             min-height: 100vh;
           }
-          .container { max-width: 900px; margin: 0 auto; }
+          .container { max-width: 920px; margin: 0 auto; }
           .topo {
             background: linear-gradient(135deg, rgba(25, 102, 168, 0.96) 0%, rgba(36, 128, 198, 0.96) 52%, rgba(45, 146, 218, 0.96) 100%);
             color: #FFFFFF;
@@ -3424,8 +3534,27 @@ ${ed.parceiros_sugeridos}
             border-radius: 14px;
             padding: 22px 26px;
             margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
             box-shadow: 0 10px 28px rgba(11, 37, 69, 0.30);
           }
+          .btn-voltar-home {
+            background: linear-gradient(180deg, #0B2545 0%, #07192E 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(186, 230, 253, 0.48);
+            border-radius: 8px;
+            padding: 9px 15px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(4, 15, 30, 0.32);
+          }
+          .btn-voltar-home:hover { background: #0F3460; border-color: #7DD3FC; }
           .eyebrow {
             display: inline-block;
             background: rgba(250, 204, 21, 0.22);
@@ -3453,7 +3582,7 @@ ${ed.parceiros_sugeridos}
             font-weight: 600;
           }
           .card-noticia {
-            background: rgba(255, 255, 255, 0.86);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.58);
@@ -3468,6 +3597,12 @@ ${ed.parceiros_sugeridos}
             background: rgba(255, 255, 255, 0.95);
             transform: translateY(-2px);
           }
+          .card-noticia-destaque {
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid #38BDF8;
+            border-left: 6px solid #0284C7;
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.28);
+          }
           .topo-noticia {
             display: flex;
             justify-content: space-between;
@@ -3477,6 +3612,14 @@ ${ed.parceiros_sugeridos}
             margin-bottom: 8px;
           }
           .tags-noticia { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+          .tag-selecionada {
+            background: #0284C7;
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+          }
           .tag-tipo-noticia {
             background: #FEF3C7;
             color: #92400E;
@@ -3523,9 +3666,12 @@ ${ed.parceiros_sugeridos}
       <body>
         <div class="container">
           <header class="topo">
-            <span class="eyebrow">🔔 Central de Notícias • Não são Editais Abertos</span>
-            <h1>Notícias, Eventos e Resultados de Fomento em PD&amp;I</h1>
-            <p class="sub">Comunicados captados automaticamente nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — mantidos separados da tela principal de editais.</p>
+            <div>
+              <span class="eyebrow">🔔 Central de Notícias • Não são Editais Abertos</span>
+              <h1>Notícias, Eventos e Resultados de Fomento em PD&amp;I</h1>
+              <p class="sub">Comunicados captados automaticamente nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — separados da lista principal de editais.</p>
+            </div>
+            <button type="button" class="btn-voltar-home" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
           </header>
           <div class="aviso-separacao">
             ℹ️ Esta tela reúne exclusivamente <strong>notícias, resultados divulgados e eventos</strong> de órgãos financiadores. Para oportunidades abertas de submissão, utilize a tela principal do Radar CAIS.
@@ -3536,6 +3682,7 @@ ${ed.parceiros_sugeridos}
       </html>
     `);
     janelaNot.document.close();
+    vincularBotaoVoltarHome(janelaNot);
   }
 
   function escapeHtml(str) {

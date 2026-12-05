@@ -4928,3 +4928,166 @@ body {
   font-size: 10.5px;
   color: #E0F2FE;
 }
+
+/* Logo clicável como Home + Popover flutuante de Notificações */
+.logo-clicavel {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  padding: 3px 6px;
+  margin: -3px -6px;
+  transition: background-color 0.15s ease;
+}
+
+.logo-clicavel:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.wrapper-sino-noticias {
+  position: relative;
+  display: inline-flex;
+}
+
+.popover-noticias {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #090D16;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(4, 15, 30, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.65);
+  z-index: 300;
+  overflow: hidden;
+  text-align: left;
+}
+
+.popover-noticias-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #1966A8 0%, #2480C6 100%);
+  color: #FFFFFF;
+}
+
+.popover-noticias-topo strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.popover-noticias-sub {
+  display: block;
+  font-size: 11px;
+  color: #E0F2FE;
+  margin-top: 2px;
+}
+
+.btn-fechar-popover {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-fechar-popover:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.popover-noticias-lista {
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-popover-noticia {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid #0284C7;
+  border-radius: 8px;
+  padding: 9px 11px;
+  cursor: pointer;
+  font-family: var(--font-principal);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.item-popover-noticia:hover {
+  background: #F0F9FF;
+  border-color: #7DD3FC;
+}
+
+.meta-item-popover {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #475569;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.orgao-item-popover {
+  color: #075985;
+}
+
+.titulo-item-popover {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #090D16;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.popover-noticias-rodape {
+  padding: 8px 10px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+
+.btn-ver-todas-noticias {
+  width: 100%;
+  background: #0B2545;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-family: var(--font-principal);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ver-todas-noticias:hover {
+  background: #0284C7;
+}
+
+@media (max-width: 768px) {
+  .popover-noticias {
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
