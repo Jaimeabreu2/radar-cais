@@ -6236,3 +6236,339 @@ body {
     width: 34px;
   }
 }
+
+/* ==============================================================================
+   BOTÃO DISCRETO "COMO É CALCULADA?" + MODAL EXECUTIVO DE METODOLOGIA
+   ============================================================================== */
+.kpi-legenda-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-metodologia-discreto {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-principal);
+  font-size: 11px;
+  font-weight: 600;
+  color: #0369A1;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(3, 105, 161, 0.42);
+  transition: color var(--duracao-micro) var(--curva-micro),
+    text-decoration-color var(--duracao-micro) var(--curva-micro);
+}
+
+.btn-metodologia-discreto:hover {
+  color: #0B2545;
+  text-decoration-color: #0B2545;
+}
+
+.painel-modal-metodologia {
+  max-width: 640px;
+}
+
+.corpo-modal-metodologia {
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formula-metodologia-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0284C7;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formula-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+.formula-equacao {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #0B2545;
+  line-height: 1.45;
+}
+
+.lista-pilares-metodologia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-pilar-met {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+
+.peso-pilar-met {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0B2545;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  padding: 3px 6px;
+  flex-shrink: 0;
+}
+
+.item-pilar-met strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 2px;
+}
+
+.item-pilar-met p {
+  margin: 0;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.regua-decisao-met {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 11px 14px;
+}
+
+.regua-titulo {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.regua-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.regua-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #1E293B;
+  flex-wrap: wrap;
+}
+
+.rodape-auditoria-met {
+  margin: 0;
+  font-size: 11.5px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+/* ==============================================================================
+   POPOVER / HOVER CARD DA NOTA CAIS (HOVER OBJETIVO + EXPANSÃO INLINE NO CLIQUE)
+   ============================================================================== */
+.cartao-edital .nota-circulo-didatica {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  transition: background-color var(--duracao-micro) var(--curva-micro);
+}
+
+.cartao-edital .nota-circulo-didatica:hover,
+.cartao-edital .nota-circulo-didatica:focus-visible {
+  background: rgba(2, 132, 199, 0.10) !important;
+}
+
+.popover-nota-flutuante {
+  position: fixed;
+  z-index: 420;
+  width: 316px;
+  max-width: calc(100vw - 20px);
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(4, 15, 30, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  animation: fadePopoverSutil var(--duracao-micro) var(--curva-micro);
+  text-align: left;
+}
+
+.popover-nota-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: linear-gradient(135deg, #1966A8 0%, #2480C6 100%);
+  color: #FFFFFF;
+}
+
+.popover-nota-titulo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.popover-nota-titulo-wrap strong {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.popover-nota-valor {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(224, 242, 254, 0.45);
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.popover-nota-corpo {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popover-nota-sub {
+  margin: 0;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.popover-nota-pilares {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.linha-pilar-popover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #1E293B;
+}
+
+.linha-pilar-popover .peso-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #075985;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-right: 5px;
+}
+
+.linha-pilar-popover .valor-pilar-pop {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-expandir-popover-nota {
+  width: 100%;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: var(--font-principal);
+  font-size: 11px;
+  font-weight: 600;
+  color: #0369A1;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--duracao-micro) var(--curva-micro),
+    border-color var(--duracao-micro) var(--curva-micro);
+}
+
+.btn-expandir-popover-nota:hover {
+  background: #F0F9FF;
+  border-color: #7DD3FC;
+  color: #0B2545;
+}
+
+.popover-nota-detalhes {
+  border-top: 1px solid #E2E8F0;
+  padding-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadePopoverSutil var(--duracao-micro) var(--curva-micro);
+}
+
+.popover-conta-aberta {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid #0284C7;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #0B2545;
+  line-height: 1.45;
+}
+
+.popover-criterios-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.popover-criterios-mini strong {
+  color: #0F172A;
+}
+
+.popover-regua-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 4px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.popover-regua-mini .badge-tag {
+  font-size: 9.5px;
+  height: 18px;
+  padding: 0 6px;
+}

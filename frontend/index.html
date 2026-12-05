@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205_precision_v32">
+  <link rel="stylesheet" href="style.css?v=20261205_popover_nota_v34">
 </head>
 
 <body>
@@ -254,7 +254,11 @@
           </span>
         </div>
         <div class="kpi-numero font-mono" id="kpiMediaScore">0.0<span class="kpi-max">/10</span></div>
-        <div class="kpi-legenda">Aderência média da carteira atual</div>
+        <div class="kpi-legenda kpi-legenda-flex">
+          <span>Aderência média da carteira</span>
+          <button type="button" class="btn-metodologia-discreto" id="btnComoCalculada"
+            title="Ver a fórmula ponderada e os critérios de cálculo da Nota CAIS">Como é calculada?</button>
+        </div>
       </div>
     </section>
 
@@ -887,6 +891,119 @@
   <button type="button" class="btn-voltar-topo" id="btnVoltarTopo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 
   <!-- TOAST DE NOTIFICAÇÃO -->
+  <!-- MODAL DISCRETO: METODOLOGIA DE CÁLCULO DA NOTA CAIS -->
+  <div class="fundo-modal" id="fundoModalMetodologia">
+    <div class="painel-modal painel-modal-metodologia" id="painelModalMetodologia" role="dialog" aria-modal="true"
+      aria-labelledby="tituloModalMetodologia">
+      <div class="topo-modal">
+        <div class="topo-modal-textos">
+          <div class="tags-modal">
+            <span class="badge-tag badge-origem-real">Metodologia Auditável</span>
+          </div>
+          <h2 class="titulo-modal" id="tituloModalMetodologia">Como é calculada a Nota CAIS (0 a 10)</h2>
+          <div class="meta-modal">Critérios ponderados e régua determinística aplicada a todos os editais monitorados</div>
+        </div>
+        <button type="button" class="btn-fechar-modal" id="btnFecharModalMetodologia" aria-label="Fechar metodologia">✕</button>
+      </div>
+
+      <div class="corpo-modal corpo-modal-metodologia">
+        <div class="formula-metodologia-box">
+          <span class="formula-label">Fórmula Ponderada</span>
+          <code class="formula-equacao">Nota CAIS = (Aderência × 40%) + (Aprovação × 25%) + (Financeiro × 20%) + (Operacional × 15%)</code>
+        </div>
+
+        <div class="lista-pilares-metodologia">
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">40%</span>
+            <div>
+              <strong>Aderência Estratégica ao CAIS</strong>
+              <p>Alinhamento com as áreas prioritárias (IA, Ciência de Dados, Semicondutores, Nuvem, Cibersegurança, Energia/Clima) e perfil ICT/UECE.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">25%</span>
+            <div>
+              <strong>Chance de Aprovação</strong>
+              <p>Elegibilidade direta para ICTs, modalidade da chamada (fluxo contínuo vs. concorrência nacional) e sinergia com parceiros regionais.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">20%</span>
+            <div>
+              <strong>Atratividade Financeira</strong>
+              <p>Porte do recurso disponível, fomento não reembolsável (subvenção/bolsas) e isenção ou baixa exigência de contrapartida financeira.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">15%</span>
+            <div>
+              <strong>Facilidade Operacional</strong>
+              <p>Prazo hábil de submissão, clareza documental do edital e aderência imediata aos laboratórios e equipes ativas do Instituto CAIS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="regua-decisao-met">
+          <div class="regua-titulo">Régua de Classificação (Semáforo)</div>
+          <div class="regua-itens">
+            <div class="regua-item">
+              <span class="badge-tag badge-go">● GO!</span>
+              <span><strong>Nota &ge; 7.5</strong> e prazo vigente — priorizar submissão.</span>
+            </div>
+            <div class="regua-item">
+              <span class="badge-tag badge-avaliar">● AVALIAR</span>
+              <span><strong>Nota 5.5 a 7.4</strong> — analisar escopo ou articular parceiros.</span>
+            </div>
+            <div class="regua-item">
+              <span class="badge-tag badge-encerrado">● NO-GO / ENCERRADO</span>
+              <span><strong>Nota &lt; 5.5</strong> ou prazo expirado — nunca recebe recomendação GO.</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="rodape-auditoria-met">
+          Cálculo determinístico sobre dados extraídos dos 20 portais oficiais. Para auditar a pontuação exata de um edital específico, abra o cartão e acesse a aba <strong>Scorecard &amp; Nota</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOVER / HOVER CARD FLUTUANTE DA NOTA CAIS (HOVER OBJETIVO + CLIQUE EXPANDE INLINE) -->
+  <div class="popover-nota-flutuante" id="popoverNotaFlutuante" role="dialog" aria-label="Cálculo da Nota CAIS" style="display:none;">
+    <div class="popover-nota-topo">
+      <div class="popover-nota-titulo-wrap">
+        <strong id="popoverNotaTitulo">Cálculo da Nota CAIS</strong>
+        <span class="popover-nota-valor font-mono" id="popoverNotaBadge">0.0/10</span>
+      </div>
+      <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNota" aria-label="Fechar cálculo da nota">✕</button>
+    </div>
+
+    <div class="popover-nota-corpo">
+      <p class="popover-nota-sub" id="popoverNotaSub">Média ponderada de 4 critérios auditáveis:</p>
+      <div class="popover-nota-pilares" id="popoverNotaPilares"></div>
+
+      <button type="button" class="btn-expandir-popover-nota" id="btnExpandirPopoverNota" aria-expanded="false">
+        <span id="textoExpandirPopoverNota">Clique na nota para ver critérios e régua ↓</span>
+      </button>
+
+      <!-- SEÇÃO EXPANSÍVEL INLINE (ABRE DENTRO DO MESMO POPOVER AO CLICAR NA NOTA) -->
+      <div class="popover-nota-detalhes" id="secaoDetalhesPopoverNota" style="display:none;">
+        <div class="popover-conta-aberta" id="popoverNotaContaAberta"></div>
+        <div class="popover-criterios-mini">
+          <div><strong>Aderência (40%):</strong> alinhamento temático (IA, Chips, Nuvem, Energia) e perfil ICT/UECE.</div>
+          <div><strong>Aprovação (25%):</strong> elegibilidade direta, fluxo contínuo e sinergia com parceiros.</div>
+          <div><strong>Financeiro (20%):</strong> porte do recurso, subvenção/bolsas e contrapartida.</div>
+          <div><strong>Operacional (15%):</strong> prazo hábil, clareza documental e encaixe nos labs CAIS.</div>
+        </div>
+        <div class="popover-regua-mini">
+          <span class="badge-tag badge-go">● GO! &ge; 7.5</span>
+          <span class="badge-tag badge-avaliar">● AVALIAR 5.5–7.4</span>
+          <span class="badge-tag badge-encerrado">● NO-GO &lt; 5.5 / vencido</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="container-toasts" id="containerToasts"></div>
 
   <!-- RODAPÉ -->
@@ -904,7 +1021,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261205_precision_v32"></script>
+  <script src="app.js?v=20261205_popover_nota_v34"></script>
 </body>
 
 </html>
