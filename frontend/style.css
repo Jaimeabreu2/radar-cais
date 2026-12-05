@@ -5798,3 +5798,188 @@ body {
 .area-resultados {
   margin-bottom: 48px;
 }
+
+/* ==============================================================================
+   POLIMENTO LINEAR / VERCEL / GITHUB:
+   Densidade acima da dobra + Microinterações de 1px / 150ms + Estado Vazio + Escala de Cinza
+   ============================================================================== */
+:root {
+  --duracao-micro: 150ms;
+  --curva-micro: cubic-bezier(0.2, 0, 0, 1);
+  --borda-hairline: rgba(203, 213, 225, 0.88);
+  --borda-hover: rgba(56, 189, 248, 0.72);
+  --sombra-sutil: 0 1px 2px rgba(4, 15, 30, 0.08);
+  --sombra-hover-sutil: 0 4px 12px -2px rgba(4, 15, 30, 0.16);
+}
+
+/* Densidade inteligente acima da dobra: 2 fileiras completas visíveis sem aperto */
+.banner-didatico {
+  padding: 10px 0 8px;
+}
+
+.caixa-passo-a-passo.recolhida {
+  padding: 6px 14px;
+}
+
+.grid-kpis {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-kpi {
+  padding: 12px 14px;
+  border-color: var(--borda-hairline);
+  box-shadow: var(--sombra-sutil);
+  transition: transform var(--duracao-micro) var(--curva-micro),
+    border-color var(--duracao-micro) var(--curva-micro),
+    box-shadow var(--duracao-micro) var(--curva-micro);
+}
+
+.kpi-topo {
+  margin-bottom: 4px;
+}
+
+.kpi-numero {
+  font-size: 24px;
+  line-height: 1.08;
+  margin-bottom: 3px;
+}
+
+.painel-filtros.recolhido {
+  padding: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.cabecalho-resultados {
+  padding: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.grid-cartoes {
+  gap: 12px;
+}
+
+.cartao-edital {
+  padding: 13px 15px;
+  border-color: var(--borda-hairline) !important;
+  box-shadow: var(--sombra-sutil) !important;
+  transition: transform var(--duracao-micro) var(--curva-micro),
+    border-color var(--duracao-micro) var(--curva-micro),
+    box-shadow var(--duracao-micro) var(--curva-micro),
+    background-color var(--duracao-micro) var(--curva-micro);
+}
+
+/* Microinterações sutis: elevação exata de 1px, borda refinada, 150ms, zero exagero */
+.cartao-edital:hover,
+.card-kpi.kpi-clicavel:hover {
+  transform: translateY(-1px);
+  border-color: var(--borda-hover) !important;
+  box-shadow: var(--sombra-hover-sutil) !important;
+}
+
+.cartao-edital:active {
+  transform: translateY(0);
+}
+
+.topo-cartao {
+  margin-bottom: 6px;
+}
+
+.titulo-edital {
+  font-size: 13.8px;
+  line-height: 1.35;
+  min-height: 36px;
+  margin-bottom: 5px;
+  color: #090D16;
+  font-weight: 600;
+}
+
+.resumo-curto-card {
+  font-size: 11.5px;
+  line-height: 1.42;
+  min-height: 31px;
+  margin-bottom: 9px;
+  color: #475569;
+}
+
+.cartao-edital .pilares-card {
+  padding: 6px 10px;
+  margin-bottom: 9px;
+}
+
+.pilar-label {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.pilar-valor {
+  font-weight: 600;
+  color: #090D16;
+}
+
+.rodape-acao-card {
+  padding-top: 8px;
+}
+
+.btn-link-direto-card,
+.btn-resumo-rapido-card,
+.btn-ver-detalhes-card,
+.btn-favorito-card,
+.item-popover-noticia,
+.btn-toggle-guia,
+.btn-toggle-filtros {
+  transition: background-color var(--duracao-micro) var(--curva-micro),
+    border-color var(--duracao-micro) var(--curva-micro),
+    color var(--duracao-micro) var(--curva-micro);
+}
+
+@keyframes fadePopoverSutil {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popover-noticias {
+  animation: fadePopoverSutil var(--duracao-micro) var(--curva-micro);
+}
+
+/* Estado vazio executivo */
+.estado-vazio {
+  padding: 40px 24px;
+  border-radius: 8px;
+  border-color: var(--borda-hairline);
+  box-shadow: var(--sombra-sutil);
+}
+
+.icone-estado-vazio {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.estado-vazio h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.estado-vazio p {
+  font-size: 13px;
+  color: #475569;
+  max-width: 440px;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+}

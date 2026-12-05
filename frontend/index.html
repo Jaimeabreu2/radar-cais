@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205_lucide_grid8_v29">
+  <link rel="stylesheet" href="style.css?v=20261205_linear_polish_v30">
 </head>
 
 <body>
@@ -590,9 +590,16 @@
 
       <!-- ESTADO DE BUSCA VAZIA -->
       <div class="estado-vazio" id="estadoVazio" style="display:none;">
-        <h3>Nenhum registro corresponde aos critérios selecionados</h3>
-        <p>Ajuste os parâmetros de busca ou restaure a listagem completa.</p>
-        <button class="botao botao-primario" id="btnResetarFiltros">Restaurar Filtros</button>
+        <div class="icone-estado-vazio" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M8 11h6" />
+          </svg>
+        </div>
+        <h3>Nenhum edital encontrado para os filtros atuais</h3>
+        <p>Experimente ampliar os termos da busca, desmarcar "Ocultar encerrados" ou restaurar os filtros ativos.</p>
+        <button class="botao botao-primario" id="btnResetarFiltros">Limpar filtros e ver todos</button>
       </div>
     </section>
 
@@ -897,7 +904,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261205_lucide_grid8_v29"></script>
+  <script src="app.js?v=20261205_linear_polish_v30"></script>
 </body>
 
 </html>
