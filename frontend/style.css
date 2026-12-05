@@ -5983,3 +5983,72 @@ body {
   margin: 0 auto 16px;
   line-height: 1.5;
 }
+
+/* ==============================================================================
+   SEMÁFORO ESTILO ETIQUETA (MAIS GROSSO, VISÍVEL E COM OPACIDADE SUAVE)
+   ============================================================================== */
+/* Faixas superiores dos KPIs */
+.card-kpi {
+  border-top: 4px solid rgba(15, 41, 74, 0.58) !important;
+}
+
+.card-kpi.kpi-verde {
+  border-top: 4px solid rgba(16, 185, 129, 0.72) !important;
+}
+
+.card-kpi.kpi-vermelho {
+  border-top: 4px solid rgba(244, 63, 94, 0.72) !important;
+}
+
+/* Etiquetas laterais semáforo nos cartões de editais (6px com opacidade calibrada) */
+.cartao-edital {
+  border-left: 6px solid rgba(100, 116, 139, 0.58) !important;
+}
+
+.cartao-edital.cartao-go {
+  border-left: 6px solid rgba(16, 185, 129, 0.72) !important;
+}
+
+.cartao-edital.cartao-go:hover {
+  border-left-color: rgba(16, 185, 129, 0.92) !important;
+}
+
+.cartao-edital.cartao-avaliar {
+  border-left: 6px solid rgba(245, 158, 11, 0.76) !important;
+}
+
+.cartao-edital.cartao-avaliar:hover {
+  border-left-color: rgba(245, 158, 11, 0.95) !important;
+}
+
+.cartao-edital.cartao-encerrado {
+  border-left: 6px solid rgba(244, 63, 94, 0.62) !important;
+}
+
+.cartao-edital.cartao-urgente {
+  border-left: 6px solid rgba(244, 63, 94, 0.78) !important;
+}
+
+.cartao-edital.cartao-urgente:hover {
+  border-left-color: rgba(244, 63, 94, 0.96) !important;
+}
+
+/* Badges semáforo acompanhando o tom suave de etiqueta */
+.badge-go {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.badge-avaliar {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #B45309;
+  border-color: rgba(245, 158, 11, 0.46);
+}
+
+.badge-encerrado,
+.badge-urgente {
+  background-color: rgba(244, 63, 94, 0.13);
+  color: #BE123C;
+  border-color: rgba(244, 63, 94, 0.40);
+}
