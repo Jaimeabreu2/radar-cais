@@ -3735,8 +3735,14 @@ ${ed.parceiros_sugeridos}
             background: #FFFFFF;
             color: #0F172A;
           }
+          .scroll-tabela-intel {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+          }
           .tabela-inteligencia {
             width: 100%;
+            min-width: 520px;
             border-collapse: collapse;
             font-size: 12.5px;
           }
@@ -4035,7 +4041,7 @@ ${ed.parceiros_sugeridos}
 
         corpoIntelEl.innerHTML = previsoes.length === 0
           ? '<p>Nenhum edital histórico com data fechada disponível para projeção.</p>'
-          : `<table class="tabela-inteligencia">
+          : `<div class="scroll-tabela-intel"><table class="tabela-inteligencia">
               <thead><tr><th>Órgão</th><th>Edital Histórico (Base)</th><th>Previsão Próx. Janela</th><th>Nota CAIS</th></tr></thead>
               <tbody>
                 ${previsoes.map(p => {
@@ -4049,7 +4055,7 @@ ${ed.parceiros_sugeridos}
                   </tr>`;
                 }).join('')}
               </tbody>
-            </table>`;
+            </table></div>`;
       } else if (tipo === 'comparador') {
         if (tituloIntelEl) tituloIntelEl.textContent = 'Comparador Lado a Lado (Decisão Go / No-Go)';
         if (subIntelEl) subIntelEl.textContent = `Compare até 3 dos ${vigentes.length} editais vigentes para decidir onde focar a equipe.`;
@@ -4075,7 +4081,7 @@ ${ed.parceiros_sugeridos}
           const wrap = corpoIntelEl.querySelector('#tabelaComparacaoWrap');
           if (!wrap || selecionados.length === 0) return;
           wrap.innerHTML = `
-            <table class="tabela-inteligencia">
+            <div class="scroll-tabela-intel"><table class="tabela-inteligencia">
               <thead><tr><th>Critério</th>${selecionados.map(s => `<th>${escapeHtml(s.orgao)} — Nota ${Number(s.score_ponderado || 0).toFixed(1)}</th>`).join('')}</tr></thead>
               <tbody>
                 <tr><td><strong>Título</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.titulo)}</td>`).join('')}</tr>
@@ -4085,7 +4091,7 @@ ${ed.parceiros_sugeridos}
                 <tr><td><strong>Núcleo CAIS</strong></td>${selecionados.map(s => `<td>${escapeHtml(obterLaboratorioCais(s))}</td>`).join('')}</tr>
                 <tr><td><strong>Parceiros</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.parceiros_sugeridos || 'UECE / Parceiros CAIS')}</td>`).join('')}</tr>
               </tbody>
-            </table>`;
+            </table></div>`;
         };
         [s0, s1, s2].forEach(sel => sel && sel.addEventListener('change', atualizarComp));
         atualizarComp();
@@ -4191,7 +4197,7 @@ ${ed.parceiros_sugeridos}
               <div class="kpi-roi-item"><span>Taxa de Aprovação</span><strong>${taxa} (${aprovados} aprov.)</strong></div>
               <div class="kpi-roi-item"><span>Valor Captado (R$)</span><strong>R$ ${valorCaptado.toLocaleString('pt-BR')}</strong></div>
             </div>
-            <table class="tabela-inteligencia">
+            <div class="scroll-tabela-intel"><table class="tabela-inteligencia">
               <thead><tr><th>Edital Prioritário</th><th>Desfecho CAIS</th><th>Valor Captado (R$)</th></tr></thead>
               <tbody>
                 ${listaBase.map(e => {
@@ -4210,7 +4216,7 @@ ${ed.parceiros_sugeridos}
                   </tr>`;
                 }).join('')}
               </tbody>
-            </table>`;
+            </table></div>`;
           corpoIntelEl.querySelectorAll('.sel-desfecho-roi').forEach(sel => {
             sel.addEventListener('change', () => {
               atualizarGestaoEdital(sel.getAttribute('data-id'), { desfecho: sel.value });
@@ -4612,7 +4618,7 @@ ${ed.parceiros_sugeridos}
               </div>
             </div>
             <div class="header-acoes-sec">
-              <span class="pill-status-sec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>${noticiasFomento.length} comunicado${noticiasFomento.length === 1 ? '' : 's'} oficial${noticiasFomento.length === 1 ? '' : 'is'}</span></span>
+              <span class="pill-status-sec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>${noticiasFomento.length} comunicado${noticiasFomento.length === 1 ? '' : 's'} ${noticiasFomento.length === 1 ? 'oficial' : 'oficiais'}</span></span>
               <button type="button" class="btn-voltar-home" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal de Editais do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
             </div>
           </div>

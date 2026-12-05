@@ -6668,3 +6668,150 @@ body {
   border-color: #38BDF8 !important;
   color: #075985 !important;
 }
+
+/* ==============================================================================
+   CONFORTO E ERGONOMIA MOBILE + CONTRASTE DAS TAGS NO CABEÇALHO ESCURO DO MODAL
+   ============================================================================== */
+/* Contraste alto para badges semáforo sobre o fundo azul-marinho escuro do topo do Modal */
+.topo-modal .badge-go {
+  background-color: #D1FAE5 !important;
+  color: #065F46 !important;
+  border-color: #6EE7B7 !important;
+}
+
+.topo-modal .badge-avaliar {
+  background-color: #FEF3C7 !important;
+  color: #92400E !important;
+  border-color: #FCD34D !important;
+}
+
+.topo-modal .badge-encerrado,
+.topo-modal .badge-urgente {
+  background-color: #FFE4E6 !important;
+  color: #9F1239 !important;
+  border-color: #FDA4AF !important;
+}
+
+@media (max-width: 768px) {
+  /* Cabeçalho mais enxuto e sem sino órfão em linha separada (economiza ~95px na 1ª dobra) */
+  .header-didatico {
+    padding: 10px 0;
+  }
+
+  .header-flex {
+    gap: 8px;
+  }
+
+  .header-acoes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .badge-status-conexao {
+    grid-column: 1 / -1;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  #btnAbrirCopilotoTopo {
+    grid-column: 1 / 4;
+    width: 100%;
+  }
+
+  #btnMapaBolso {
+    grid-column: 4 / 7;
+    width: 100%;
+  }
+
+  #btnRelatorioExecutivo {
+    grid-column: 1 / 3;
+    width: 100%;
+  }
+
+  #btnExportarCsv {
+    grid-column: 3 / 5;
+    width: 100%;
+  }
+
+  .wrapper-sino-noticias {
+    grid-column: 5 / 7;
+    width: 100%;
+  }
+
+  .wrapper-sino-noticias .btn-noticias-sino {
+    width: 100%;
+  }
+
+  #btnVarreduraTopo {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .header-acoes .botao {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+
+  /* Restaura grade 2x2 compacta nos 4 KPIs (economiza ~220px na 1ª dobra!) */
+  .grid-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-kpi {
+    padding: 10px 11px;
+  }
+
+  .kpi-numero {
+    font-size: 21px;
+  }
+
+  .kpi-legenda {
+    font-size: 10.5px;
+    line-height: 1.28;
+  }
+
+  /* Faixa Como Funciona mais enxuta no mobile */
+  .caixa-passo-a-passo.recolhida .titulo-passos {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .caixa-passo-a-passo.recolhida .resumo-guia-encolhido {
+    display: none;
+  }
+
+  /* Controles Ocultar encerrados + Compacto lado a lado (sem barras gigantes) */
+  .controles-resultados-direita {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+
+  .ordenador-simples {
+    grid-column: 1 / -1;
+  }
+
+  .btn-densidade-compacta {
+    height: 36px;
+    padding: 0 12px;
+  }
+
+  /* Corrige corte do nome do laboratório no rodapé do cartão mobile */
+  .rodape-acao-card .badge-lab-cais {
+    max-width: 100% !important;
+    white-space: normal;
+  }
+
+  /* Popover da Nota centralizado com folga lateral confortável no celular */
+  .popover-nota-flutuante {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px);
+  }
+}
