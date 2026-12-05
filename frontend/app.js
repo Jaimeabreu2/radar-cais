@@ -489,6 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && popoverNotaFlutuante && popoverNotaFlutuante.style.display !== 'none') {
+        e.stopImmediatePropagation();
         fecharPopoverNota();
       }
     });
@@ -1893,6 +1894,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * Abre o Master Pop-up Modal unificado
    */
   function abrirModal(ed, preservarAba = false) {
+    if (window._fecharPopoverNota) window._fecharPopoverNota();
     editalSelecionado = ed;
     // Marca silenciosamente o edital como "Visto" nesta sessão (evita abrir 2x na triagem)
     try {
@@ -2131,6 +2133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function fecharModal() {
+    if (window._fecharPopoverNota) window._fecharPopoverNota();
     if (editalSelecionado) {
       salvarGestaoDoModal(false);
     }
