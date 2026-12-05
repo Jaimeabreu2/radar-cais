@@ -514,6 +514,8 @@ def salvar_memoria_e_exportar(memoria: Dict[str, Any], atualizar_execucao: bool 
                 )
 
         colunas_csv = [
+            "Situação",
+            "Dias Restantes",
             "Data Descoberta",
             "Última Verificação",
             "Órgão Financiador",
@@ -533,14 +535,42 @@ def salvar_memoria_e_exportar(memoria: Dict[str, Any], atualizar_execucao: bool 
             "Parceiros Estratégicos (Consórcio)",
             "Resumo Executivo",
             "Link Oficial",
+            "Link Radar CAIS",
         ]
+
+        def _chave_ordem_csv(ed_item: Dict[str, Any]):
+            d_rest = calcular_dias_restantes(ed_item.get("prazo_submissao", ""))
+            dec_up = str(ed_item.get("decisao_recomendada", "")).upper()
+            encerrado = (d_rest is not None and d_rest < 0) or ("ENCERRADO" in dec_up)
+            urgente = (not encerrado) and (d_rest is not None and 0 <= d_rest <= 7)
+            grupo = 2 if encerrado else (0 if urgente else 1)
+            return (grupo, -float(ed_item.get("score_ponderado", 0.0)), d_rest if d_rest is not None else 9999)
+
+        editais_ordenados_csv = sorted(editais_lista, key=_chave_ordem_csv)
         with ARQUIVO_CSV.open("w", encoding="utf-8-sig", newline="") as f_csv:
             writer = csv.writer(f_csv)
             writer.writerow(colunas_csv)
-            for ed in editais_lista:
+            for ed in editais_ordenados_csv:
                 viabilidade = round(10.0 - float(ed.get("nota_complexidade", 5.0)), 1)
+                d_rest = calcular_dias_restantes(ed.get("prazo_submissao", ""))
+                dec_up = str(ed.get("decisao_recomendada", "")).upper()
+                if (d_rest is not None and d_rest < 0) or "ENCERRADO" in dec_up:
+                    situacao_csv = "Encerrado"
+                    dias_csv = "Encerrado"
+                elif d_rest is not None and 0 <= d_rest <= 7:
+                    situacao_csv = "Urgente (<= 7d)"
+                    dias_csv = f"{d_rest} dia(s)"
+                elif d_rest is not None:
+                    situacao_csv = "Vigente"
+                    dias_csv = f"{d_rest} dias"
+                else:
+                    situacao_csv = "Vigente"
+                    dias_csv = "Fluxo Contínuo"
+                link_radar = f"https://jaimeabreu2.github.io/radar-cais/#edital={ed.get('id_edital', '')}"
                 writer.writerow(
                     [
+                        _sanitizar_celula_csv(situacao_csv),
+                        _sanitizar_celula_csv(dias_csv),
                         _sanitizar_celula_csv(ed.get("data_descoberta", "")),
                         _sanitizar_celula_csv(ed.get("data_atualizacao", ed.get("data_descoberta", ""))),
                         _sanitizar_celula_csv(ed.get("orgao", "")),
@@ -560,6 +590,7 @@ def salvar_memoria_e_exportar(memoria: Dict[str, Any], atualizar_execucao: bool 
                         _sanitizar_celula_csv(ed.get("parceiros_sugeridos", "")),
                         _sanitizar_celula_csv(ed.get("resumo_objetivo", "")),
                         _sanitizar_celula_csv(ed.get("link", "")),
+                        _sanitizar_celula_csv(link_radar),
                     ]
                 )
         logger.info("Persistência atualizada: JSON, SQLite e CSV gravados com sucesso.")
@@ -3571,8 +3602,10 @@ def enviar_notificacoes(
     msg.attach(alternativas)
 
     if ARQUIVO_CSV.exists():
-        anexo = MIMEApplication(ARQUIVO_CSV.read_bytes(), Name=ARQUIVO_CSV.name)
-        anexo["Content-Disposition"] = f'attachment; filename="{ARQUIVO_CSV.name}"'
+        hoje_arq = datetime.date.today().strftime("%d-%m-%Y")
+        nome_anexo_csv = f"pipeline_oportunidades_cais_{hoje_arq}.csv"
+        anexo = MIMEApplication(ARQUIVO_CSV.read_bytes(), Name=nome_anexo_csv)
+        anexo["Content-Disposition"] = f'attachment; filename="{nome_anexo_csv}"'
         msg.attach(anexo)
 
     try:
