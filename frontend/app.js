@@ -3574,9 +3574,255 @@ ${ed.parceiros_sugeridos}
             .metricas-linha, .grade-dupla { grid-template-columns: 1fr; }
             .area-msg { font-size: 16px; }
           }
+
+          /* ABA LATERAL SUTIL DE INTELIGÊNCIA (70 EDITAIS) + CARD NA TELA */
+          .dock-inteligencia-mapa {
+            position: fixed;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 250;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: rgba(11, 37, 69, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(186, 230, 253, 0.34);
+            border-radius: 10px;
+            padding: 8px 6px;
+            box-shadow: 0 10px 26px rgba(4, 15, 30, 0.34);
+          }
+          .dock-titulo-mini {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #93C5FD;
+            text-align: center;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(186, 230, 253, 0.22);
+            margin-bottom: 2px;
+          }
+          .btn-dock-inteligencia {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            width: 72px;
+            padding: 7px 4px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #E0F2FE;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.15;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+          }
+          .btn-dock-inteligencia:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(186, 230, 253, 0.36);
+            color: #FFFFFF;
+          }
+          .btn-dock-inteligencia.ativo {
+            background: #FFFFFF;
+            border-color: #7DD3FC;
+            color: #0B2545;
+            font-weight: 700;
+          }
+          .card-inteligencia-mapa {
+            display: none;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid #38BDF8;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 14px 34px rgba(4, 15, 30, 0.32);
+            overflow: hidden;
+          }
+          .card-inteligencia-mapa.aberto {
+            display: block;
+          }
+          .topo-card-inteligencia {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 18px;
+            background: linear-gradient(135deg, #0B2545 0%, #143A66 100%);
+            color: #FFFFFF;
+          }
+          .topo-card-inteligencia h2 {
+            margin: 0;
+            font-size: 15.5px;
+            font-weight: 700;
+          }
+          .topo-card-inteligencia p {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: #BAE6FD;
+          }
+          .btn-fechar-inteligencia {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            color: #FFFFFF;
+            border-radius: 6px;
+            padding: 6px 11px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .btn-fechar-inteligencia:hover {
+            background: rgba(255, 255, 255, 0.26);
+          }
+          .corpo-card-inteligencia {
+            padding: 16px 18px 18px;
+          }
+          .grade-selects-comp {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+          }
+          .select-inteligencia, .input-inteligencia {
+            width: 100%;
+            font-family: inherit;
+            font-size: 12.5px;
+            padding: 7px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #0F172A;
+          }
+          .tabela-inteligencia {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+          }
+          .tabela-inteligencia th, .tabela-inteligencia td {
+            border: 1px solid #E2E8F0;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+          }
+          .tabela-inteligencia th {
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 700;
+          }
+          .grid-cards-inteligencia {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+          }
+          .mini-card-intel {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-left: 3px solid #0284C7;
+            border-radius: 8px;
+            padding: 10px 12px;
+          }
+          .mini-card-intel h4 {
+            margin: 0 0 4px;
+            font-size: 13px;
+            color: #0B2545;
+          }
+          .mini-card-intel p {
+            margin: 0;
+            font-size: 12px;
+            color: #475569;
+          }
+          .barra-progresso-intel {
+            height: 6px;
+            background: #E2E8F0;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 7px;
+          }
+          .barra-progresso-intel > div {
+            height: 100%;
+            background: #0284C7;
+          }
+          .chips-ancora-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+          }
+          .chip-ancora-btn {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #0F172A;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+          }
+          .chip-ancora-btn.ativo, .chip-ancora-btn:hover {
+            background: #0B2545;
+            border-color: #0B2545;
+            color: #FFFFFF;
+          }
+          .kpis-funil-roi {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+          }
+          .kpi-roi-item {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 9px 12px;
+          }
+          .kpi-roi-item span {
+            display: block;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: #475569;
+            font-weight: 700;
+          }
+          .kpi-roi-item strong {
+            font-size: 18px;
+            color: #0B2545;
+          }
+          @media (max-width: 1160px) {
+            .dock-inteligencia-mapa {
+              position: static;
+              transform: none;
+              flex-direction: row;
+              flex-wrap: wrap;
+              justify-content: center;
+              margin-bottom: 14px;
+            }
+            .dock-titulo-mini {
+              width: 100%;
+              border-bottom: none;
+              padding-bottom: 0;
+            }
+            .btn-dock-inteligencia {
+              width: auto;
+              flex-direction: row;
+              padding: 6px 10px;
+            }
+            .grade-selects-comp, .kpis-funil-roi {
+              grid-template-columns: 1fr;
+            }
+          }
           @media print {
             body { background: #FFFFFF; padding: 0; }
-            .acoes-topo, .box-mensagem-chefe, .btn-copiar-item { display: none !important; }
+            .acoes-topo, .box-mensagem-chefe, .btn-copiar-item, .dock-inteligencia-mapa, .card-inteligencia-mapa { display: none !important; }
             .card-top5 { box-shadow: none; border-color: #CBD5E1; }
           }
         </style>
@@ -3598,6 +3844,41 @@ ${ed.parceiros_sugeridos}
               <button type="button" class="btn btn-claro" id="btnImprimirMapa">Imprimir / Salvar PDF</button>
             </div>
           </header>
+
+          <aside class="dock-inteligencia-mapa" id="dockInteligenciaMapa" aria-label="Ferramentas estratégicas da base de 70 editais">
+            <div class="dock-titulo-mini">Base (${editais.length})</div>
+            <button type="button" class="btn-dock-inteligencia" data-ferramenta="preditivo" title="Calendário Preditivo das próximas edições cíclicas">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Preditivo</span>
+            </button>
+            <button type="button" class="btn-dock-inteligencia" data-ferramenta="comparador" title="Comparar 2 a 3 editais lado a lado">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <span>Comparar</span>
+            </button>
+            <button type="button" class="btn-dock-inteligencia" data-ferramenta="raiox" title="Raio-X de oportunidades por Núcleo / Laboratório CAIS">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/></svg>
+              <span>Raio-X Labs</span>
+            </button>
+            <button type="button" class="btn-dock-inteligencia" data-ferramenta="match" title="Match Reverso: Projetos-Âncora do CAIS para Editais">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Match CAIS</span>
+            </button>
+            <button type="button" class="btn-dock-inteligencia" data-ferramenta="roi" title="Registrar desfecho e calcular ROI do Funil de Submissão">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Funil &amp; ROI</span>
+            </button>
+          </aside>
+
+          <section class="card-inteligencia-mapa" id="cardInteligenciaMapa" aria-live="polite">
+            <div class="topo-card-inteligencia">
+              <div>
+                <h2 id="tituloCardInteligencia">Inteligência da Base (${editais.length} Editais)</h2>
+                <p id="subCardInteligencia">Selecione uma ferramenta na aba lateral.</p>
+              </div>
+              <button type="button" class="btn-fechar-inteligencia" id="btnFecharCardInteligencia">✕ Fechar</button>
+            </div>
+            <div class="corpo-card-inteligencia" id="corpoCardInteligencia"></div>
+          </section>
 
           <section class="box-mensagem-chefe">
             <div class="topo-box-msg">
@@ -3668,6 +3949,260 @@ ${ed.parceiros_sugeridos}
       }
     });
     vincularBotaoVoltarHome(janelaMapa);
+
+    // Vincula a Aba Lateral Sutil de Inteligência (5 ferramentas sobre os 70 editais)
+    const dockEl = janelaMapa.document.querySelector('#dockInteligenciaMapa');
+    const cardIntelEl = janelaMapa.document.querySelector('#cardInteligenciaMapa');
+    const tituloIntelEl = janelaMapa.document.querySelector('#tituloCardInteligencia');
+    const subIntelEl = janelaMapa.document.querySelector('#subCardInteligencia');
+    const corpoIntelEl = janelaMapa.document.querySelector('#corpoCardInteligencia');
+    const btnFecharIntelEl = janelaMapa.document.querySelector('#btnFecharCardInteligencia');
+    let ferramentaAtiva = '';
+
+    const fecharCardInteligencia = () => {
+      ferramentaAtiva = '';
+      if (cardIntelEl) cardIntelEl.classList.remove('aberto');
+      if (dockEl) dockEl.querySelectorAll('.btn-dock-inteligencia').forEach(b => b.classList.remove('ativo'));
+    };
+    if (btnFecharIntelEl) btnFecharIntelEl.addEventListener('click', fecharCardInteligencia);
+
+    const renderizarFerramentaMapa = (tipo) => {
+      if (!cardIntelEl || !corpoIntelEl) return;
+      if (ferramentaAtiva === tipo && cardIntelEl.classList.contains('aberto')) {
+        fecharCardInteligencia();
+        return;
+      }
+      ferramentaAtiva = tipo;
+      cardIntelEl.classList.add('aberto');
+      if (dockEl) {
+        dockEl.querySelectorAll('.btn-dock-inteligencia').forEach(b => {
+          b.classList.toggle('ativo', b.getAttribute('data-ferramenta') === tipo);
+        });
+      }
+
+      if (tipo === 'preditivo') {
+        if (tituloIntelEl) tituloIntelEl.textContent = 'Calendário Preditivo — Próximas Edições Cíclicas';
+        const encerrados = editais.filter(e => {
+          const d = calcularDiasRestantes(e.prazo_submissao);
+          const dec = (e.decisao_recomendada || '').toUpperCase();
+          return (d !== null && d < 0) || dec.includes('ENCERRADO');
+        });
+        if (subIntelEl) subIntelEl.textContent = `Projeção anual baseada nos ${encerrados.length} editais históricos encerrados para articulação antecipada.`;
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        const previsoes = encerrados.map(e => {
+          const m = String(e.prazo_submissao || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+          if (!m) return null;
+          const prev = new Date(parseInt(m[3], 10) + 1, parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+          const diasAte = Math.ceil((prev - hoje) / 86400000);
+          return { ed: e, prev, diasAte };
+        }).filter(Boolean).sort((a, b) => a.diasAte - b.diasAte).slice(0, 12);
+
+        corpoIntelEl.innerHTML = previsoes.length === 0
+          ? '<p>Nenhum edital histórico com data fechada disponível para projeção.</p>'
+          : `<table class="tabela-inteligencia">
+              <thead><tr><th>Órgão</th><th>Edital Histórico (Base)</th><th>Previsão Próx. Janela</th><th>Nota CAIS</th></tr></thead>
+              <tbody>
+                ${previsoes.map(p => {
+                  const dataPrev = `${String(p.prev.getDate()).padStart(2, '0')}/${String(p.prev.getMonth() + 1).padStart(2, '0')}/${p.prev.getFullYear()}`;
+                  const tagJanela = p.diasAte <= 90 ? 'Em breve (<= 90d)' : (p.diasAte <= 180 ? 'Médio prazo' : 'Planejamento');
+                  return `<tr>
+                    <td><strong>${escapeHtml(p.ed.orgao)}</strong></td>
+                    <td>${escapeHtml(truncarTexto(p.ed.titulo, 72))}</td>
+                    <td><strong>${dataPrev}</strong> <span style="color:#0369A1;">(${tagJanela})</span></td>
+                    <td><strong>${Number(p.ed.score_ponderado || 0).toFixed(1)}/10</strong></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>`;
+      } else if (tipo === 'comparador') {
+        if (tituloIntelEl) tituloIntelEl.textContent = 'Comparador Lado a Lado (Decisão Go / No-Go)';
+        if (subIntelEl) subIntelEl.textContent = `Compare até 3 dos ${vigentes.length} editais vigentes para decidir onde focar a equipe.`;
+        const optsHtml = ordenados.map((e, i) => `<option value="${escapeHtml(e.id_edital)}">${i + 1}. [${escapeHtml(e.orgao)}] ${escapeHtml(truncarTexto(e.titulo, 52))} (${Number(e.score_ponderado || 0).toFixed(1)})</option>`).join('');
+        corpoIntelEl.innerHTML = `
+          <div class="grade-selects-comp">
+            <select class="select-inteligencia" id="compSel0">${optsHtml}</select>
+            <select class="select-inteligencia" id="compSel1">${optsHtml}</select>
+            <select class="select-inteligencia" id="compSel2">${optsHtml}</select>
+          </div>
+          <div id="tabelaComparacaoWrap"></div>
+        `;
+        const s0 = corpoIntelEl.querySelector('#compSel0');
+        const s1 = corpoIntelEl.querySelector('#compSel1');
+        const s2 = corpoIntelEl.querySelector('#compSel2');
+        if (s0 && ordenados[0]) s0.value = ordenados[0].id_edital;
+        if (s1 && ordenados[1]) s1.value = ordenados[1].id_edital;
+        if (s2 && ordenados[2]) s2.value = ordenados[2].id_edital;
+        const atualizarComp = () => {
+          const selecionados = [s0?.value, s1?.value, s2?.value]
+            .map(id => ordenados.find(x => x.id_edital === id))
+            .filter(Boolean);
+          const wrap = corpoIntelEl.querySelector('#tabelaComparacaoWrap');
+          if (!wrap || selecionados.length === 0) return;
+          wrap.innerHTML = `
+            <table class="tabela-inteligencia">
+              <thead><tr><th>Critério</th>${selecionados.map(s => `<th>${escapeHtml(s.orgao)} — Nota ${Number(s.score_ponderado || 0).toFixed(1)}</th>`).join('')}</tr></thead>
+              <tbody>
+                <tr><td><strong>Título</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.titulo)}</td>`).join('')}</tr>
+                <tr><td><strong>Recurso / Teto</strong></td>${selecionados.map(s => `<td><strong style="color:#075985;">${escapeHtml(s.valor_financiado || 'Consultar')}</strong></td>`).join('')}</tr>
+                <tr><td><strong>Prazo Final</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.prazo_submissao || 'Consultar')}</td>`).join('')}</tr>
+                <tr><td><strong>Contrapartida</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.contrapartida || 'Não exigida')}</td>`).join('')}</tr>
+                <tr><td><strong>Núcleo CAIS</strong></td>${selecionados.map(s => `<td>${escapeHtml(obterLaboratorioCais(s))}</td>`).join('')}</tr>
+                <tr><td><strong>Parceiros</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.parceiros_sugeridos || 'UECE / Parceiros CAIS')}</td>`).join('')}</tr>
+              </tbody>
+            </table>`;
+        };
+        [s0, s1, s2].forEach(sel => sel && sel.addEventListener('change', atualizarComp));
+        atualizarComp();
+      } else if (tipo === 'raiox') {
+        if (tituloIntelEl) tituloIntelEl.textContent = 'Raio-X de Oportunidades por Núcleo / Laboratório CAIS';
+        if (subIntelEl) subIntelEl.textContent = `Distribuição dos ${editais.length} editais (${vigentes.length} vigentes) entre os núcleos técnicos do Instituto CAIS.`;
+        const mapaLabs = {};
+        editais.forEach(e => {
+          const lab = obterLaboratorioCais(e);
+          if (!mapaLabs[lab]) mapaLabs[lab] = { total: 0, vig: 0, go: 0, crit: 0, somaScore: 0 };
+          mapaLabs[lab].total += 1;
+          mapaLabs[lab].somaScore += Number(e.score_ponderado || 0);
+          const d = calcularDiasRestantes(e.prazo_submissao);
+          const dec = (e.decisao_recomendada || '').toUpperCase();
+          const enc = (d !== null && d < 0) || dec.includes('ENCERRADO');
+          if (!enc) {
+            mapaLabs[lab].vig += 1;
+            if (dec.includes('GO') && !dec.includes('NO-GO')) mapaLabs[lab].go += 1;
+            if (d !== null && d >= 0 && d <= 7) mapaLabs[lab].crit += 1;
+          }
+        });
+        const labsOrd = Object.entries(mapaLabs).sort((a, b) => b[1].vig - a[1].vig);
+        const maxVig = Math.max(1, ...labsOrd.map(([, v]) => v.vig));
+        corpoIntelEl.innerHTML = `<div class="grid-cards-inteligencia">
+          ${labsOrd.map(([nome, st]) => {
+            const pct = Math.round((st.vig / maxVig) * 100);
+            const media = (st.somaScore / Math.max(1, st.total)).toFixed(1);
+            return `<div class="mini-card-intel">
+              <h4>${escapeHtml(nome)}</h4>
+              <p><strong>${st.vig} vigentes</strong> (${st.go} GO! • ${st.crit} críticos) | ${st.total} na base • Média ${media}/10</p>
+              <div class="barra-progresso-intel"><div style="width:${pct}%"></div></div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      } else if (tipo === 'match') {
+        if (tituloIntelEl) tituloIntelEl.textContent = 'Match Reverso — Projetos-Âncora do CAIS para Editais';
+        if (subIntelEl) subIntelEl.textContent = 'Escolha um projeto-âncora ou descreva uma linha de pesquisa para encontrar editais compatíveis na base completa.';
+        const ancoras = [
+          { nome: 'IA Aplicada & Agentes', query: 'inteligencia artificial ciencia de dados agentes llm software' },
+          { nome: 'Semicondutores & Embarcados', query: 'semicondutores chips embarcados iot microeletronica hardware' },
+          { nome: 'Nuvem & Cibersegurança', query: 'nuvem cloud ciberseguranca redes govtech software publico' },
+          { nome: 'Energia & Clima', query: 'hidrogenio verde transicao energetica clima baixo carbono descarbonizacao' }
+        ];
+        corpoIntelEl.innerHTML = `
+          <div class="chips-ancora-row">
+            ${ancoras.map((a, idx) => `<button type="button" class="chip-ancora-btn ${idx === 0 ? 'ativo' : ''}" data-q="${escapeHtml(a.query)}">${escapeHtml(a.nome)}</button>`).join('')}
+          </div>
+          <input type="text" class="input-inteligencia" id="inputMatchReverso" value="${escapeHtml(ancoras[0].query)}" placeholder="Ou digite seu projeto-âncora (ex: visão computacional para saúde sem contrapartida)...">
+          <div id="listaMatchReverso" style="margin-top:12px;"></div>
+        `;
+        const inputMatch = corpoIntelEl.querySelector('#inputMatchReverso');
+        const listaMatch = corpoIntelEl.querySelector('#listaMatchReverso');
+        const executarMatch = (q) => {
+          const termos = String(q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(t => t.length >= 2);
+          const ranqueados = vigentes.map(e => {
+            const doc = `${e.titulo || ''} ${e.resumo_objetivo || ''} ${e.justificativa_cais || ''} ${e.ideia_projeto_cais || ''} ${obterLaboratorioCais(e)}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const hits = termos.reduce((acc, t) => acc + (doc.includes(t) ? 1 : 0), 0);
+            const scoreMatch = hits * 10 + Number(e.score_ponderado || 0);
+            return { ed: e, hits, scoreMatch };
+          }).sort((a, b) => b.scoreMatch - a.scoreMatch).slice(0, 6);
+          if (!listaMatch) return;
+          listaMatch.innerHTML = `<div class="grid-cards-inteligencia">
+            ${ranqueados.map(r => `<div class="mini-card-intel">
+              <h4>[${escapeHtml(r.ed.orgao)}] ${escapeHtml(truncarTexto(r.ed.titulo, 64))}</h4>
+              <p>Nota CAIS: <strong>${Number(r.ed.score_ponderado || 0).toFixed(1)}/10</strong> • Prazo: ${escapeHtml(r.ed.prazo_submissao || 'Consultar')} • ${r.hits} termos alinhados</p>
+            </div>`).join('')}
+          </div>`;
+        };
+        corpoIntelEl.querySelectorAll('.chip-ancora-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            corpoIntelEl.querySelectorAll('.chip-ancora-btn').forEach(x => x.classList.remove('ativo'));
+            btn.classList.add('ativo');
+            const q = btn.getAttribute('data-q') || '';
+            if (inputMatch) inputMatch.value = q;
+            executarMatch(q);
+          });
+        });
+        if (inputMatch) inputMatch.addEventListener('input', () => executarMatch(inputMatch.value));
+        executarMatch(ancoras[0].query);
+      } else if (tipo === 'roi') {
+        if (tituloIntelEl) tituloIntelEl.textContent = 'Funil & ROI — Desfecho de Submissões CAIS';
+        if (subIntelEl) subIntelEl.textContent = 'Registre o desfecho real (Submetido, Aprovado, Não Aprovado) e o valor captado para acompanhar o retorno do Radar.';
+        const listaBase = ordenados.slice(0, 10);
+        const renderRoi = () => {
+          let submetidos = 0;
+          let aprovados = 0;
+          let naoAprovados = 0;
+          let valorCaptado = 0;
+          editais.forEach(e => {
+            const g = obterGestaoEdital(e.id_edital);
+            if (g.etapa === 'submetido' || g.desfecho === 'aprovado' || g.desfecho === 'nao_aprovado') submetidos += 1;
+            if (g.desfecho === 'aprovado') {
+              aprovados += 1;
+              valorCaptado += Number(g.valorCaptado || 0);
+            } else if (g.desfecho === 'nao_aprovado') {
+              naoAprovados += 1;
+            }
+          });
+          const taxa = (aprovados + naoAprovados) > 0 ? `${Math.round((aprovados / (aprovados + naoAprovados)) * 100)}%` : '—';
+          corpoIntelEl.innerHTML = `
+            <div class="kpis-funil-roi">
+              <div class="kpi-roi-item"><span>Submetidos / Avaliados</span><strong>${submetidos}</strong></div>
+              <div class="kpi-roi-item"><span>Taxa de Aprovação</span><strong>${taxa} (${aprovados} aprov.)</strong></div>
+              <div class="kpi-roi-item"><span>Valor Captado (R$)</span><strong>R$ ${valorCaptado.toLocaleString('pt-BR')}</strong></div>
+            </div>
+            <table class="tabela-inteligencia">
+              <thead><tr><th>Edital Prioritário</th><th>Desfecho CAIS</th><th>Valor Captado (R$)</th></tr></thead>
+              <tbody>
+                ${listaBase.map(e => {
+                  const g = obterGestaoEdital(e.id_edital);
+                  return `<tr>
+                    <td><strong>[${escapeHtml(e.orgao)}]</strong> ${escapeHtml(truncarTexto(e.titulo, 58))}</td>
+                    <td>
+                      <select class="select-inteligencia sel-desfecho-roi" data-id="${escapeHtml(e.id_edital)}">
+                        <option value="" ${!g.desfecho ? 'selected' : ''}>Em andamento</option>
+                        <option value="aprovado" ${g.desfecho === 'aprovado' ? 'selected' : ''}>Aprovado</option>
+                        <option value="espera" ${g.desfecho === 'espera' ? 'selected' : ''}>Lista de Espera</option>
+                        <option value="nao_aprovado" ${g.desfecho === 'nao_aprovado' ? 'selected' : ''}>Não Aprovado</option>
+                      </select>
+                    </td>
+                    <td><input type="number" min="0" step="1000" class="input-inteligencia inp-valor-roi" data-id="${escapeHtml(e.id_edital)}" value="${Number(g.valorCaptado || 0)}" placeholder="0"></td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>`;
+          corpoIntelEl.querySelectorAll('.sel-desfecho-roi').forEach(sel => {
+            sel.addEventListener('change', () => {
+              atualizarGestaoEdital(sel.getAttribute('data-id'), { desfecho: sel.value });
+              renderRoi();
+              mostrarAvisoMapa('Desfecho atualizado no Funil CAIS!');
+            });
+          });
+          corpoIntelEl.querySelectorAll('.inp-valor-roi').forEach(inp => {
+            inp.addEventListener('change', () => {
+              atualizarGestaoEdital(inp.getAttribute('data-id'), { valorCaptado: Number(inp.value || 0) });
+              renderRoi();
+              mostrarAvisoMapa('Valor captado salvo!');
+            });
+          });
+        };
+        renderRoi();
+      }
+      cardIntelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    if (dockEl) {
+      dockEl.querySelectorAll('.btn-dock-inteligencia').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderizarFerramentaMapa(btn.getAttribute('data-ferramenta'));
+        });
+      });
+    }
   }
 
   function vincularBotaoVoltarHome(janelaFilha) {
