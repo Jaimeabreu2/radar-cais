@@ -6572,3 +6572,99 @@ body {
   height: 18px;
   padding: 0 6px;
 }
+
+/* ==============================================================================
+   ALTO CONTRASTE E ALINHAMENTO DO POPOVER DA NOTA + SCORE INTERATIVO NO MODAL
+   ============================================================================== */
+.popover-nota-flutuante {
+  z-index: 1200;
+  width: 328px;
+  background: #F1F5F9;
+  border: 1.5px solid #0B2545;
+  box-shadow: 0 18px 42px rgba(4, 15, 30, 0.44), 0 0 0 2px rgba(56, 189, 248, 0.26);
+}
+
+.popover-nota-topo {
+  background: linear-gradient(135deg, #0B2545 0%, #143A66 100%);
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.popover-nota-valor {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.60);
+  color: #E0F2FE;
+}
+
+.popover-nota-corpo {
+  background: #F1F5F9;
+  padding: 10px 12px 12px;
+}
+
+.popover-nota-sub {
+  color: #334155;
+  font-weight: 500;
+}
+
+.linha-pilar-popover {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  padding: 5px 8px;
+  color: #0F172A;
+  font-weight: 500;
+}
+
+.btn-expandir-popover-nota {
+  background: #FFFFFF;
+  border: 1px solid #94A3B8;
+  color: #0B2545;
+  font-weight: 700;
+}
+
+.btn-expandir-popover-nota:hover {
+  background: #E0F2FE;
+  border-color: #0284C7;
+  color: #0B2545;
+}
+
+.popover-nota-detalhes {
+  border-top: 1px solid #CBD5E1;
+}
+
+.popover-conta-aberta {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 3px solid #0284C7;
+  color: #0B2545;
+}
+
+.popover-criterios-mini {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 5px;
+  padding: 8px 9px;
+  color: #334155;
+}
+
+.popover-regua-mini {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.score-modal-interativo {
+  cursor: pointer;
+  background: #F0F9FF !important;
+  color: #0B2545 !important;
+  border: 1px solid #7DD3FC !important;
+  font-weight: 700 !important;
+  transition: background-color var(--duracao-micro) var(--curva-micro),
+    border-color var(--duracao-micro) var(--curva-micro);
+}
+
+.score-modal-interativo:hover,
+.score-modal-interativo:focus-visible {
+  background: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+  color: #075985 !important;
+}

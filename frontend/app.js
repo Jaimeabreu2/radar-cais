@@ -315,6 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let timerFecharPopoverNota = null;
     let popoverNotaFixado = false;
     let ancoraAtualPopoverNota = null;
+    let ultimoFechamentoPopoverNota = 0;
 
     const atualizarBotaoExpandirNota = (expandido) => {
       if (secaoDetalhesPopoverNota) {
@@ -333,17 +334,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const posicionarPopoverNota = (ancoraEl) => {
       if (!popoverNotaFlutuante || !ancoraEl) return;
       const rect = ancoraEl.getBoundingClientRect();
-      const margem = 10;
-      const popW = popoverNotaFlutuante.offsetWidth || 316;
+      const kpiPai = ancoraEl.closest ? ancoraEl.closest('.card-kpi') : null;
+      const isModalScore = ancoraEl.classList && ancoraEl.classList.contains('score-modal-interativo');
+      const margem = 12;
+      const popW = popoverNotaFlutuante.offsetWidth || 328;
       const popH = popoverNotaFlutuante.offsetHeight || 220;
-      let left = rect.right - popW;
+
+      let left;
+      if (kpiPai) {
+        left = kpiPai.getBoundingClientRect().right - popW;
+      } else if (isModalScore) {
+        left = rect.left;
+      } else {
+        left = rect.right - popW;
+      }
       if (left < margem) left = margem;
       if (left + popW > window.innerWidth - margem) {
         left = Math.max(margem, window.innerWidth - popW - margem);
       }
-      let top = rect.bottom + 8;
+
+      const baseTopRect = kpiPai ? kpiPai.getBoundingClientRect() : rect;
+      let top = baseTopRect.bottom + 8;
       if (top + popH > window.innerHeight - margem) {
-        const acima = rect.top - popH - 8;
+        const acima = baseTopRect.top - popH - 8;
         top = acima >= margem ? acima : Math.max(margem, window.innerHeight - popH - margem);
       }
       popoverNotaFlutuante.style.left = `${Math.round(left)}px`;
@@ -352,6 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fecharPopoverNota = () => {
       clearTimeout(timerFecharPopoverNota);
+      ultimoFechamentoPopoverNota = Date.now();
       popoverNotaFixado = false;
       ancoraAtualPopoverNota = null;
       atualizarBotaoExpandirNota(false);
@@ -368,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window._abrirPopoverNotaCais = (ancoraEl, ed, expandirDetalhes = false) => {
       if (!popoverNotaFlutuante || !ancoraEl) return;
+      if (!expandirDetalhes && Date.now() - ultimoFechamentoPopoverNota < 120) return;
       clearTimeout(timerFecharPopoverNota);
       ancoraAtualPopoverNota = ancoraEl;
 
@@ -417,9 +432,11 @@ document.addEventListener('DOMContentLoaded', () => {
       atualizarBotaoExpandirNota(expandirDetalhes);
       popoverNotaFlutuante.style.display = 'block';
       posicionarPopoverNota(ancoraEl);
+      requestAnimationFrame(() => posicionarPopoverNota(ancoraEl));
     };
 
     window._agendarFecharPopoverNota = agendarFecharPopoverNota;
+    window._fecharPopoverNota = fecharPopoverNota;
     window._isPopoverNotaFixado = () => popoverNotaFixado;
 
     if (popoverNotaFlutuante) {
@@ -439,7 +456,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const abertoAgora = secaoDetalhesPopoverNota && secaoDetalhesPopoverNota.style.display !== 'none';
         popoverNotaFixado = true;
         atualizarBotaoExpandirNota(!abertoAgora);
-        if (ancoraAtualPopoverNota) posicionarPopoverNota(ancoraAtualPopoverNota);
+        if (ancoraAtualPopoverNota) {
+          posicionarPopoverNota(ancoraAtualPopoverNota);
+          requestAnimationFrame(() => posicionarPopoverNota(ancoraAtualPopoverNota));
+        }
       });
     }
     document.addEventListener('click', (e) => {
@@ -1894,12 +1914,35 @@ document.addEventListener('DOMContentLoaded', () => {
     tagsModal.innerHTML = `
       <span class="badge-tag badge-orgao">${escapeHtml(ed.orgao)}</span>
       ${tagDecisaoModal}
-      <span class="badge-tag font-mono">Score: ${Number(ed.score_ponderado || 0).toFixed(1)}/10</span>
+      <span class="badge-tag font-mono score-modal-interativo" id="scoreModalInterativo" role="button" tabindex="0" aria-haspopup="dialog" title="Passe o mouse para ver o cálculo ou clique para expandir os critérios">Score: ${Number(ed.score_ponderado || 0).toFixed(1)}/10</span>
       ${isUrgente ? `<span class="badge-tag badge-urgente">${dias === 0 ? 'Encerra Hoje' : `Restam ${dias} dias`}</span>` : ''}
       ${badgeRetModal}
       <span class="badge-lab-cais">${escapeHtml(labCaisModal)}</span>
       ${badgeProveniencia}
     `;
+
+    const scoreModalEl = tagsModal.querySelector('#scoreModalInterativo');
+    if (scoreModalEl) {
+      scoreModalEl.addEventListener('mouseenter', () => {
+        if (window._abrirPopoverNotaCais && !(window._isPopoverNotaFixado && window._isPopoverNotaFixado())) {
+          window._abrirPopoverNotaCais(scoreModalEl, ed, false);
+        }
+      });
+      scoreModalEl.addEventListener('mouseleave', () => {
+        if (window._agendarFecharPopoverNota) window._agendarFecharPopoverNota();
+      });
+      scoreModalEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window._abrirPopoverNotaCais) window._abrirPopoverNotaCais(scoreModalEl, ed, true);
+      });
+      scoreModalEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (window._abrirPopoverNotaCais) window._abrirPopoverNotaCais(scoreModalEl, ed, true);
+        }
+      });
+    }
 
     // Atualiza estado das setas Anterior / Próximo do Modal
     const idxAtual = editaisFiltrados.findIndex(item => item.id_edital === ed.id_edital);
