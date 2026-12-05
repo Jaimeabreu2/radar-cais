@@ -1678,9 +1678,31 @@ PADROES_DESCARTAVEIS_SUBSTRING = (
 )
 
 
+PADROES_NOTICIA_OU_ENCERRADA = (
+    "marca presença", "marca presenca", "anuncia projeto aprovado",
+    "propostas classificadas", "divulga propostas", "disponibiliza simulador",
+    "plataforma inédita", "plataforma inedita", "chamada encerrada",
+    "ver resultado", "em avaliação", "em avaliacao", "resultado final",
+    "resultado preliminar", "linha iv encerrada", "linha v encerrada",
+    "linha vi encerrada", "feimec"
+)
+
+
+def eh_noticia_ou_resultado(titulo: str, link: str = "") -> bool:
+    """Identifica notícias de eventos, anúncios de resultados ou chamadas já encerradas (que não devem ir para Editais)."""
+    comb = f"{' '.join(str(titulo or '').split()).lower()} {str(link or '').lower()}"
+    if any(p in comb for p in PADROES_NOTICIA_OU_ENCERRADA):
+        return True
+    if re.search(r"\b(?:linha\s+[ivx]+\s*[·\-]\s*\d{2}/\d{2}/20\d{2})\b", comb):
+        return True
+    return False
+
+
 def eh_oportunidade_valida(titulo: str, link: str = "") -> bool:
-    """Valida se o item extraído é realmente um edital/chamada aberta de PD&I e não um link genérico, catálogo estático, imagem ou encerrado."""
+    """Valida se o item extraído é realmente um edital/chamada aberta de PD&I e não um link genérico, catálogo estático, imagem, notícia ou encerrado."""
     if not titulo:
+        return False
+    if eh_noticia_ou_resultado(titulo, link):
         return False
     t_limpo = " ".join(titulo.split()).strip().lower()
     if len(t_limpo) < 10 or t_limpo in TITULOS_DESCARTAVEIS_EXATOS:
@@ -3677,10 +3699,34 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
 
         alertas_saude = atualizar_saude_fontes(memoria, resultados_saude)
 
-        STATUS_VARREDURA["mensagem"] = f"Analisando {len(candidatos_brutos)} novos candidatos..."
-        novos_qualificados = analisar_candidatos_com_gemini(candidatos_brutos) if candidatos_brutos else []
-
+        # Separa notícias/anúncios de resultados em lista dedicada (memoria["noticias"]) sem poluir editais
         hoje_br = datetime.date.today().strftime("%d/%m/%Y")
+        noticias_lista = memoria.setdefault("noticias", [])
+        links_noticias = {str(n.get("link", "")).strip() for n in noticias_lista if isinstance(n, dict)}
+        candidatos_editais: List[Dict[str, str]] = []
+        for cand in candidatos_brutos:
+            tit_c = cand.get("titulo_bruto", "")
+            lnk_c = cand.get("link", "")
+            if eh_noticia_ou_resultado(tit_c, lnk_c):
+                if lnk_c and lnk_c not in links_noticias and "encerrada" not in tit_c.lower() and "em avaliação" not in tit_c.lower():
+                    noticias_lista.insert(
+                        0,
+                        {
+                            "orgao": cand.get("orgao", "Fomento"),
+                            "titulo": _normalizar_titulo_caixa_alta(tit_c)[:180],
+                            "data": hoje_br,
+                            "link": lnk_c,
+                            "resumo": (cand.get("contexto_listagem") or tit_c)[:240],
+                        },
+                    )
+                    links_noticias.add(lnk_c)
+            else:
+                candidatos_editais.append(cand)
+        memoria["noticias"] = noticias_lista[:25]
+
+        STATUS_VARREDURA["mensagem"] = f"Analisando {len(candidatos_editais)} novos candidatos..."
+        novos_qualificados = analisar_candidatos_com_gemini(candidatos_editais) if candidatos_editais else []
+
         novos_count = 0
         retificacoes_detectadas: List[Dict[str, Any]] = []
         titulos_existentes = {str(e.get("titulo", "")).strip().lower() for e in historico_editais.values()}

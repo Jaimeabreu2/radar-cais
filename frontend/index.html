@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261202_cais_blue_v23">
+  <link rel="stylesheet" href="style.css?v=20261205_noticias_v25">
 </head>
 
 <body>
@@ -94,6 +94,18 @@
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
           <span>CSV</span>
+        </button>
+
+        <!-- Botão discreto de Notificações (abre tela dedicada de Notícias e Resultados de Fomento) -->
+        <button class="botao botao-secundario botao-utilitario-discreto btn-noticias-sino" id="btnAbrirNoticias"
+          type="button" title="Ver Notícias e Resultados de Fomento (separados da lista principal de editais)"
+          aria-label="Notícias e Resultados de Fomento">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="contador-noticias-sino" id="contadorNoticiasSino" style="display:none;">0</span>
         </button>
 
         <!-- Botão Principal de Varredura -->
@@ -359,10 +371,14 @@
     <section class="painel-filtros recolhido" id="painelFiltros" style="display:none;">
       <div class="cabecalho-painel-filtros">
         <span class="titulo-painel-filtros">Busca e Filtros Rápidos <span class="dica-atalho-inline">(pressione <code>/</code> ou clique para filtrar)</span></span>
-        <button type="button" class="btn-toggle-filtros" id="btnToggleFiltros" aria-expanded="false"
-          title="Expandir ou encolher a barra de busca, atalhos e filtros">
-          <span id="textoToggleFiltros">▼ Mostrar filtros</span>
-        </button>
+        <div class="acoes-cabecalho-filtros">
+          <button type="button" class="badge-filtro-ativo-topo" id="badgeFiltroAtivoTopo" style="display:none;"
+            title="Clique para limpar os filtros ativos e voltar a ver todos os editais vigentes"></button>
+          <button type="button" class="btn-toggle-filtros" id="btnToggleFiltros" aria-expanded="false"
+            title="Expandir ou encolher a barra de busca, atalhos e filtros">
+            <span id="textoToggleFiltros">▼ Mostrar filtros</span>
+          </button>
+        </div>
       </div>
 
       <div class="corpo-painel-filtros" id="corpoPainelFiltros" style="display:none;">
@@ -853,11 +869,12 @@
       </div>
       <div class="rodape-links">
         <span>FINEP • Petrobras • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC • BNDES • Horizon Europe</span>
+        <div class="rodape-atalhos">Atalhos: <code>/</code> Buscar • <code>A</code> Assistente IA • <code>T</code> Mapa Top 5 • <code>←</code><code>→</code> Navegar • <code>Esc</code> Fechar</div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261202_mapa_v24"></script>
+  <script src="app.js?v=20261205_noticias_v25"></script>
 </body>
 
 </html>

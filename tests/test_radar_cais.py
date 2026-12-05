@@ -63,6 +63,7 @@ class TestRadarCais(unittest.TestCase):
             self.assertNotEqual(titulo.strip().lower(), "busca de chamadas abertas", f"Título genérico de página de busca em {id_ed}")
             self.assertNotIn("consultar cronograma", str(ed.get("prazo_submissao", "")).lower(), f"Prazo não extraído do PDF/página em {id_ed}")
             self.assertTrue(bool(ed.get("cronograma_etapas")), f"Campo cronograma_etapas ausente em {id_ed}")
+            self.assertFalse(ag.eh_noticia_ou_resultado(titulo, link), f"Notícia ou chamada encerrada indevida em editais ({id_ed}): {titulo}")
 
     def test_03_matematica_score_e_semaforo_de_prazos(self):
         """Valida o cálculo da Nota CAIS (0 a 10) e impede que editais vencidos recebam recomendação GO."""

@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const boxPredicaoMlModal = document.getElementById('boxPredicaoMlModal');
   const CHAVE_STORAGE_GEMINI = 'radar_cais_gemini_api_key_v1';
   let indiceVetorialRag = null;
+  let noticiasFomento = [];
 
   // Inicialização
   inicializar();
@@ -257,6 +258,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (btnLimparFiltrosTopo) {
       btnLimparFiltrosTopo.addEventListener('click', resetarFiltros);
+    }
+    const badgeFiltroAtivoTopo = document.getElementById('badgeFiltroAtivoTopo');
+    if (badgeFiltroAtivoTopo) {
+      badgeFiltroAtivoTopo.addEventListener('click', resetarFiltros);
+    }
+    const btnAbrirNoticias = document.getElementById('btnAbrirNoticias');
+    if (btnAbrirNoticias) {
+      btnAbrirNoticias.addEventListener('click', abrirTelaNoticias);
     }
 
     // Encolher / Expandir painel de filtros para visual ainda mais limpo
@@ -669,6 +678,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function processarDados(dados) {
+    noticiasFomento = Array.isArray(dados && dados.noticias) ? dados.noticias : [];
+    const contadorSino = document.getElementById('contadorNoticiasSino');
+    if (contadorSino) {
+      contadorSino.textContent = String(noticiasFomento.length);
+      contadorSino.style.display = noticiasFomento.length > 0 ? 'inline-flex' : 'none';
+    }
     if (dados && dados.gestao_interna && typeof dados.gestao_interna === 'object') {
       gestaoInterna = { ...dados.gestao_interna, ...gestaoInterna };
       salvarGestaoLocal(false);
@@ -984,6 +999,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const temFiltroAtivo = Boolean(termo || decisao || orgao || prazo || laboratorio || filtrarApenasFavoritos || filtrarApenasNovos7d || (chkOcultarEncerrados && !chkOcultarEncerrados.checked));
     if (btnLimparFiltrosTopo) {
       btnLimparFiltrosTopo.style.display = temFiltroAtivo ? 'inline-flex' : 'none';
+    }
+    const badgeFiltroAtivoEl = document.getElementById('badgeFiltroAtivoTopo');
+    if (badgeFiltroAtivoEl) {
+      if (temFiltroAtivo) {
+        const qtdAtivos = [termo, decisao, orgao, prazo, laboratorio, filtrarApenasFavoritos, filtrarApenasNovos7d, (chkOcultarEncerrados && !chkOcultarEncerrados.checked)].filter(Boolean).length;
+        badgeFiltroAtivoEl.textContent = `${qtdAtivos} filtro${qtdAtivos > 1 ? 's' : ''} ativo${qtdAtivos > 1 ? 's' : ''} • Limpar ✕`;
+        badgeFiltroAtivoEl.style.display = 'inline-flex';
+      } else {
+        badgeFiltroAtivoEl.style.display = 'none';
+      }
     }
     sincronizarChipsComSelects();
     renderizarResultados();
@@ -3336,6 +3361,181 @@ ${ed.parceiros_sugeridos}
         btn.addEventListener('click', () => copiarNoMapa(txtItem, 'Resumo do edital copiado!'));
       }
     });
+  }
+
+  function abrirTelaNoticias() {
+    const hojeBR = obterDataHojeBR();
+    const janelaNot = window.open('', '_blank');
+    if (!janelaNot) {
+      exibirToast('Permita pop-ups no navegador para abrir a tela de Notícias de Fomento.', 'error');
+      return;
+    }
+
+    const itensHtml = noticiasFomento.length > 0
+      ? noticiasFomento.map((n, idx) => {
+          const urlSeg = sanitizarUrlSegura(n.link || '');
+          const linkBtn = urlSeg
+            ? `<a href="${escapeHtml(urlSeg)}" target="_blank" rel="noopener noreferrer" class="btn-ler-noticia">Ler na fonte oficial ↗</a>`
+            : '';
+          return `
+            <article class="card-noticia">
+              <div class="topo-noticia">
+                <div class="tags-noticia">
+                  <span class="tag-tipo-noticia">📰 NOTÍCIA / ANÚNCIO</span>
+                  <span class="tag-orgao-noticia">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
+                </div>
+                <span class="data-noticia">${escapeHtml(n.data || hojeBR)}</span>
+              </div>
+              <h2 class="titulo-noticia">${idx + 1}. ${escapeHtml(n.titulo || '')}</h2>
+              <p class="resumo-noticia">${escapeHtml(n.resumo || n.titulo || '')}</p>
+              <div class="rodape-noticia">${linkBtn}</div>
+            </article>
+          `;
+        }).join('')
+      : `<div class="vazio-noticias">Nenhuma notícia recente registrada no momento. Novos anúncios e resultados dos órgãos de fomento aparecerão aqui automaticamente, separados da lista principal de editais.</div>`;
+
+    janelaNot.document.write(`
+      <!DOCTYPE html>
+      <html lang="pt-BR">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Notícias e Resultados de Fomento — Radar CAIS (${hojeBR})</title>
+        <style>
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #1B3B5C;
+            background-image:
+              radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.22), transparent 72%),
+              linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
+            background-attachment: fixed;
+            color: #090D16;
+            line-height: 1.58;
+            padding: 24px 16px 48px;
+            min-height: 100vh;
+          }
+          .container { max-width: 900px; margin: 0 auto; }
+          .topo {
+            background: linear-gradient(135deg, rgba(25, 102, 168, 0.96) 0%, rgba(36, 128, 198, 0.96) 52%, rgba(45, 146, 218, 0.96) 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(186, 230, 253, 0.48);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 28px rgba(11, 37, 69, 0.30);
+          }
+          .eyebrow {
+            display: inline-block;
+            background: rgba(250, 204, 21, 0.22);
+            color: #FDE047;
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+          }
+          h1 { margin: 0; font-size: 21px; line-height: 1.3; }
+          .sub { margin: 6px 0 0; font-size: 13.5px; color: #E0F2FE; }
+          .aviso-separacao {
+            background: rgba(255, 251, 235, 0.90);
+            border: 1px solid #F59E0B;
+            border-left: 5px solid #D97706;
+            color: #78350F;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 600;
+          }
+          .card-noticia {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            border-left: 4px solid #0284C7;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 20px -6px rgba(11, 37, 69, 0.25);
+            transition: transform 0.18s ease, background-color 0.18s ease;
+          }
+          .card-noticia:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+          }
+          .topo-noticia {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+          }
+          .tags-noticia { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+          .tag-tipo-noticia {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #F59E0B;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+          }
+          .tag-orgao-noticia {
+            background: #0B2545;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 6px;
+          }
+          .data-noticia { font-family: 'Consolas', monospace; font-size: 12px; color: #334155; font-weight: 700; }
+          .titulo-noticia { margin: 0 0 6px; font-size: 15.5px; color: #090D16; line-height: 1.35; }
+          .resumo-noticia { margin: 0 0 12px; font-size: 13px; color: #1E293B; }
+          .rodape-noticia { display: flex; justify-content: flex-end; }
+          .btn-ler-noticia {
+            display: inline-flex;
+            align-items: center;
+            background: #0B2545;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 7px;
+          }
+          .btn-ler-noticia:hover { background: #0284C7; }
+          .vazio-noticias {
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            color: #334155;
+            font-size: 14px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <header class="topo">
+            <span class="eyebrow">🔔 Central de Notícias • Não são Editais Abertos</span>
+            <h1>Notícias, Eventos e Resultados de Fomento em PD&amp;I</h1>
+            <p class="sub">Comunicados captados automaticamente nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — mantidos separados da tela principal de editais.</p>
+          </header>
+          <div class="aviso-separacao">
+            ℹ️ Esta tela reúne exclusivamente <strong>notícias, resultados divulgados e eventos</strong> de órgãos financiadores. Para oportunidades abertas de submissão, utilize a tela principal do Radar CAIS.
+          </div>
+          ${itensHtml}
+        </div>
+      </body>
+      </html>
+    `);
+    janelaNot.document.close();
   }
 
   function escapeHtml(str) {
