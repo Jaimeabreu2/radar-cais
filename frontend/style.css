@@ -5091,3 +5091,710 @@ body {
     width: auto;
   }
 }
+
+/* ==============================================================================
+   ESCALA REFINADA (~10% MAIS DELICADA) NOS CARDS E ÍCONES DA HOME (SEM AFETAR O CABEÇALHO)
+   ============================================================================== */
+.banner-didatico {
+  padding-top: 14px;
+  padding-bottom: 10px;
+}
+
+.caixa-passo-a-passo.recolhida {
+  padding: 7px 14px;
+  border-radius: 9px;
+}
+
+.indicador-secao {
+  font-size: 9.5px;
+  padding: 2px 7px;
+}
+
+.resumo-guia-encolhido {
+  font-size: 11.5px;
+}
+
+.btn-toggle-guia,
+.btn-toggle-filtros {
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+/* KPIs (~10% mais compactos e elegantes) */
+.grid-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.card-kpi {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 13px 16px;
+  border-radius: 10px;
+  border-top-width: 2.5px;
+}
+
+.card-kpi.kpi-verde {
+  background: linear-gradient(160deg, rgba(240, 253, 244, 0.88) 0%, rgba(255, 255, 255, 0.85) 75%);
+}
+
+.card-kpi.kpi-vermelho {
+  background: linear-gradient(160deg, rgba(255, 241, 242, 0.88) 0%, rgba(255, 255, 255, 0.85) 75%);
+}
+
+.kpi-topo {
+  margin-bottom: 6px;
+}
+
+.kpi-rotulo {
+  font-size: 10.5px;
+}
+
+.kpi-icone svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kpi-numero {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.kpi-max {
+  font-size: 13.5px;
+}
+
+.kpi-legenda {
+  font-size: 11px;
+}
+
+/* Painel de busca/filtros e barra de resultados ~10% mais delicados */
+.painel-filtros {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  gap: 11px;
+  border-radius: 10px;
+}
+
+.painel-filtros.recolhido {
+  padding: 8px 14px;
+}
+
+.titulo-painel-filtros {
+  font-size: 11px;
+}
+
+.dica-atalho-inline {
+  font-size: 10.5px;
+}
+
+.icone-lupa svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-modo svg {
+  width: 12.5px;
+  height: 12.5px;
+}
+
+.cabecalho-resultados {
+  padding: 8px 14px;
+  margin-bottom: 13px;
+}
+
+.contador-editais {
+  font-size: 12.5px;
+}
+
+.toggle-ocultar-encerrados,
+.btn-densidade-compacta,
+.ordenador-simples,
+.ordenador-simples select {
+  font-size: 11.5px;
+}
+
+/* Cartões de Editais e Ícones Internos (~10% mais delicados) */
+.grid-cartoes {
+  grid-template-columns: repeat(auto-fill, minmax(332px, 1fr));
+  gap: 14px;
+}
+
+.cartao-edital {
+  padding: 15px 17px;
+  border-radius: 10px;
+  border-left-width: 4px !important;
+}
+
+.topo-cartao {
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.grupo-badges {
+  gap: 5px;
+}
+
+.btn-favorito-card {
+  width: 23px;
+  height: 23px;
+  font-size: 12.5px;
+}
+
+.badge-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  gap: 4px;
+}
+
+.nota-circulo {
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.mini-trilho-nota {
+  min-width: 50px;
+  height: 3px;
+}
+
+.titulo-edital {
+  font-size: 14px;
+  line-height: 1.38;
+  min-height: 38px;
+  margin-bottom: 6px;
+}
+
+.resumo-curto-card {
+  font-size: 11.5px;
+  line-height: 1.45;
+  min-height: 33px;
+  margin-bottom: 11px;
+}
+
+.pilares-card {
+  padding: 8px 10px;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.pilar-label {
+  font-size: 9.5px;
+  margin-bottom: 2px;
+}
+
+.pilar-valor {
+  font-size: 11.5px;
+}
+
+.rodape-acao-card {
+  padding-top: 9px;
+}
+
+.rodape-acao-card .badge-lab-cais {
+  font-size: 9.8px;
+  padding: 2px 7px;
+}
+
+.btn-link-direto-card {
+  width: 25px;
+  height: 25px;
+}
+
+.btn-link-direto-card svg {
+  width: 11.5px;
+  height: 11.5px;
+}
+
+.btn-resumo-rapido-card {
+  font-size: 10.5px;
+  padding: 4px 8px;
+}
+
+.btn-ver-detalhes-card {
+  font-size: 11px;
+  padding: 4px 10px;
+  gap: 4px;
+}
+
+.seta-acao {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .grid-cartoes {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .cartao-edital {
+    padding: 13px 13px;
+  }
+
+  .titulo-edital {
+    font-size: 13.8px;
+    min-height: 0;
+  }
+
+  .resumo-curto-card {
+    min-height: 0;
+    margin-bottom: 9px;
+  }
+
+  .kpi-numero {
+    font-size: 22px;
+  }
+
+  .btn-link-direto-card {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==============================================================================
+   REFINAMENTO ENTERPRISE SÓBRIO (STRIPE / LINEAR / CARTA / CRUNCHBASE)
+   Menos sombras/gradientes/caixas, mais hierarquia tipográfica, grid limpo e credibilidade.
+   (Mantém o cabeçalho Azul CAIS intacto)
+   ============================================================================== */
+body {
+  background-color: #142B47;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, #142B47 0%, #193658 55%, #132842 100%);
+  background-size: 24px 24px, 100% 100%;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Faixas recolhidas (Como Funciona e Filtros) integradas ao fundo escuro:
+   elimina o "sanduíche de caixas brancas" e destaca os KPIs e Editais */
+.caixa-passo-a-passo.recolhida,
+.painel-filtros.recolhido {
+  background: rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(186, 230, 253, 0.16) !important;
+  box-shadow: none !important;
+  border-radius: 7px;
+}
+
+.caixa-passo-a-passo.recolhida .indicador-secao {
+  background: rgba(255, 255, 255, 0.10);
+  color: #BAE6FD;
+  border: 1px solid rgba(186, 230, 253, 0.22);
+}
+
+.caixa-passo-a-passo.recolhida .resumo-guia-encolhido {
+  color: #CBD5E1;
+}
+
+.painel-filtros.recolhido .titulo-painel-filtros {
+  color: #E2E8F0;
+}
+
+.painel-filtros.recolhido .dica-atalho-inline {
+  color: #94A3B8;
+}
+
+.painel-filtros.recolhido .dica-atalho-inline code {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(186, 230, 253, 0.25);
+  color: #E0F2FE;
+}
+
+.caixa-passo-a-passo.recolhida .btn-toggle-guia,
+.painel-filtros.recolhido .btn-toggle-filtros {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(186, 230, 253, 0.24);
+  color: #E2E8F0;
+  border-radius: 6px;
+}
+
+.caixa-passo-a-passo.recolhida .btn-toggle-guia:hover,
+.painel-filtros.recolhido .btn-toggle-filtros:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+/* Quando expandidos, voltam a superfícies brancas limpas */
+.caixa-passo-a-passo:not(.recolhida),
+.painel-filtros:not(.recolhido) {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(4, 15, 30, 0.16) !important;
+}
+
+/* KPIs: superfície branca limpa, sem wash colorido, borda hairline e tabular-nums */
+.card-kpi {
+  background: #FFFFFF !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(203, 213, 225, 0.88);
+  border-top: 2px solid #0B2545;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(4, 15, 30, 0.14);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.card-kpi.kpi-verde {
+  background: #FFFFFF !important;
+  border-color: rgba(203, 213, 225, 0.88);
+  border-top: 2px solid #059669;
+}
+
+.card-kpi.kpi-vermelho {
+  background: #FFFFFF !important;
+  border-color: rgba(203, 213, 225, 0.88);
+  border-top: 2px solid #E11D48;
+}
+
+.card-kpi.kpi-clicavel:hover {
+  transform: translateY(-1px);
+  border-color: #7DD3FC;
+  box-shadow: 0 4px 12px rgba(4, 15, 30, 0.20);
+}
+
+.kpi-numero {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+}
+
+.kpi-rotulo {
+  letter-spacing: 0.055em;
+  color: #64748B;
+}
+
+.kpi-legenda {
+  color: #64748B;
+}
+
+/* Barra de resultados discreta e alinhada */
+.cabecalho-resultados {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(186, 230, 253, 0.14);
+  border-radius: 7px;
+}
+
+.toggle-ocultar-encerrados,
+.btn-densidade-compacta,
+.ordenador-simples select {
+  border-radius: 6px;
+}
+
+/* Cartões de Editais: SaaS Enterprise limpo (sem excesso de sombras, gradientes ou caixas) */
+.cartao-edital {
+  background: #FFFFFF !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(203, 213, 225, 0.90) !important;
+  border-left: 3px solid #64748B !important;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(4, 15, 30, 0.12) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.cartao-edital.cartao-go {
+  background: #FFFFFF !important;
+  border-left-color: #10B981 !important;
+}
+
+.cartao-edital.cartao-avaliar {
+  background: #FFFFFF !important;
+  border-left-color: #D97706 !important;
+}
+
+.cartao-edital.cartao-encerrado {
+  background: #F8FAFC !important;
+  border-left-color: #94A3B8 !important;
+}
+
+.cartao-edital.cartao-urgente {
+  border-left-color: #E11D48 !important;
+}
+
+.cartao-edital.card-visto-hoje {
+  background: #F8FAFC !important;
+}
+
+.cartao-edital:hover {
+  background: #FFFFFF !important;
+  transform: translateY(-2px);
+  border-color: #7DD3FC !important;
+  box-shadow: 0 8px 20px -6px rgba(4, 15, 30, 0.24) !important;
+}
+
+/* Redução de ruído visual no topo do card */
+.btn-favorito-card {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #94A3B8;
+}
+
+.btn-favorito-card:hover {
+  background: #FEF3C7;
+  border-color: #FDE68A;
+  color: #D97706;
+}
+
+.btn-favorito-card.ativo {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+  color: #D97706;
+  box-shadow: none;
+}
+
+.badge-tag {
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.badge-orgao {
+  background-color: #1E293B;
+  border-color: #1E293B;
+  color: #F8FAFC;
+}
+
+.badge-go {
+  background-color: #ECFDF5;
+  color: #047857;
+  border-color: #A7F3D0;
+}
+
+.badge-avaliar {
+  background-color: #FFFBEB;
+  color: #B45309;
+  border-color: #FDE68A;
+}
+
+.badge-encerrado,
+.badge-urgente {
+  background-color: #FFF1F2;
+  color: #BE123C;
+  border-color: #FECDD3;
+}
+
+/* Nota CAIS mais discreta e precisa (sem caixa pesada) */
+.cartao-edital .nota-circulo {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.cartao-edital.cartao-go .nota-circulo {
+  color: #047857;
+}
+
+.cartao-edital.cartao-avaliar .nota-circulo {
+  color: #B45309;
+}
+
+.cartao-edital.cartao-encerrado .nota-circulo {
+  color: #9F1239;
+}
+
+.mini-trilho-nota {
+  height: 2.5px;
+  min-width: 52px;
+  background: #E2E8F0;
+}
+
+.titulo-edital {
+  color: #0F172A;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.resumo-curto-card {
+  color: #475569;
+}
+
+/* Bloco Recurso / Prazo: neutro limpo com divisor vertical 1px */
+.cartao-edital .pilares-card {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 6px;
+  box-shadow: none;
+  gap: 0;
+  padding: 7px 10px;
+}
+
+.cartao-edital .pilares-card .pilar-item:first-child {
+  padding-right: 10px;
+  border-right: 1px solid #E2E8F0;
+}
+
+.cartao-edital .pilares-card .pilar-item:last-child {
+  padding-left: 10px;
+}
+
+.pilar-label {
+  color: #64748B;
+  letter-spacing: 0.045em;
+}
+
+.pilar-valor {
+  font-variant-numeric: tabular-nums;
+  color: #0F172A;
+}
+
+.pilar-valor.valor-grana {
+  color: #0369A1;
+}
+
+/* Rodapé do card: metadado limpo + ações ghost + 1 único CTA sólido */
+.rodape-acao-card {
+  border-top: 1px solid #F1F5F9;
+}
+
+.rodape-acao-card .badge-lab-cais {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #64748B;
+  font-weight: 500;
+  font-size: 10.5px;
+  max-width: 54%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-link-direto-card,
+.btn-resumo-rapido-card {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #64748B;
+  border-radius: 6px;
+}
+
+.btn-link-direto-card:hover,
+.btn-resumo-rapido-card:hover {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #0F172A;
+}
+
+.btn-ver-detalhes-card {
+  background-color: #0F294A;
+  border-color: #0F294A;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 5px 11px;
+}
+
+.cartao-edital:hover .btn-ver-detalhes-card {
+  background-color: #0284C7;
+  border-color: #0284C7;
+}
+
+/* Popover de notificações: borda hairline e sombra contida */
+.popover-noticias {
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 12px 30px rgba(4, 15, 30, 0.30);
+}
+
+.item-popover-noticia {
+  border-radius: 6px;
+  border-left-width: 2.5px;
+}
+
+@media (max-width: 480px) {
+  .cartao-edital .pilares-card .pilar-item:first-child {
+    padding-right: 0;
+    padding-bottom: 6px;
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .cartao-edital .pilares-card .pilar-item:last-child {
+    padding-left: 0;
+    padding-top: 6px;
+  }
+}
+
+/* ==============================================================================
+   ESCALA ESTRITA DE 8PX + RESPIRO VERTICAL CALIBRADO + ALINHAMENTO SVG LUCIDE
+   ============================================================================== */
+.titulo-popover-svg {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-didatico {
+  padding: 16px 0 12px;
+}
+
+.caixa-passo-a-passo.recolhida {
+  padding: 8px 16px;
+}
+
+.grid-kpis {
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card-kpi {
+  padding: 16px;
+}
+
+.kpi-topo {
+  margin-bottom: 8px;
+}
+
+.painel-filtros {
+  padding: 16px;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.painel-filtros.recolhido {
+  padding: 8px 16px;
+}
+
+.cabecalho-resultados {
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.grid-cartoes {
+  gap: 16px;
+}
+
+.cartao-edital {
+  padding: 16px;
+}
+
+.topo-cartao {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.titulo-edital {
+  margin-bottom: 8px;
+}
+
+.resumo-curto-card {
+  margin-bottom: 12px;
+}
+
+.cartao-edital .pilares-card {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.rodape-acao-card {
+  padding-top: 12px;
+}
+
+.area-resultados {
+  margin-bottom: 48px;
+}

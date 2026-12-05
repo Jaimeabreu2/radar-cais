@@ -1249,7 +1249,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="badge-lab-cais" title="Laboratório / Núcleo CAIS com maior aderência técnica">${escapeHtml(labCais)}</span>
           <div style="display:flex; gap:6px; align-items:center;">
             <a href="${escapeHtml(sanitizarUrlSegura(ed.link))}" target="_blank" rel="noopener noreferrer" class="btn-link-direto-card" title="Abrir página oficial do órgão em nova aba">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
             <button type="button" class="btn-resumo-rapido-card" title="Copiar sumário executivo">
               Copiar
@@ -2829,7 +2829,7 @@ ${ed.parceiros_sugeridos}
         <div class="folha">
           <div class="acoes-topo">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <button class="btn-copiar-pauta" id="btnVoltarHomeSecundaria" type="button" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
+              <button class="btn-copiar-pauta" id="btnVoltarHomeSecundaria" type="button" style="display:inline-flex;align-items:center;gap:6px;" title="Voltar para a tela principal do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
               <span class="badge-recorte">${escapeHtml(rotuloRecorte)}</span>
             </div>
             <div class="botoes-acoes">
@@ -3344,7 +3344,7 @@ ${ed.parceiros_sugeridos}
               </p>
             </div>
             <div class="acoes-topo">
-              <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
+              <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" style="display:inline-flex;align-items:center;gap:6px;" title="Voltar para a tela principal do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
               <button type="button" class="btn btn-primario" id="btnCopiarChefeTopo">Copiar Mensagem para o Chefe</button>
               <button type="button" class="btn btn-claro" id="btnImprimirMapa">Imprimir / Salvar PDF</button>
             </div>
@@ -3423,9 +3423,7 @@ ${ed.parceiros_sugeridos}
 
   function vincularBotaoVoltarHome(janelaFilha) {
     if (!janelaFilha || !janelaFilha.document) return;
-    const btnVoltar = janelaFilha.document.querySelector('#btnVoltarHomeSecundaria');
-    if (!btnVoltar) return;
-    btnVoltar.addEventListener('click', () => {
+    const voltarParaHome = () => {
       try {
         if (janelaFilha.opener && !janelaFilha.opener.closed) {
           janelaFilha.opener.focus();
@@ -3434,7 +3432,19 @@ ${ed.parceiros_sugeridos}
         }
       } catch (_) {}
       janelaFilha.location.href = `${window.location.origin}${window.location.pathname}`;
-    });
+    };
+    const btnVoltar = janelaFilha.document.querySelector('#btnVoltarHomeSecundaria');
+    if (btnVoltar) btnVoltar.addEventListener('click', voltarParaHome);
+    const logoHomeSec = janelaFilha.document.querySelector('#btnLogoHomeSecundaria');
+    if (logoHomeSec) {
+      logoHomeSec.addEventListener('click', voltarParaHome);
+      logoHomeSec.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          voltarParaHome();
+        }
+      });
+    }
   }
 
   function renderizarPopoverNoticias() {
@@ -3490,8 +3500,8 @@ ${ed.parceiros_sugeridos}
             <article class="card-noticia ${isFocada ? 'card-noticia-destaque' : ''}" id="noticiaItem${n._origIdx}">
               <div class="topo-noticia">
                 <div class="tags-noticia">
-                  ${isFocada ? '<span class="tag-selecionada">★ SELECIONADA</span>' : ''}
-                  <span class="tag-tipo-noticia">📰 NOTÍCIA / ANÚNCIO</span>
+                  ${isFocada ? '<span class="tag-selecionada"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Selecionada</span></span>' : ''}
+                  <span class="tag-tipo-noticia"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Notícia / Anúncio</span></span>
                   <span class="tag-orgao-noticia">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
                 </div>
                 <span class="data-noticia">${escapeHtml(n.data || hojeBR)}</span>
@@ -3522,37 +3532,127 @@ ${ed.parceiros_sugeridos}
               linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
             background-attachment: fixed;
             color: #090D16;
-            line-height: 1.58;
-            padding: 24px 16px 48px;
+            line-height: 1.56;
+            padding: 0 0 48px;
             min-height: 100vh;
           }
-          .container { max-width: 920px; margin: 0 auto; }
-          .topo {
+          .header-institucional-noticias {
+            position: sticky;
+            top: 0;
+            z-index: 100;
             background: linear-gradient(135deg, rgba(25, 102, 168, 0.96) 0%, rgba(36, 128, 198, 0.96) 52%, rgba(45, 146, 218, 0.96) 100%);
-            color: #FFFFFF;
-            border: 1px solid rgba(186, 230, 253, 0.48);
-            border-radius: 14px;
-            padding: 22px 26px;
-            margin-bottom: 18px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(186, 230, 253, 0.42);
+            box-shadow: 0 6px 22px rgba(11, 37, 69, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            padding: 11px 16px;
+            margin-bottom: 22px;
+          }
+          .header-noticias-inner {
+            max-width: 1040px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
-            box-shadow: 0 10px 28px rgba(11, 37, 69, 0.30);
+          }
+          .logo-home-sec {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            cursor: pointer;
+            padding: 3px 6px;
+            margin: -3px -6px;
+            border-radius: 10px;
+            transition: background-color 0.15s ease;
+          }
+          .logo-home-sec:hover { background: rgba(255, 255, 255, 0.10); }
+          .logo-icone-sec {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(224, 242, 254, 0.48);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          }
+          .logo-titulo-sec {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          }
+          .tag-central-sec {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            border: 1px solid rgba(224, 242, 254, 0.45);
+            padding: 2px 8px;
+            border-radius: 999px;
+          }
+          .logo-sub-sec {
+            font-size: 11.5px;
+            color: #E0F2FE;
+            margin-top: 1px;
+          }
+          .header-acoes-sec {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+          .pill-status-sec {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(11, 37, 69, 0.28);
+            border: 1px solid rgba(224, 242, 254, 0.35);
+            color: #F0F9FF;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+          }
+          .container { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+          .topo {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            border: 1px solid rgba(186, 230, 253, 0.32);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
           }
           .btn-voltar-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             background: linear-gradient(180deg, #0B2545 0%, #07192E 100%);
             color: #FFFFFF;
             border: 1px solid rgba(186, 230, 253, 0.48);
-            border-radius: 8px;
-            padding: 9px 15px;
+            border-radius: 6px;
+            padding: 8px 14px;
             font-family: inherit;
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 12.5px;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(4, 15, 30, 0.32);
+            box-shadow: 0 2px 8px rgba(4, 15, 30, 0.24);
           }
           .btn-voltar-home:hover { background: #0F3460; border-color: #7DD3FC; }
           .eyebrow {
@@ -3560,27 +3660,31 @@ ${ed.parceiros_sugeridos}
             background: rgba(250, 204, 21, 0.22);
             color: #FDE047;
             border: 1px solid rgba(250, 204, 21, 0.55);
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            padding: 3px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
           }
-          h1 { margin: 0; font-size: 21px; line-height: 1.3; }
-          .sub { margin: 6px 0 0; font-size: 13.5px; color: #E0F2FE; }
+          h1 { margin: 0; font-size: 19px; line-height: 1.3; }
+          .sub { margin: 4px 0 0; font-size: 13px; color: #E0F2FE; }
           .aviso-separacao {
-            background: rgba(255, 251, 235, 0.90);
-            border: 1px solid #F59E0B;
-            border-left: 5px solid #D97706;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-left: 3px solid #D97706;
             color: #78350F;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 12px 16px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
           }
+          .aviso-separacao svg { flex-shrink: 0; margin-top: 2px; color: #D97706; }
           .card-noticia {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
@@ -3613,21 +3717,29 @@ ${ed.parceiros_sugeridos}
           }
           .tags-noticia { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
           .tag-selecionada {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             background: #0284C7;
             color: #FFFFFF;
             font-size: 10.5px;
-            font-weight: 800;
+            font-weight: 700;
+            text-transform: uppercase;
             padding: 2px 8px;
-            border-radius: 999px;
+            border-radius: 5px;
           }
           .tag-tipo-noticia {
-            background: #FEF3C7;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #FFFBEB;
             color: #92400E;
-            border: 1px solid #F59E0B;
+            border: 1px solid #FDE68A;
             font-size: 10.5px;
-            font-weight: 800;
+            font-weight: 700;
+            text-transform: uppercase;
             padding: 2px 8px;
-            border-radius: 999px;
+            border-radius: 5px;
           }
           .tag-orgao-noticia {
             background: #0B2545;
@@ -3664,20 +3776,43 @@ ${ed.parceiros_sugeridos}
         </style>
       </head>
       <body>
-        <div class="container">
-          <header class="topo">
-            <div>
-              <span class="eyebrow">🔔 Central de Notícias • Não são Editais Abertos</span>
-              <h1>Notícias, Eventos e Resultados de Fomento em PD&amp;I</h1>
-              <p class="sub">Comunicados captados automaticamente nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — separados da lista principal de editais.</p>
+        <header class="header-institucional-noticias">
+          <div class="header-noticias-inner">
+            <div class="logo-home-sec" id="btnLogoHomeSecundaria" role="button" tabindex="0" title="Voltar para a página principal de Editais do Radar CAIS">
+              <div class="logo-icone-sec">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="9" stroke="#E0F2FE" stroke-width="1.75" />
+                  <circle cx="12" cy="12" r="5" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="12" cy="12" r="2" fill="#FFFFFF" />
+                  <path d="M12 3v3M21 12h-3M12 21v-3M3 12h3" stroke="#BAE6FD" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="logo-titulo-sec">Radar CAIS <span class="tag-central-sec">Central de Notícias</span></div>
+                <div class="logo-sub-sec">Inteligência de Editais e Captação de Fomento em PD&amp;I • Instituto CAIS</div>
+              </div>
             </div>
-            <button type="button" class="btn-voltar-home" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal do Radar CAIS">🏠 Voltar ao Radar CAIS</button>
-          </header>
+            <div class="header-acoes-sec">
+              <span class="pill-status-sec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>${noticiasFomento.length} comunicado${noticiasFomento.length === 1 ? '' : 's'} oficial${noticiasFomento.length === 1 ? '' : 'is'}</span></span>
+              <button type="button" class="btn-voltar-home" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal de Editais do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container">
+          <section class="topo">
+            <div>
+              <span class="eyebrow">Comunicados e Resultados • Não são Editais Abertos</span>
+              <h1>Notícias, Eventos e Resultados de Fomento em PD&amp;I</h1>
+              <p class="sub">Publicações informativas captadas nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — separadas da lista principal de editais.</p>
+            </div>
+          </section>
           <div class="aviso-separacao">
-            ℹ️ Esta tela reúne exclusivamente <strong>notícias, resultados divulgados e eventos</strong> de órgãos financiadores. Para oportunidades abertas de submissão, utilize a tela principal do Radar CAIS.
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div>Esta tela reúne exclusivamente <strong>notícias, resultados divulgados e eventos</strong> de órgãos financiadores. Para oportunidades abertas de submissão, clique no logo <strong>Radar CAIS</strong> ou em <strong>Voltar ao Radar CAIS</strong> no topo.</div>
           </div>
           ${itensHtml}
-        </div>
+        </main>
       </body>
       </html>
     `);
