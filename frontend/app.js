@@ -386,7 +386,19 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(timerFecharPopoverNota);
       ancoraAtualPopoverNota = ancoraEl;
 
-      if (ed) {
+      if (ed && ed._tipo === 'composicao_base') {
+        if (popoverNotaTitulo) popoverNotaTitulo.textContent = 'Composição da Base';
+        if (popoverNotaBadge) popoverNotaBadge.textContent = `${ed.total} editais`;
+        if (popoverNotaSub) popoverNotaSub.textContent = 'Por que aparecem menos cartões que o total?';
+        if (popoverNotaPilares) {
+          popoverNotaPilares.innerHTML = `
+            <div class="linha-pilar-popover"><span><span class="peso-tag">ABERTOS</span>Vigentes hoje (na tela)</span><span class="valor-pilar-pop">${ed.vigentes}</span></div>
+            <div class="linha-pilar-popover"><span><span class="peso-tag">HISTÓRICO</span>Encerrados (Preditivo Top 5)</span><span class="valor-pilar-pop">${ed.encerrados}</span></div>
+            <div style="font-size:11px; color:#475569; line-height:1.4; padding-top:2px;">Os ${ed.encerrados} encerrados ficam ocultos por padrão para manter o foco nos editais abertos e alimentam o <strong>Calendário Preditivo</strong>.</div>
+          `;
+        }
+        if (btnExpandirPopoverNota) btnExpandirPopoverNota.style.display = 'none';
+      } else if (ed) {
         const ad = Number(ed.nota_aderencia || 0);
         const ch = Number(ed.nota_chance_aprovacao || 0);
         const fi = Number(ed.nota_financeira || 0);
@@ -429,7 +441,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (expandirDetalhes) {
         popoverNotaFixado = true;
       }
-      atualizarBotaoExpandirNota(expandirDetalhes);
+      if (btnExpandirPopoverNota && !(ed && ed._tipo === 'composicao_base')) {
+        btnExpandirPopoverNota.style.display = '';
+      }
+      atualizarBotaoExpandirNota(expandirDetalhes && !(ed && ed._tipo === 'composicao_base'));
       popoverNotaFlutuante.style.display = 'block';
       posicionarPopoverNota(ancoraEl);
       requestAnimationFrame(() => posicionarPopoverNota(ancoraEl));
@@ -482,6 +497,26 @@ document.addEventListener('DOMContentLoaded', () => {
         fecharPopoverNota();
       }
     }, { passive: true });
+
+    // KPI "Total de Editais" (hover discreto no número 70 explicando Vigentes + Histórico)
+    if (kpiTotal) {
+      kpiTotal.addEventListener('mouseenter', () => {
+        if (popoverNotaFixado || editais.length === 0) return;
+        const encCount = editais.filter(e => {
+          const d = calcularDiasRestantes(e.prazo_submissao);
+          const dec = (e.decisao_recomendada || '').toUpperCase();
+          return (d !== null && d < 0) || dec.includes('ENCERRADO');
+        }).length;
+        const vigCount = Math.max(0, editais.length - encCount);
+        window._abrirPopoverNotaCais(kpiTotal, {
+          _tipo: 'composicao_base',
+          total: editais.length,
+          vigentes: vigCount,
+          encerrados: encCount
+        }, false);
+      });
+      kpiTotal.addEventListener('mouseleave', agendarFecharPopoverNota);
+    }
 
     // KPI "Nota Média CAIS" + botão discreto "Como é calculada?": usa o mesmo Popover (hover + clique expande inline)
     const btnComoCalculada = document.getElementById('btnComoCalculada');
