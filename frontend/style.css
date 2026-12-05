@@ -6052,3 +6052,187 @@ body {
   color: #BE123C;
   border-color: rgba(244, 63, 94, 0.40);
 }
+
+/* ==============================================================================
+   PRECISÃO ENTERPRISE: ALINHAMENTO ÓPTICO, ALTURAS UNIFORMES E CONTRASTE WCAG
+   ============================================================================== */
+/* Faixas recolhidas com botões de altura e peso idênticos (26px) */
+.caixa-passo-a-passo.recolhida .btn-toggle-guia,
+.painel-filtros.recolhido .btn-toggle-filtros {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* KPIs: contraste mais nítido nos rótulos/legendas e números semânticos sóbrios */
+.kpi-rotulo {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.06em;
+}
+
+.kpi-numero {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+}
+
+.kpi-numero.cor-verde {
+  color: #065F46;
+}
+
+.kpi-numero.cor-vermelho {
+  color: #9F1239;
+}
+
+.kpi-legenda {
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+/* Barra de resultados: os 3 controles travados na mesma altura (30px) */
+.controles-resultados-direita {
+  gap: 8px;
+}
+
+.toggle-ocultar-encerrados,
+.btn-densidade-compacta,
+.ordenador-simples select {
+  height: 30px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+.toggle-ocultar-encerrados {
+  padding: 0 10px;
+}
+
+.btn-densidade-compacta {
+  padding: 0 10px;
+}
+
+.ordenador-simples select {
+  padding: 0 10px;
+}
+
+/* Eixo óptico horizontal no topo do cartão */
+.topo-cartao {
+  align-items: center;
+  min-height: 24px;
+}
+
+.grupo-badges {
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-favorito-card {
+  width: 22px;
+  height: 22px;
+  font-size: 12.5px;
+  line-height: 1;
+}
+
+.badge-tag {
+  height: 20px;
+  padding: 0 7px;
+  line-height: 1;
+  font-size: 10px;
+  align-items: center;
+}
+
+.nota-circulo-didatica {
+  gap: 2px;
+  line-height: 1.1;
+}
+
+/* Pilares (Recurso / Prazo): zero quebra de rótulo e contraste institucional AAA */
+.pilar-label {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: #64748B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pilar-valor {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.pilar-valor.valor-grana {
+  color: #075985;
+}
+
+/* Rodapé do cartão: os 3 botões alinhados em exatos 26px */
+.rodape-acao-card {
+  align-items: center;
+  gap: 8px;
+}
+
+.rodape-acao-card .badge-lab-cais {
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.btn-link-direto-card,
+.btn-resumo-rapido-card,
+.btn-ver-detalhes-card {
+  height: 26px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.btn-link-direto-card {
+  width: 26px;
+  padding: 0;
+}
+
+.btn-resumo-rapido-card {
+  padding: 0 8px;
+  font-size: 10.8px;
+  font-weight: 600;
+}
+
+.btn-ver-detalhes-card {
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .toggle-ocultar-encerrados,
+  .ordenador-simples select {
+    height: auto;
+    min-height: 36px;
+  }
+
+  .btn-link-direto-card,
+  .btn-resumo-rapido-card,
+  .btn-ver-detalhes-card {
+    height: 34px;
+  }
+
+  .btn-link-direto-card {
+    width: 34px;
+  }
+}
