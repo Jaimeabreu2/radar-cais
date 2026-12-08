@@ -2,7 +2,7 @@
 **Ciclos executados:** Diaria | **Novos editais:** 1 | **Retificações:** 0 | **Alertas (<= 7 dias):** 7
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (1134 ms)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (876 ms)
 - **Base JSON Pública:** OK (76 editais publicados | 46 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 

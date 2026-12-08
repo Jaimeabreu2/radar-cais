@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let gestaoInterna = carregarGestaoLocal();
 
   // Elementos da Interface
-  const painelInicialLimpo = document.getElementById('painecclInicialLimpo');
+  const painelInicialLimpo = document.getElementById('painelInicialLimpo');
   const painelFiltros = document.getElementById('painelFiltros');
   const areaResultados = document.getElementById('areaResultados');
   const gridCartoes = document.getElementById('gridCartoes');
