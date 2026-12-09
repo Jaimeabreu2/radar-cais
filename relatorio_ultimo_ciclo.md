@@ -1,9 +1,9 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (08/12/2026)
-**Ciclos executados:** Diaria | **Novos editais:** 1 | **Retificações:** 0 | **Alertas (<= 7 dias):** 7
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (09/12/2026)
+**Ciclos executados:** Diaria | **Novos editais:** 1 | **Retificações:** 0 | **Alertas (<= 7 dias):** 5
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (876 ms)
-- **Base JSON Pública:** OK (76 editais publicados | 46 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (178 ms)
+- **Base JSON Pública:** OK (88 editais publicados | 44 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
@@ -17,16 +17,6 @@
 - **Link Oficial:** https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026
 - **Prazo Fatal:** 11/12/2026 | **Valor:** Bolsas de Mestrado, Doutorado, IC e Taxa de Bancada (ver PDF do edital)
 - **Score Ponderado:** 8.75/10 | **Decisão:** GO (Submeter Proposta)
-
-### [CNPq] CNPq / Petrobras — Chamada Pública nº 31/2026: Projeto InspirAÇÃO (Transição Energética & IA)
-- **Link Oficial:** https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026
-- **Prazo Fatal:** 08/12/2026 | **Valor:** Custeio, Capital e Bolsas CNPq/Petrobras (ver PDF do edital)
-- **Score Ponderado:** 8.44/10 | **Decisão:** GO (Submeter Proposta)
-
-### [FINEP] COOPERAMAIS Tecnologia - ICT
-- **Link Oficial:** https://www.finep.gov.br/e/chamada-publica/222684/1060260
-- **Prazo Fatal:** 08/12/2026 | **Valor:** R$ 100 milhões
-- **Score Ponderado:** 8.22/10 | **Decisão:** GO (Submeter Proposta)
 
 ### [PNCP — Compras Públicas] CPSI (Marco Legal da Inovação) — MUNICIPIO DE CHOPINZINHO (PR): Edital nº 40/2026 (Registro de Preços, por um período de 1 ano, podendo ser prorrogado por igual período, para futura e eventual aquis…)
 - **Link Oficial:** https://pncp.gov.br/app/editais/76995414000160/2026/243
