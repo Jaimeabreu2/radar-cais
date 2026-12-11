@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205_mobile_comfort_v40">
+  <link rel="stylesheet" href="style.css?v=20261211_submissao_conforto_v43">
 </head>
 
 <body>
@@ -646,16 +646,19 @@
       <!-- SELETOR DE ABAS -->
       <div class="abas-navegacao-modal">
         <button class="aba-item ativa" id="abaBtnEstrategia" type="button">
-          Visão Geral &amp; Plano de Ação CAIS
+          Visão Geral &amp; Plano
         </button>
-        <button class="aba-item" id="abaBtnNotas" type="button">
-          Detalhamento da Nota (Scorecard)
-        </button>
-        <button class="aba-item" id="abaBtnChecklist" type="button">
-          Checklist &amp; Gestão da Submissão
+        <button class="aba-item" id="abaBtnSubmissao" type="button">
+          Como Submeter
         </button>
         <button class="aba-item" id="abaBtnResumo" type="button">
           Resumo &amp; Telegram
+        </button>
+        <button class="aba-item" id="abaBtnNotas" type="button">
+          Nota (Scorecard)
+        </button>
+        <button class="aba-item" id="abaBtnChecklist" type="button">
+          Checklist &amp; Funil
         </button>
       </div>
 
@@ -899,6 +902,22 @@
           </div>
         </div>
 
+        <!-- ABA 5: COMO SUBMETER / COMO SE INSCREVER -->
+        <div class="painel-aba" id="painelAbaSubmissao">
+          <div class="box-gestao-interna">
+            <div class="box-gestao-topo">
+              <div>
+                <span class="bloco-label">Guia Prático de Inscrição • Passo a Passo</span>
+                <h4 class="box-gestao-titulo">Como submeter ou se inscrever nesta oportunidade</h4>
+              </div>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario" id="btnAbrirPortalSubmissao">
+                Ir para Submissão &rarr;
+              </a>
+            </div>
+            <div id="conteudoComoSubmeterModal"></div>
+          </div>
+        </div>
+
       </div>
 
       <!-- RODAPÉ FIXO DO MODAL -->
@@ -906,11 +925,15 @@
         <div class="rodape-modal-esquerda">
           <button class="botao botao-secundario botao-grande" id="btnCopiarResumo" type="button"
             title="Copiar resumo executivo rápido para WhatsApp ou E-mail">
-            Copiar Sumário Executivo
+            Copiar Sumário
+          </button>
+          <button class="botao botao-secundario botao-grande" id="btnCopiarTelegramRodape" type="button"
+            title="Copiar mensagem formatada para compartilhar no Telegram">
+            ✈️ Telegram
           </button>
           <button class="botao botao-secundario botao-grande btn-minuta-tecnica" id="btnGerarMinuta" type="button"
             title="Gerar Minuta Técnica de Pré-Projeto (Concept Note 1-Page) estruturada com Pacotes de Trabalho (Work Packages) para iniciar a escrita">
-            Copiar Minuta Técnica (1-Page)
+            Minuta (1-Page)
           </button>
         </div>
         <div class="rodape-modal-direita">
@@ -1063,7 +1086,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261211_resumo_telegram_v42"></script>
+  <script src="app.js?v=20261211_submissao_conforto_v43"></script>
 </body>
 
 </html>

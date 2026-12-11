@@ -97,17 +97,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const boxPreviaConviteParceiro = document.getElementById('boxPreviaConviteParceiro');
   const textareaConviteParceiro = document.getElementById('textareaConviteParceiro');
   const abaBtnEstrategia = document.getElementById('abaBtnEstrategia');
+  const abaBtnSubmissao = document.getElementById('abaBtnSubmissao');
   const abaBtnNotas = document.getElementById('abaBtnNotas');
   const abaBtnChecklist = document.getElementById('abaBtnChecklist');
   const abaBtnResumo = document.getElementById('abaBtnResumo');
   const painelAbaEstrategia = document.getElementById('painelAbaEstrategia');
+  const painelAbaSubmissao = document.getElementById('painelAbaSubmissao');
   const painelAbaNotas = document.getElementById('painelAbaNotas');
   const painelAbaChecklist = document.getElementById('painelAbaChecklist');
   const painelAbaResumo = document.getElementById('painelAbaResumo');
   const resumoVisualCardModal = document.getElementById('resumoVisualCardModal');
   const textareaResumoTelegram = document.getElementById('textareaResumoTelegram');
   const btnCopiarTelegramModal = document.getElementById('btnCopiarTelegramModal');
+  const btnCopiarTelegramRodape = document.getElementById('btnCopiarTelegramRodape');
   const btnCopiarResumoModalAba = document.getElementById('btnCopiarResumoModalAba');
+  const conteudoComoSubmeterModal = document.getElementById('conteudoComoSubmeterModal');
+  const btnAbrirPortalSubmissao = document.getElementById('btnAbrirPortalSubmissao');
 
   // Elementos da Aba 3 (Checklist & Gestão Interna)
   const selectEtapaFunilModal = document.getElementById('selectEtapaFunilModal');
@@ -816,6 +821,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (abaBtnChecklist) {
       abaBtnChecklist.addEventListener('click', () => alternarAbaModal('checklist'));
     }
+    if (abaBtnSubmissao) {
+      abaBtnSubmissao.addEventListener('click', () => alternarAbaModal('submissao'));
+    }
     if (abaBtnResumo) {
       abaBtnResumo.addEventListener('click', () => alternarAbaModal('resumo'));
     }
@@ -824,6 +832,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!editalSelecionado) return;
         const txt = (textareaResumoTelegram && textareaResumoTelegram.value.trim()) || montarTextoTelegram(editalSelecionado);
         copiarParaAreaDeTransferencia(txt, 'Mensagem formatada para Telegram copiada!');
+      });
+    }
+    if (btnCopiarTelegramRodape) {
+      btnCopiarTelegramRodape.addEventListener('click', () => {
+        if (editalSelecionado) copiarResumoTelegram(editalSelecionado);
       });
     }
     if (btnCopiarResumoModalAba) {
@@ -893,9 +906,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const corpoModalEl = document.getElementById('corpoModal') || document.querySelector('.corpo-modal');
     const todasAbas = [
       { btn: abaBtnEstrategia, painel: painelAbaEstrategia, id: 'estrategia' },
+      { btn: abaBtnSubmissao, painel: painelAbaSubmissao, id: 'submissao' },
+      { btn: abaBtnResumo, painel: painelAbaResumo, id: 'resumo' },
       { btn: abaBtnNotas, painel: painelAbaNotas, id: 'notas' },
       { btn: abaBtnChecklist, painel: painelAbaChecklist, id: 'checklist' },
-      { btn: abaBtnResumo, painel: painelAbaResumo, id: 'resumo' },
     ];
     todasAbas.forEach(({ btn, painel, id }) => {
       if (!btn || !painel) return;
@@ -2190,6 +2204,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Popula Aba 4: Resumo Estruturado & Mensagem Telegram
     popularAbaResumoModal(ed);
 
+    // Popula Aba 5: Como Submeter / Como se Inscrever
+    popularAbaSubmissaoModal(ed);
+
     // Abre por padrão na Aba solicitada (Estratégia ou Resumo), preservando a aba ativa ao navegar com ← / →
     if (!preservarAba || !fundoModal.classList.contains('aberto')) {
       alternarAbaModal(abaInicial || 'estrategia');
@@ -2408,6 +2425,115 @@ document.addEventListener('DOMContentLoaded', () => {
       montarTextoTelegram(ed),
       'Mensagem formatada para Telegram copiada!'
     );
+  }
+
+  function obterPassosSubmissao(ed) {
+    const org = ((ed && ed.orgao) || '').toLowerCase();
+    const tit = ((ed && ed.titulo) || '').toLowerCase();
+    if (org.includes('anp')) {
+      return [
+        { t: '1. Credenciamento na ANP (Pré-requisito)', d: 'Garantir o credenciamento do Instituto CAIS / UECE como Unidade de Pesquisa na Cláusula de PD&I da ANP (fluxo contínuo).' },
+        { t: '2. Prospecção de Petrolíferas Obrigadas', d: 'Consultar no Painel da ANP empresas com obrigação aberta (Petrobras, Shell, TotalEnergies, Equinor, PetroReconcavo) e apresentar proposta cooperativa.' },
+        { t: '3. Formalização do Termo de Cooperação', d: 'Assinar contrato/acordo de PD&I diretamente com a petrolífera parceira e registrar o projeto no sistema da ANP.' },
+      ];
+    }
+    if (org.includes('petrobras')) {
+      return [
+        { t: '1. Cadastro no Portal Conexões para Inovação', d: 'Acessar o link oficial do módulo correspondente, cadastrar o Instituto CAIS/UECE ou startup parceira e selecionar o desafio.' },
+        { t: '2. Envio da Proposta Técnica / Pitch', d: 'Submeter a solução tecnológica (IA, gêmeos digitais, IoT ou transição energética) dentro do formulário da plataforma.' },
+        { t: '3. Contratação / Acordo Tecnológico', d: 'Após aprovação na triagem técnica da Petrobras, avançar para assinatura do instrumento jurídico (PD&I ANP ou Encomenda).' },
+      ];
+    }
+    if (org.includes('pncp') || org.includes('compras públicas')) {
+      const ehCpsi = tit.includes('cpsi') || tit.includes('inovação');
+      return [
+        { t: ehCpsi ? '1. Leitura do Edital CPSI (LC 182/2021)' : '1. Análise do Termo de Referência no PNCP', d: 'Acessar a contratação no PNCP pelo link oficial e baixar o edital/TR completo e os anexos de habilitação.' },
+        { t: '2. Habilitação como ICT / Proponente', d: 'Conferir documentação jurídica/fiscal do CAIS ou consórcio e verificar enquadramento (CPSI ou contratação direta Art. 75, XV da Lei 14.133).' },
+        { t: '3. Protocolo no Portal de Compras Indicado', d: 'Enviar a proposta técnica/comercial no sistema indicado no edital (Compras.gov.br ou portal estadual/municipal) antes do encerramento.' },
+      ];
+    }
+    if (org.includes('transferegov') || org.includes('emenda')) {
+      return [
+        { t: '1. Alinhamento com Gabinete Parlamentar', d: 'Apresentar Plano de Trabalho pronto (Projeto-Âncora do CAIS/UECE) a Deputados Federais ou Senadores da Bancada do Ceará para indicação.' },
+        { t: '2. Cadastro da Proposta no Transferegov.br', d: 'Após a indicação da emenda (RP6/RP7) e abertura do programa ministerial (MCTI/MEC/Saúde), cadastrar a proposta no portal Transferegov.' },
+        { t: '3. Termo de Fomento (MROSC) ou Convênio', d: 'Anexar certidões da entidade (CAIS sem fins lucrativos ou UECE) para análise técnica e liberação do recurso.' },
+      ];
+    }
+    if (org.includes('celesc') || org.includes('cemig') || org.includes('aneel')) {
+      return [
+        { t: '1. Escolher o Termo de Referência (TR) aderente', d: 'Abrir a chamada oficial da concessionária e selecionar o TR compatível (IA na medição, IoT, geração solar ou cibersegurança).' },
+        { t: '2. Montar Proposta no Padrão PDI/PEE ANEEL', d: 'Estruturar cronograma, entregáveis e orçamento conforme o Manual de PD&I da ANEEL e o regulamento da chamada.' },
+        { t: '3. Submeter no Sistema da Concessionária', d: 'Realizar o envio eletrônico pelo portal indicado na página oficial da chamada antes do prazo limite.' },
+      ];
+    }
+    if (org.includes('finep')) {
+      return [
+        { t: '1. Formar Consórcio (Empresa + ICT/CAIS)', d: 'Verificar se a chamada exige empresa líder brasileira (subvenção/crédito) ou permite submissão direta por ICT/Universidade (UECE/CAIS).' },
+        { t: '2. Preencher Formulário no Sistema FINEP (FAP/SIGFap)', d: 'Cadastrar instituição, equipe, metas físicas e orçamento detalhado no sistema eletrônico oficial da FINEP.' },
+        { t: '3. Enviar Documentação e Anuência', d: 'Anexar cartas de anuência dos parceiros e protocolar eletronicamente dentro do prazo final.' },
+      ];
+    }
+    if (org.includes('cnpq')) {
+      return [
+        { t: '1. Atualizar Currículo Lattes do Coordenador', d: 'Garantir que o pesquisador líder (UECE/CAIS) tenha Lattes atualizado e vínculo institucional ativo.' },
+        { t: '2. Submeter via Plataforma Carlos Chagas', d: 'Acessar a Plataforma Integrada Carlos Chagas (CNPq), preencher o formulário da chamada e anexar o projeto em PDF.' },
+        { t: '3. Anuência Institucional', d: 'Confirmar o envio antes do horário limite de Brasília (geralmente 18h ou 23h59 conforme o edital).' },
+      ];
+    }
+    if (org.includes('funcap')) {
+      return [
+        { t: '1. Acesso à Plataforma Montenegro (FUNCAP)', d: 'Entrar com o login do pesquisador/coordenador cearense (UECE/CAIS) no Sistema Montenegro.' },
+        { t: '2. Preenchimento do Projeto e Orçamento', d: 'Inserir resumo, metas, equipe e itens financiáveis (bolsas/custeio/capital) conforme o edital.' },
+        { t: '3. Submissão e Assinatura Institucional', d: 'Enviar a proposta no sistema e acompanhar a homologação da instituição executora até o prazo final.' },
+      ];
+    }
+    return [
+      { t: '1. Conferir Elegibilidade no Edital Oficial', d: 'Abrir o link oficial e validar se o Instituto CAIS ou a UECE participa como proponente principal ou ICT parceira.' },
+      { t: '2. Estruturar Plano de Trabalho & Parceiros', d: 'Alinhar equipe, metas e eventual empresa parceira/contrapartida exigida.' },
+      { t: '3. Protocolar no Portal Indicado', d: 'Cadastrar a proposta e anexar a documentação institucional no sistema do órgão antes do encerramento do prazo.' },
+    ];
+  }
+
+  function popularAbaSubmissaoModal(ed) {
+    if (!ed || !conteudoComoSubmeterModal) return;
+    if (btnAbrirPortalSubmissao) {
+      btnAbrirPortalSubmissao.href = sanitizarUrlSegura(ed.link);
+    }
+    const dias = calcularDiasRestantes(ed.prazo_submissao);
+    const prazoFormatado = formatarPrazoDidatico(ed.prazo_submissao, dias);
+    const passos = obterPassosSubmissao(ed);
+    const passosHtml = passos.map((p, idx) => `
+      <div class="passo-submissao-item">
+        <span class="passo-submissao-num">${idx + 1}</span>
+        <div>
+          <div class="passo-submissao-titulo">${escapeHtml(p.t.replace(/^\d+\.\s*/, ''))}</div>
+          <div class="passo-submissao-desc">${escapeHtml(p.d)}</div>
+        </div>
+      </div>
+    `).join('');
+
+    conteudoComoSubmeterModal.innerHTML = `
+      <div class="resumo-visual-grid">
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Prazo para Inscrição</span>
+          <div class="resumo-visual-valor"><strong>${escapeHtml(prazoFormatado)}</strong></div>
+        </div>
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Contrapartida</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital oficial')}</div>
+        </div>
+        <div class="resumo-visual-item full">
+          <span class="resumo-visual-label">Quem pode se inscrever / submeter</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.publico_elegivel || 'Consultar edital oficial')}</div>
+        </div>
+        ${ed.cronograma_etapas ? `
+        <div class="resumo-visual-item full">
+          <span class="resumo-visual-label">Cronograma / Observação da Fonte</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.cronograma_etapas)}</div>
+        </div>` : ''}
+      </div>
+      <div class="passos-submissao-lista">${passosHtml}</div>
+    `;
   }
 
   function popularAbaResumoModal(ed) {
