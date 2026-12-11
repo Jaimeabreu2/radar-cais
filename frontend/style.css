@@ -7028,11 +7028,15 @@ body {
 }
 
 .kpi-sub,
-.contador-editais,
-.toggle-ocultar-encerrados,
 .filtro-grupo label,
 .item-filtro label {
   color: #334155;
+}
+
+.contador-editais,
+.toggle-ocultar-encerrados,
+.ordenador-simples {
+  color: #F1F5F9;
 }
 
 .kpi-rotulo,
@@ -7052,7 +7056,7 @@ body {
 
 .rodape-didatico,
 .rodape-sub {
-  color: #334155;
+  color: #E2E8F0;
   line-height: 1.5;
 }
 
