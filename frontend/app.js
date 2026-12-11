@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let varreduraEmProgresso = false;
   let filtrarApenasFavoritos = false;
   let filtrarApenasNovos7d = false;
+  let filtroTrilhaFomento = '';
   const isServidorLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   let gestaoInterna = carregarGestaoLocal();
@@ -44,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const filtroPrazo = document.getElementById('filtroPrazo');
   const filtroLaboratorio = document.getElementById('filtroLaboratorio');
   const selectOrdenacao = document.getElementById('selectOrdenacao');
+  const barraTrilhasFomento = document.getElementById('barraTrilhasFomento');
   const chkOcultarEncerrados = document.getElementById('chkOcultarEncerrados');
   const btnResetarFiltros = document.getElementById('btnResetarFiltros');
   const btnLimparFiltrosTopo = document.getElementById('btnLimparFiltrosTopo');
@@ -540,6 +542,20 @@ document.addEventListener('DOMContentLoaded', () => {
       btnFecharModalMetodologia.addEventListener('click', () => fundoModalMetodologia.classList.remove('aberto'));
     }
 
+    if (barraTrilhasFomento) {
+      barraTrilhasFomento.querySelectorAll('.btn-trilha-fomento').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filtroTrilhaFomento = btn.getAttribute('data-trilha') || '';
+          barraTrilhasFomento.querySelectorAll('.btn-trilha-fomento').forEach(b => {
+            const ativo = b === btn;
+            b.classList.toggle('ativo', ativo);
+            b.setAttribute('aria-selected', ativo ? 'true' : 'false');
+          });
+          aplicarFiltros();
+        });
+      });
+    }
+
     // Logo clicável volta ao início limpo (padrão Home)
     const btnLogoHome = document.getElementById('btnLogoHome');
     if (btnLogoHome) {
@@ -1018,6 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     atualizarKpis(dados);
     popularFiltroOrgaos();
+    atualizarContadoresTrilhas();
     construirIndiceVetorialRag();
     renderizarPainelPreditivoMl();
     executarConsultaRag(
@@ -1186,6 +1203,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function obterCategoriaFomento(ed) {
+    if (ed && ed.categoria_fomento) return ed.categoria_fomento;
+    const org = ((ed && ed.orgao) || '').toLowerCase();
+    if (org.includes('pncp') || org.includes('compras públicas')) return 'compras_publicas';
+    if (org.includes('transferegov') || org.includes('emenda')) return 'emendas';
+    if (org.includes('petrobras') || org.includes('anp') || org.includes('mme')) return 'petroleo_gas';
+    return 'editais_pdi';
+  }
+
+  function atualizarContadoresTrilhas() {
+    if (!barraTrilhasFomento) return;
+    const contagens = { '': 0, editais_pdi: 0, petroleo_gas: 0, compras_publicas: 0, emendas: 0 };
+    editais.forEach(ed => {
+      const cat = obterCategoriaFomento(ed);
+      contagens[''] += 1;
+      if (contagens[cat] !== undefined) contagens[cat] += 1;
+    });
+    barraTrilhasFomento.querySelectorAll('[data-trilha-count]').forEach(el => {
+      const chave = el.getAttribute('data-trilha-count') || '';
+      el.textContent = String(contagens[chave] || 0);
+    });
+  }
+
   function aplicarFiltros() {
     if (editais.length === 0) return;
 
@@ -1197,6 +1237,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const ordenacao = selectOrdenacao.value;
 
     editaisFiltrados = editais.filter(ed => {
+      // Filtro de Trilha de Fomento (Editais PD&I, Petróleo & Gás, Compras Públicas, Emendas)
+      if (filtroTrilhaFomento && obterCategoriaFomento(ed) !== filtroTrilhaFomento) {
+        return false;
+      }
+
       // Filtro de Favoritos da equipe CAIS
       if (filtrarApenasFavoritos) {
         const infoFav = obterGestaoEdital(ed.id_edital);
@@ -2469,6 +2514,14 @@ ${ed.parceiros_sugeridos}
     if (dicaAtalhoBusca) dicaAtalhoBusca.style.display = 'inline-block';
     filtrarApenasFavoritos = false;
     filtrarApenasNovos7d = false;
+    filtroTrilhaFomento = '';
+    if (barraTrilhasFomento) {
+      barraTrilhasFomento.querySelectorAll('.btn-trilha-fomento').forEach(b => {
+        const ehTodas = (b.getAttribute('data-trilha') || '') === '';
+        b.classList.toggle('ativo', ehTodas);
+        b.setAttribute('aria-selected', ehTodas ? 'true' : 'false');
+      });
+    }
     filtroDecisao.value = '';
     filtroOrgao.value = '';
     filtroPrazo.value = '';

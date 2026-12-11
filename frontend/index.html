@@ -542,6 +542,13 @@
 
     <!-- LISTA DE OPORTUNIDADES -->
     <section class="area-resultados" id="areaResultados" style="display:none;">
+      <div class="barra-trilhas-fomento" id="barraTrilhasFomento" role="tablist" aria-label="Filtrar por trilha de oportunidade">
+        <button type="button" class="btn-trilha-fomento ativo" data-trilha="" aria-selected="true">Todas <span class="trilha-contador" data-trilha-count="">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="editais_pdi" aria-selected="false">Editais PD&amp;I <span class="trilha-contador" data-trilha-count="editais_pdi">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás &amp; Energia <span class="trilha-contador" data-trilha-count="petroleo_gas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="compras_publicas" aria-selected="false">Compras Públicas (PNCP) <span class="trilha-contador" data-trilha-count="compras_publicas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="emendas" aria-selected="false">Emendas (Transferegov) <span class="trilha-contador" data-trilha-count="emendas">0</span></button>
+      </div>
       <div class="cabecalho-resultados">
         <div class="contador-editais" id="contadorResultados">Carregando oportunidades...</div>
         <div class="controles-resultados-direita">
@@ -1015,13 +1022,13 @@
           Inovação.</p>
       </div>
       <div class="rodape-links">
-        <span>FINEP • Petrobras • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC • BNDES • Horizon Europe</span>
+        <span>FINEP • Petrobras • ANP • MME • PNCP • Transferegov • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC • BNDES</span>
         <div class="rodape-atalhos">Atalhos: <code>/</code> Buscar • <code>A</code> Assistente IA • <code>T</code> Mapa Top 5 • <code>←</code><code>→</code> Navegar • <code>Esc</code> Fechar</div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205_mobile_comfort_v40"></script>
+  <script src="app.js?v=20261211_trilhas_v41"></script>
 </body>
 
 </html>

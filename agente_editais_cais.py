@@ -575,7 +575,8 @@ def salvar_memoria_e_exportar(memoria: Dict[str, Any], atualizar_execucao: bool 
             writer = csv.writer(f_csv)
             writer.writerow(colunas_csv)
             for ed in editais_ordenados_csv:
-                viabilidade = round(10.0 - float(ed.get("nota_complexidade", 5.0)), 1)
+                nota_comp = ed.get("nota_complexidade")
+                viabilidade = round(10.0 - float(nota_comp if nota_comp is not None else 5.0), 1)
                 d_rest = calcular_dias_restantes(ed.get("prazo_submissao", ""))
                 dec_up = str(ed.get("decisao_recomendada", "")).upper()
                 if (d_rest is not None and d_rest < 0) or "ENCERRADO" in dec_up:
@@ -628,23 +629,38 @@ def gerar_id_edital(orgao: str, link: str) -> str:
 
 
 def calcular_dias_restantes(prazo_str: str) -> Optional[int]:
+    """Retorna o número de dias entre hoje e o prazo enviado.
+    Aceita formatos: DD/MM/AAAA, ISO %Y-%m-%d.
+    Retorna None se não conseguir interpretar a data.
+    """
     if not prazo_str:
         return None
-    # Busca padrão DD/MM/AAAA
-    match_br = re.search(r"(\d{2})/(\d{2})/(20[23]\d)", str(prazo_str))
-    if match_br:
-        d, m, y = match_br.groups()
+    s = str(prazo_str).strip()
+
+    # Formato DD/MM/AAAA
+    m = re.search(r"(\d{2})/(\d{2})/(20[23]\d)", s)
+    if m:
+        d, mo, y = m.groups()
         try:
-            dt = datetime.date(int(y), int(m), int(d))
+            dt = datetime.date(int(y), int(mo), int(d))
             return (dt - datetime.date.today()).days
         except ValueError:
             pass
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y"):
-        try:
-            dt = datetime.datetime.strptime(str(prazo_str).strip()[:10], fmt).date()
-            return (dt - datetime.date.today()).days
-        except ValueError:
-            continue
+
+    # Formato ISO YYYY-MM-DD
+    try:
+        dt = datetime.datetime.strptime(s[:10], "%Y-%m-%d").date()
+        return (dt - datetime.date.today()).days
+    except ValueError:
+        pass
+
+    # Formato DD/MM/AAAA (segunda tentativa, por segurança)
+    try:
+        dt = datetime.datetime.strptime(s[:10], "%d/%m/%Y").date()
+        return (dt - datetime.date.today()).days
+    except ValueError:
+        pass
+
     return None
 
 

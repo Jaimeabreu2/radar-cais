@@ -1,5 +1,5 @@
 {
-  "ultima_execucao": "2026-12-11T11:05:51.859381",
+  "ultima_execucao": "2026-12-11T09:47:28.886213",
   "editais": {
     "97cdc23387068d1a": {
       "id_edital": "97cdc23387068d1a",
@@ -2619,10 +2619,10 @@
   "noticias": [
     {
       "orgao": "Programa Mover (MDIC/FUNDEP)",
-      "titulo": "Linha VI · 09/12/2026 Resultado Preliminar: 1ª Etapa da Chamada de PD&I 01.2026 – Mobilidade Veicular Inteligente (MVI) A Fundep (Fundação de Apoio da UFMG), coordenadora da Linha",
-      "data": "10/12/2026",
+      "titulo": "Linha VI · 09/12/2026 Resultado Preliminar: 1ª Etapa da Chamada de PD&I 01.2026 – Mobilidade Veicular Inteligente (MVI)",
+      "data": "11/12/2026",
       "link": "https://mover.fundep.ufmg.br/resultado-preliminar-1a-etapa-da-chamada-de-pdi-01-2026-mobilidade-veicular-inteligente-mvi/",
-      "resumo": "Linha VI · 09/12/2026 Resultado Preliminar: 1ª Etapa da Chamada de PD&I 01.2026 – Mobilidade Veicular Inteligente (MVI) A Fundep (Fundação de Apoio da UFMG), coordenadora da Linha VI – Conectividade Veicular, do programa Mover (Mobilidade V"
+      "resumo": "Linha VI · 09/12/2026 Resultado Preliminar: 1ª Etapa da Chamada de PD&I 01.2026 – Mobilidade Veicular Inteligente (MVI)"
     },
     {
       "orgao": "Programa Mover (MDIC/FUNDEP)",
@@ -2773,18 +2773,18 @@
     "https://www.ce.gov.br/etice/edital-de-credenciamento/": {
       "orgao": "ETICE",
       "url": "https://www.ce.gov.br/etice/edital-de-credenciamento/",
-      "falhas_consecutivas": 1,
+      "falhas_consecutivas": 0,
       "ultima_verificacao": "11/12/2026",
-      "ultimo_sucesso": "10/12/2026",
-      "ultimo_erro": "Sem resposta HTTP"
+      "ultimo_sucesso": "11/12/2026",
+      "ultimo_erro": ""
     },
     "https://www.ce.gov.br/etice/pre-qualificacao-permanente/": {
       "orgao": "ETICE",
       "url": "https://www.ce.gov.br/etice/pre-qualificacao-permanente/",
-      "falhas_consecutivas": 1,
+      "falhas_consecutivas": 0,
       "ultima_verificacao": "11/12/2026",
-      "ultimo_sucesso": "10/12/2026",
-      "ultimo_erro": "Sem resposta HTTP"
+      "ultimo_sucesso": "11/12/2026",
+      "ultimo_erro": ""
     },
     "https://sebrae.com.br/subsites/catalisa-ict": {
       "orgao": "Sebrae / Catalisa ICT",
