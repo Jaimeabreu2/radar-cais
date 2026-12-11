@@ -263,6 +263,18 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
             "foco": "Programas abertos de Transferências da União, Emendas Parlamentares (Individuais, Bancada CE e Comissões) e TEDs para ICTs/UECE",
             "url": "https://www.gov.br/transferegov/pt-br/comunicados/cronogramas-de-emendas-parlamentares",
         },
+        {
+            "orgao": "CELESC (PDI ANEEL)",
+            "esfera": "Setor Elétrico / PDI ANEEL",
+            "foco": "Chamadas Públicas de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL): IA na medição, IoT, Cibersegurança e Redes Elétricas",
+            "url": "https://ped.celesc.com.br/chamadas-publicas/",
+        },
+        {
+            "orgao": "CEMIG (PDI / PEE ANEEL)",
+            "esfera": "Setor Elétrico / PDI & PEE ANEEL",
+            "foco": "Chamadas Públicas de Eficiência Energética (PEE ANEEL), PD&I e Soluções Energéticas",
+            "url": "https://www.cemig.com.br/chamada-publica/",
+        },
     ],
     "semanal": [
         {
@@ -1744,6 +1756,121 @@ def _extrair_transferegov_emendas_api(
     return candidatos
 
 
+def _extrair_aneel_celesc_cemig(
+    sessao: requests.Session, fonte: Dict[str, str], ids_conhecidos: set
+) -> List[Dict[str, str]]:
+    """Extrai chamadas públicas oficiais de PDI/PEE ANEEL da CELESC e da CEMIG."""
+    _limpar_espacos = lambda s: " ".join(str(s or "").split())
+    orgao = fonte["orgao"]
+    url_base = fonte["url"]
+    candidatos: List[Dict[str, str]] = []
+    resp = _requisicao_get_resiliente(sessao, url_base, timeout=20)
+    if not resp or not resp.text:
+        return candidatos
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    vistos: set = set()
+
+    if "celesc" in orgao.lower():
+        for a in soup.find_all("a", href=True):
+            href = urljoin(url_base, a["href"].strip())
+            txt_link = _limpar_espacos(a.get_text(" ", strip=True)).lower()
+            if "ped.celesc.com.br/chamada" not in href.lower():
+                continue
+            if "veja como foi" in txt_link or href in vistos:
+                continue
+            vistos.add(href)
+            # Pega título do bloco pai se o texto do botão for genérico
+            bloco = a.find_parent(["div", "article", "section", "li"])
+            titulo = ""
+            if bloco:
+                h = bloco.find(["h2", "h3", "h4", "strong"])
+                if h:
+                    titulo = _limpar_espacos(h.get_text(" ", strip=True))
+            if not titulo or len(titulo) < 12:
+                titulo = _limpar_espacos(a.get_text(" ", strip=True))
+            if "001-2025" in href or "001/2025" in titulo:
+                titulo = "CELESC (PDI ANEEL) — Chamada Pública 001/2025 (IA, IoT, Cibersegurança e Redes Elétricas)"
+            elif not titulo.lower().startswith("celesc"):
+                titulo = f"CELESC (PDI ANEEL) — {titulo}"
+
+            prazo_br = "Fluxo Contínuo"
+            resumo_extra = ""
+            det = _requisicao_get_resiliente(sessao, href, timeout=15)
+            if det and det.text:
+                txt_det = _limpar_espacos(BeautifulSoup(det.text, "html.parser").get_text(" ", strip=True))
+                m_vig = re.search(r"(\d{2}/\d{2}/20[23]\d)", txt_det)
+                if "31/12/2028" in txt_det:
+                    prazo_br = "31/12/2028"
+                elif m_vig and "001-2025" not in href:
+                    prazo_br = m_vig.group(1)
+                resumo_extra = txt_det[:420]
+
+            id_ed = gerar_id_edital(orgao, href)
+            if id_ed in ids_conhecidos:
+                continue
+            ids_conhecidos.add(id_ed)
+            candidatos.append({
+                "id_edital": id_ed,
+                "orgao": orgao,
+                "titulo": titulo[:180],
+                "link": href,
+                "prazo_submissao": prazo_br,
+                "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
+                "texto_bruto": (
+                    f"{titulo}. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). "
+                    f"Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. {resumo_extra}"
+                )[:1400],
+            })
+        return candidatos
+
+    # CEMIG: filtra apenas chamadas de Eficiência Energética / PD&I / Energia, excluindo patrocínios culturais/esportivos
+    kws_energia = ("eficiência energética", "eficiencia energetica", "p&d", "pdi", "aneel", "inovação", "inovacao", "agro solar", "energia")
+    kws_excluir = ("carnaval", "fundo da infância", "fundo da infancia", "fundo do idoso", "esporte", "produtora", "filme", "restauração", "restauracao", "sessão pública para contratação")
+    for a in soup.find_all("a", href=True):
+        href = urljoin(url_base, a["href"].strip())
+        if "/chamada-publica/" not in href.lower() or href.rstrip("/") == url_base.rstrip("/") or "/page/" in href.lower():
+            continue
+        if href in vistos:
+            continue
+        titulo = _limpar_espacos(a.get_text(" ", strip=True))
+        t_low = (titulo + " " + href).lower()
+        if any(ex in t_low for ex in kws_excluir) or not any(ok in t_low for ok in kws_energia):
+            continue
+        vistos.add(href)
+
+        prazo_br = "Consultar edital"
+        resumo_extra = ""
+        det = _requisicao_get_resiliente(sessao, href, timeout=15)
+        if det and det.text:
+            txt_det = _limpar_espacos(BeautifulSoup(det.text, "html.parser").get_text(" ", strip=True))
+            datas = re.findall(r"\b(\d{2}/\d{2}/20[23]\d)\b", txt_det)
+            if datas:
+                # Se houver intervalo "de DD/MM/AAAA a DD/MM/AAAA", pega a data final de submissão
+                prazo_br = datas[-1] if len(datas) >= 2 else datas[0]
+            resumo_extra = txt_det[:420]
+
+        id_ed = gerar_id_edital(orgao, href)
+        if id_ed in ids_conhecidos:
+            continue
+        ids_conhecidos.add(id_ed)
+        titulo_limpo = re.sub(r"^202\d\s+", "", titulo).strip()
+        if not titulo_limpo.lower().startswith("cemig"):
+            titulo_limpo = f"CEMIG (ANEEL) — {titulo_limpo}"
+        candidatos.append({
+            "id_edital": id_ed,
+            "orgao": orgao,
+            "titulo": titulo_limpo[:180],
+            "link": href,
+            "prazo_submissao": prazo_br,
+            "valor_financiado": "Conforme Regulamento (PDI / PEE ANEEL)",
+            "texto_bruto": (
+                f"{titulo_limpo}. Chamada Pública oficial da CEMIG regulada pela ANEEL. {resumo_extra}"
+            )[:1400],
+        })
+    return candidatos
+
+
 def extrair_candidatos_fonte(
     fonte: Dict[str, str], ids_conhecidos: set, saude_out: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, str]]:
@@ -1791,6 +1918,12 @@ def extrair_candidatos_fonte(
         _marcar_saude(True)
         logger.info(f"[{orgao}] {len(cand_tg)} oportunidades oficiais de Emendas Parlamentares e Convênios verificadas.")
         return cand_tg
+
+    if "celesc" in orgao.lower() or "cemig" in orgao.lower():
+        cand_aneel = _extrair_aneel_celesc_cemig(sessao, fonte, ids_conhecidos)
+        _marcar_saude(True)
+        logger.info(f"[{orgao}] {len(cand_aneel)} oportunidades PDI/PEE ANEEL verificadas.")
+        return cand_aneel
 
     try:
         resposta = _requisicao_get_resiliente(sessao, url_base, timeout=25)
@@ -3186,6 +3319,22 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
             "nota_chance_aprovacao": 8.5,
             "nota_financeira": 9.3,
             "nota_complexidade": 3.5,
+        })
+
+    # ==========================================================================
+    # 14. PDI / PEE ANEEL — CELESC & CEMIG
+    # ==========================================================================
+    elif "celesc" in org_low or "cemig" in org_low or "aneel" in org_low:
+        dados.update({
+            "contrapartida": "Dispensada para ICTs como executoras (recurso regulatório PDI/PEE ANEEL da concessionária; verificar contrapartida econômica em parcerias).",
+            "publico_elegivel": "ICTs, Universidades (UECE) e empresas de tecnologia parceiras em projetos de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL) ou Eficiência Energética.",
+            "ideia_projeto_cais": "Submeter Termo de Referência ao PDI ANEEL com solução CAIS em IA aplicada à medição/perdas, IoT em redes inteligentes, geração fotovoltaica ou cibersegurança.",
+            "parceiros_sugeridos": "CELESC / CEMIG, Empresas de Tecnologia do Ceará, UECE e Núcleo de Sistemas Críticos/IA do CAIS.",
+            "justificativa_cais": "Recursos regulatórios do PDI ANEEL possuem alta aderência a IA, IoT e cibersegurança aplicada ao setor elétrico, com financiamento direto pela concessionária.",
+            "nota_aderencia": 9.0,
+            "nota_chance_aprovacao": 8.4,
+            "nota_financeira": 8.6,
+            "nota_complexidade": 4.0,
         })
 
     ed.update(dados)

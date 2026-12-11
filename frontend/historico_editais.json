@@ -1,5 +1,5 @@
 {
-  "ultima_execucao": "2026-12-11T09:47:28.886213",
+  "ultima_execucao": "2026-12-11T09:55:38.378395",
   "editais": {
     "97cdc23387068d1a": {
       "id_edital": "97cdc23387068d1a",
@@ -2886,6 +2886,22 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "08/12/2026",
       "ultimo_sucesso": "08/12/2026",
+      "ultimo_erro": ""
+    },
+    "https://ped.celesc.com.br/chamadas-publicas/": {
+      "orgao": "CELESC (PDI ANEEL)",
+      "url": "https://ped.celesc.com.br/chamadas-publicas/",
+      "falhas_consecutivas": 0,
+      "ultima_verificacao": "11/12/2026",
+      "ultimo_sucesso": "11/12/2026",
+      "ultimo_erro": ""
+    },
+    "https://www.cemig.com.br/chamada-publica/": {
+      "orgao": "CEMIG (PDI / PEE ANEEL)",
+      "url": "https://www.cemig.com.br/chamada-publica/",
+      "falhas_consecutivas": 0,
+      "ultima_verificacao": "11/12/2026",
+      "ultimo_sucesso": "11/12/2026",
       "ultimo_erro": ""
     }
   }
