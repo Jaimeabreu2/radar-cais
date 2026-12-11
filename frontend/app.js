@@ -2410,7 +2410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `🎯 *Semáforo:* ${ed.decisao_recomendada || 'Avaliar'} (Nota ${nota}/10)`,
       `💰 *Recurso:* ${ed.valor_financiado || 'Consultar edital'}`,
       `📅 *Prazo:* ${prazoFormatado}`,
-      `🤝 *Contrapartida:* ${ed.contrapartida || 'Consultar edital'}`,
+      `🤝 *Investimento próprio:* ${ed.contrapartida || 'Consultar edital'}`,
       resumo ? `\n📝 *Resumo:* ${resumo}` : '',
       ed.ideia_projeto_cais ? `\n💡 *Ideia CAIS:* ${ed.ideia_projeto_cais}` : '',
       ed.parceiros_sugeridos ? `👥 *Parceiros:* ${ed.parceiros_sugeridos}` : '',
@@ -2519,7 +2519,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="resumo-visual-valor"><strong>${escapeHtml(prazoFormatado)}</strong></div>
         </div>
         <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Contrapartida</span>
+          <span class="resumo-visual-label">Investimento Próprio Exigido</span>
           <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital oficial')}</div>
         </div>
         <div class="resumo-visual-item full">
@@ -2556,7 +2556,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="resumo-visual-valor">${escapeHtml(ed.valor_financiado || 'Consultar edital')}</div>
         </div>
         <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Contrapartida</span>
+          <span class="resumo-visual-label">Investimento Próprio Exigido</span>
           <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital')}</div>
         </div>
         <div class="resumo-visual-item full">
@@ -2593,7 +2593,7 @@ document.addEventListener('DOMContentLoaded', () => {
 💰 Quanto Dinheiro: ${ed.valor_financiado}
 📅 Prazo Fatal: ${prazoFormatado}
 👥 Quem Pode Submeter: ${ed.publico_elegivel}
-🤝 Contrapartida: ${ed.contrapartida}
+🤝 Investimento Próprio Exigido: ${ed.contrapartida}
 
 🎯 SEMÁFORO CAIS: ${ed.decisao_recomendada} (Nota: ${Number(ed.score_ponderado || 0).toFixed(1)}/10)
 - Aderência Temática: ${ed.nota_aderencia || 0}/10
@@ -2911,7 +2911,7 @@ ${ed.parceiros_sugeridos}
       `   • Link Oficial Verificado: ${ed.link}`,
       `   • Prazo Final de Submissão: ${ed.prazo_submissao}`,
       `   • Dotação / Recurso Financiável: ${ed.valor_financiado}`,
-      `   • Contrapartida Exigida: ${ed.contrapartida}`,
+      `   • Investimento Próprio Exigido: ${ed.contrapartida}`,
       '',
       '2. TESE DE ADERÊNCIA E RECOMENDAÇÃO ESTRATÉGICA CAIS',
       `   • Semáforo & Nota Ponderada: ${ed.decisao_recomendada} (Score ${Number(ed.score_ponderado || 0).toFixed(2)}/10)`,
@@ -3571,7 +3571,7 @@ ${ed.parceiros_sugeridos}
               <strong class="metrica-valor">${escapeHtml(prazoTxt)}</strong>
             </div>
             <div class="metrica-item">
-              <span class="metrica-label">Contrapartida</span>
+              <span class="metrica-label">Investimento Próprio</span>
               <strong class="metrica-valor">${escapeHtml(contrapartida)}</strong>
             </div>
           </div>
@@ -4171,6 +4171,7 @@ ${ed.parceiros_sugeridos}
             <div class="acoes-topo">
               <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" style="display:inline-flex;align-items:center;gap:6px;" title="Voltar para a tela principal do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
               <button type="button" class="btn btn-primario" id="btnCopiarChefeTopo">Copiar Mensagem para o Chefe</button>
+              <button type="button" class="btn btn-claro" id="btnCopiarTop5Telegram">✈️ Copiar Top 5 (Telegram)</button>
               <button type="button" class="btn btn-claro" id="btnImprimirMapa">Imprimir / Salvar PDF</button>
             </div>
           </header>
@@ -4268,6 +4269,26 @@ ${ed.parceiros_sugeridos}
     };
     const btnTopoMapa = janelaMapa.document.querySelector('#btnCopiarChefeTopo');
     const btnBoxMapa = janelaMapa.document.querySelector('#btnCopiarChefeBox');
+    const btnCopiarTop5Tg = janelaMapa.document.querySelector('#btnCopiarTop5Telegram');
+    if (btnCopiarTop5Tg) {
+      btnCopiarTop5Tg.addEventListener('click', () => {
+        const resumoTg = [
+          `*📌 RADAR CAIS — TOP 5 OPORTUNIDADES (${hojeBR})*`,
+          '',
+          ...top5.map((ed, idx) => {
+            const nota = Number(ed.score_ponderado || 0).toFixed(1);
+            return [
+              `*${idx + 1}. ${ed.orgao || 'Órgão'}* (Nota ${nota}/10)`,
+              `📄 ${ed.titulo || ''}`,
+              `💰 ${ed.valor_financiado || 'Consultar'} • 📅 ${ed.prazo_submissao || 'Consultar'}`,
+              `🔗 ${ed.link || ''}`,
+            ].join('\n');
+          }),
+        ].join('\n\n');
+        copiarNoMapa(resumoTg, 'Top 5 formatado para Telegram copiado!');
+      });
+    }
+
     const btnPrintMapa = janelaMapa.document.querySelector('#btnImprimirMapa');
     if (btnTopoMapa) btnTopoMapa.addEventListener('click', acionarCopiaChefe);
     if (btnBoxMapa) btnBoxMapa.addEventListener('click', acionarCopiaChefe);
@@ -4376,7 +4397,7 @@ ${ed.parceiros_sugeridos}
                 <tr><td><strong>Título</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.titulo)}</td>`).join('')}</tr>
                 <tr><td><strong>Recurso / Teto</strong></td>${selecionados.map(s => `<td><strong style="color:#075985;">${escapeHtml(s.valor_financiado || 'Consultar')}</strong></td>`).join('')}</tr>
                 <tr><td><strong>Prazo Final</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.prazo_submissao || 'Consultar')}</td>`).join('')}</tr>
-                <tr><td><strong>Contrapartida</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.contrapartida || 'Não exigida')}</td>`).join('')}</tr>
+                <tr><td><strong>Investimento Próprio</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.contrapartida || '—')}</td>`).join('')}</tr>
                 <tr><td><strong>Núcleo CAIS</strong></td>${selecionados.map(s => `<td>${escapeHtml(obterLaboratorioCais(s))}</td>`).join('')}</tr>
                 <tr><td><strong>Parceiros</strong></td>${selecionados.map(s => `<td>${escapeHtml(s.parceiros_sugeridos || 'UECE / Parceiros CAIS')}</td>`).join('')}</tr>
               </tbody>

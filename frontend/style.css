@@ -7006,7 +7006,17 @@ body {
 }
 
 .passo-submissao-desc {
-  font-size: 12.6px;
-  line-height: 1.48;
+  font-size: 12.8px;
+  line-height: 1.54;
   color: #334155;
+}
+
+.tabela-editais td,
+.textarea-convite-parceiro {
+  line-height: 1.54;
+  color: #1e293b;
+}
+
+.titulo-edital {
+  color: #0f172a;
 }
