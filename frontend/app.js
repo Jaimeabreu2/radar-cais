@@ -99,9 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const abaBtnEstrategia = document.getElementById('abaBtnEstrategia');
   const abaBtnNotas = document.getElementById('abaBtnNotas');
   const abaBtnChecklist = document.getElementById('abaBtnChecklist');
+  const abaBtnResumo = document.getElementById('abaBtnResumo');
   const painelAbaEstrategia = document.getElementById('painelAbaEstrategia');
   const painelAbaNotas = document.getElementById('painelAbaNotas');
   const painelAbaChecklist = document.getElementById('painelAbaChecklist');
+  const painelAbaResumo = document.getElementById('painelAbaResumo');
+  const resumoVisualCardModal = document.getElementById('resumoVisualCardModal');
+  const textareaResumoTelegram = document.getElementById('textareaResumoTelegram');
+  const btnCopiarTelegramModal = document.getElementById('btnCopiarTelegramModal');
+  const btnCopiarResumoModalAba = document.getElementById('btnCopiarResumoModalAba');
 
   // Elementos da Aba 3 (Checklist & Gestão Interna)
   const selectEtapaFunilModal = document.getElementById('selectEtapaFunilModal');
@@ -810,6 +816,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (abaBtnChecklist) {
       abaBtnChecklist.addEventListener('click', () => alternarAbaModal('checklist'));
     }
+    if (abaBtnResumo) {
+      abaBtnResumo.addEventListener('click', () => alternarAbaModal('resumo'));
+    }
+    if (btnCopiarTelegramModal) {
+      btnCopiarTelegramModal.addEventListener('click', () => {
+        if (!editalSelecionado) return;
+        const txt = (textareaResumoTelegram && textareaResumoTelegram.value.trim()) || montarTextoTelegram(editalSelecionado);
+        copiarParaAreaDeTransferencia(txt, 'Mensagem formatada para Telegram copiada!');
+      });
+    }
+    if (btnCopiarResumoModalAba) {
+      btnCopiarResumoModalAba.addEventListener('click', copiarResumoDidatico);
+    }
 
     // Ações da Aba 3 (Salvar Gestão Interna + Auto-save imediato + Exportar Agenda .ics)
     if (btnSalvarGestaoModal) {
@@ -876,6 +895,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { btn: abaBtnEstrategia, painel: painelAbaEstrategia, id: 'estrategia' },
       { btn: abaBtnNotas, painel: painelAbaNotas, id: 'notas' },
       { btn: abaBtnChecklist, painel: painelAbaChecklist, id: 'checklist' },
+      { btn: abaBtnResumo, painel: painelAbaResumo, id: 'resumo' },
     ];
     todasAbas.forEach(({ btn, painel, id }) => {
       if (!btn || !painel) return;
@@ -1535,8 +1555,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="${escapeHtml(sanitizarUrlSegura(ed.link))}" target="_blank" rel="noopener noreferrer" class="btn-link-direto-card" title="Abrir página oficial do órgão em nova aba">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
-            <button type="button" class="btn-resumo-rapido-card" title="Copiar sumário executivo">
-              Copiar
+            <button type="button" class="btn-ver-resumo-card" title="Visualizar resumo rápido e formato para Telegram">
+              Resumo
+            </button>
+            <button type="button" class="btn-telegram-card" title="Copiar resumo adaptado para compartilhar no Telegram" aria-label="Copiar resumo para Telegram">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
             <button type="button" class="btn-ver-detalhes-card">
               <span>Plano CAIS</span>
@@ -1584,11 +1607,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      const btnResumoCard = card.querySelector('.btn-resumo-rapido-card');
-      if (btnResumoCard) {
-        btnResumoCard.addEventListener('click', (e) => {
+      const btnVerResumoCard = card.querySelector('.btn-ver-resumo-card');
+      if (btnVerResumoCard) {
+        btnVerResumoCard.addEventListener('click', (e) => {
           e.stopPropagation();
-          copiarResumoDeEdital(ed);
+          abrirModal(ed, false, 'resumo');
+        });
+      }
+
+      const btnTelegramCard = card.querySelector('.btn-telegram-card');
+      if (btnTelegramCard) {
+        btnTelegramCard.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copiarResumoTelegram(ed);
         });
       }
 
@@ -1938,7 +1969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * Abre o Master Pop-up Modal unificado
    */
-  function abrirModal(ed, preservarAba = false) {
+  function abrirModal(ed, preservarAba = false, abaInicial = 'estrategia') {
     if (window._fecharPopoverNota) window._fecharPopoverNota();
     editalSelecionado = ed;
     // Marca silenciosamente o edital como "Visto" nesta sessão (evita abrir 2x na triagem)
@@ -2156,9 +2187,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Popula Diagnóstico Preditivo ML + Cluster de Similaridade na Aba 2
     renderizarPredicaoMlNoModal(ed);
 
-    // Abre por padrão na Aba 1 (Estratégia) ao clicar num cartão, mas preserva a aba ativa ao navegar com ← / →
+    // Popula Aba 4: Resumo Estruturado & Mensagem Telegram
+    popularAbaResumoModal(ed);
+
+    // Abre por padrão na Aba solicitada (Estratégia ou Resumo), preservando a aba ativa ao navegar com ← / →
     if (!preservarAba || !fundoModal.classList.contains('aberto')) {
-      alternarAbaModal('estrategia');
+      alternarAbaModal(abaInicial || 'estrategia');
     }
 
     fundoModal.classList.add('aberto');
@@ -2343,6 +2377,79 @@ document.addEventListener('DOMContentLoaded', () => {
       textoFinal,
       `🤝 Convite personalizado (${perfil.rotulo}) copiado! Pronto para colar no WhatsApp ou E-mail.`
     );
+  }
+
+  function montarTextoTelegram(ed) {
+    if (!ed) return '';
+    const dias = calcularDiasRestantes(ed.prazo_submissao);
+    const prazoFormatado = formatarPrazoDidatico(ed.prazo_submissao, dias);
+    const nota = Number(ed.score_ponderado || 0).toFixed(1);
+    const linkOficial = ed.link || 'https://jaimeabreu2.github.io/radar-cais/';
+    const resumo = (ed.resumo_objetivo || '').trim();
+    return [
+      `📌 *RADAR CAIS — ${ed.orgao || 'Oportunidade'}*`,
+      `📄 *Chamada:* ${ed.titulo || ''}`,
+      '',
+      `🎯 *Semáforo:* ${ed.decisao_recomendada || 'Avaliar'} (Nota ${nota}/10)`,
+      `💰 *Recurso:* ${ed.valor_financiado || 'Consultar edital'}`,
+      `📅 *Prazo:* ${prazoFormatado}`,
+      `🤝 *Contrapartida:* ${ed.contrapartida || 'Consultar edital'}`,
+      resumo ? `\n📝 *Resumo:* ${resumo}` : '',
+      ed.ideia_projeto_cais ? `\n💡 *Ideia CAIS:* ${ed.ideia_projeto_cais}` : '',
+      ed.parceiros_sugeridos ? `👥 *Parceiros:* ${ed.parceiros_sugeridos}` : '',
+      '',
+      `🔗 *Edital oficial:* ${linkOficial}`,
+    ].filter(Boolean).join('\n');
+  }
+
+  function copiarResumoTelegram(ed) {
+    if (!ed) return;
+    copiarParaAreaDeTransferencia(
+      montarTextoTelegram(ed),
+      'Mensagem formatada para Telegram copiada!'
+    );
+  }
+
+  function popularAbaResumoModal(ed) {
+    if (!ed) return;
+    const dias = calcularDiasRestantes(ed.prazo_submissao);
+    const prazoFormatado = formatarPrazoDidatico(ed.prazo_submissao, dias);
+    const nota = Number(ed.score_ponderado || 0).toFixed(1);
+    if (resumoVisualCardModal) {
+      resumoVisualCardModal.innerHTML = `
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Órgão &amp; Nota CAIS</span>
+          <div class="resumo-visual-valor"><strong>${escapeHtml(ed.orgao || '—')}</strong> • ${nota}/10 (${escapeHtml(ed.decisao_recomendada || '—')})</div>
+        </div>
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Prazo de Submissão</span>
+          <div class="resumo-visual-valor">${escapeHtml(prazoFormatado)}</div>
+        </div>
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Recurso / Financiamento</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.valor_financiado || 'Consultar edital')}</div>
+        </div>
+        <div class="resumo-visual-item">
+          <span class="resumo-visual-label">Contrapartida</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital')}</div>
+        </div>
+        <div class="resumo-visual-item full">
+          <span class="resumo-visual-label">Resumo da Oportunidade</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.resumo_objetivo || ed.titulo || '—')}</div>
+        </div>
+        <div class="resumo-visual-item full">
+          <span class="resumo-visual-label">Ideia de Projeto para o CAIS</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.ideia_projeto_cais || '—')}</div>
+        </div>
+        <div class="resumo-visual-item full">
+          <span class="resumo-visual-label">Público Elegível &amp; Parceiros</span>
+          <div class="resumo-visual-valor">${escapeHtml(ed.publico_elegivel || '—')}<br><strong>Parceiros:</strong> ${escapeHtml(ed.parceiros_sugeridos || '—')}</div>
+        </div>
+      `;
+    }
+    if (textareaResumoTelegram) {
+      textareaResumoTelegram.value = montarTextoTelegram(ed);
+    }
   }
 
   function copiarResumoDeEdital(ed) {

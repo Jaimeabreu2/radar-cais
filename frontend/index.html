@@ -654,6 +654,9 @@
         <button class="aba-item" id="abaBtnChecklist" type="button">
           Checklist &amp; Gestão da Submissão
         </button>
+        <button class="aba-item" id="abaBtnResumo" type="button">
+          Resumo &amp; Telegram
+        </button>
       </div>
 
       <!-- CORPO DO MODAL -->
@@ -864,6 +867,38 @@
           </div>
         </div>
 
+        <!-- ABA 4: RESUMO VISUAL & COMPARTILHAR NO TELEGRAM -->
+        <div class="painel-aba" id="painelAbaResumo">
+          <div class="box-gestao-interna">
+            <div class="box-gestao-topo">
+              <div>
+                <span class="bloco-label">Leitura Rápida &amp; Compartilhamento</span>
+                <h4 class="box-gestao-titulo">Resumo Estruturado da Oportunidade</h4>
+              </div>
+              <button type="button" class="botao botao-secundario" id="btnCopiarResumoModalAba"
+                title="Copiar sumário executivo completo">
+                Copiar Sumário
+              </button>
+            </div>
+            <div class="resumo-visual-grid" id="resumoVisualCardModal"></div>
+          </div>
+
+          <div class="box-checklist-orgao" style="margin-top:12px;">
+            <div class="checklist-cabecalho">
+              <div>
+                <span class="bloco-label">Formato Adaptado para Mensagem</span>
+                <h4 class="box-gestao-titulo">Pronto para enviar no Telegram</h4>
+              </div>
+              <button type="button" class="botao botao-primario" id="btnCopiarTelegramModal"
+                title="Copiar mensagem formatada para colar direto no Telegram">
+                Copiar para Telegram
+              </button>
+            </div>
+            <textarea id="textareaResumoTelegram" class="textarea-convite-parceiro" rows="10"
+              aria-label="Prévia editável do resumo formatado para Telegram"></textarea>
+          </div>
+        </div>
+
       </div>
 
       <!-- RODAPÉ FIXO DO MODAL -->
@@ -1028,7 +1063,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261211_trilhas_v41"></script>
+  <script src="app.js?v=20261211_resumo_telegram_v42"></script>
 </body>
 
 </html>
