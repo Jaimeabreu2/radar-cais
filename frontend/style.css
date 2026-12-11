@@ -7055,3 +7055,40 @@ body {
   color: #334155;
   line-height: 1.5;
 }
+
+/* Refino Sutil de Product Design (+15% acabamento, zero mudança de identidade) */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.titulo-edital {
+  letter-spacing: -0.01em;
+}
+
+.barra-trilhas-fomento {
+  margin-bottom: 14px;
+}
+
+.btn-trilha-fomento:focus-visible,
+.btn-ver-resumo-card:focus-visible,
+.btn-telegram-card:focus-visible,
+.btn-ver-detalhes-card:focus-visible,
+.btn-link-direto-card:focus-visible,
+.botao:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.btn-ver-detalhes-card {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.box-gestao-interna,
+.box-checklist-orgao {
+  border-color: #e2e8f0;
+}
+
+.rodape-modal {
+  border-top: 1px solid #e2e8f0;
+}
