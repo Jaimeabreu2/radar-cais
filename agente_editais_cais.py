@@ -1778,7 +1778,7 @@ def _extrair_aneel_celesc_cemig(
             txt_link = _limpar_espacos(a.get_text(" ", strip=True)).lower()
             if "ped.celesc.com.br/chamadapublica" not in href_low and "ped.celesc.com.br/chamada-publica-" not in href_low:
                 continue
-            if "veja como foi" in txt_link or href in vistos or "#" in href:
+            if "veja como foi" in txt_link or href in vistos or "#" in href or "eficiencia" in href_low:
                 continue
             vistos.add(href)
 
@@ -1791,6 +1791,8 @@ def _extrair_aneel_celesc_cemig(
                 h_det = soup_det.find(["h1", "h2"])
                 if h_det:
                     titulo = _limpar_espacos(h_det.get_text(" ", strip=True))
+                if (not titulo or len(titulo) < 10) and soup_det.title and soup_det.title.string:
+                    titulo = _limpar_espacos(soup_det.title.string.split("–")[0].split("|")[0])
                 for tag_rm in soup_det(["script", "style", "nav", "footer", "header"]):
                     tag_rm.decompose()
                 txt_det = _limpar_espacos(soup_det.get_text(" ", strip=True))
@@ -1803,8 +1805,12 @@ def _extrair_aneel_celesc_cemig(
 
             if "001-2025" in href_low:
                 titulo = "CELESC (PDI ANEEL) — Chamada Pública 001/2025 (IA, IoT, Cibersegurança e Redes Elétricas)"
-            elif not titulo or len(titulo) < 10:
-                titulo = _limpar_espacos(a.get_text(" ", strip=True))
+            elif "eletropostos" in href_low:
+                titulo = "CELESC (PDI ANEEL) — Chamada Pública: Parceiros para Instalação de Eletropostos"
+            elif "001-19" in href_low:
+                titulo = "CELESC (PDI ANEEL) — Chamada Pública Permanente de Projetos Cooperados 001/2019"
+            elif not titulo or len(titulo) < 10 or "ver detalhes" in titulo.lower():
+                titulo = _limpar_espacos(href.rstrip("/").split("/")[-1].replace("-", " ").title())
             if not titulo.lower().startswith("celesc"):
                 titulo = f"CELESC (PDI ANEEL) — {titulo}"
 
@@ -1819,6 +1825,7 @@ def _extrair_aneel_celesc_cemig(
             candidatos.append({
                 "id_edital": id_ed,
                 "orgao": orgao,
+                "titulo_bruto": titulo[:180],
                 "titulo": titulo[:180],
                 "link": href,
                 "datas_detectadas": prazo_br,
@@ -1868,6 +1875,7 @@ def _extrair_aneel_celesc_cemig(
         candidatos.append({
             "id_edital": id_ed,
             "orgao": orgao,
+            "titulo_bruto": titulo_limpo[:180],
             "titulo": titulo_limpo[:180],
             "link": href,
             "datas_detectadas": prazo_br,
