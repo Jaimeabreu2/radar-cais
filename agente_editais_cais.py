@@ -1774,53 +1774,58 @@ def _extrair_aneel_celesc_cemig(
     if "celesc" in orgao.lower():
         for a in soup.find_all("a", href=True):
             href = urljoin(url_base, a["href"].strip())
+            href_low = href.lower()
             txt_link = _limpar_espacos(a.get_text(" ", strip=True)).lower()
-            if "ped.celesc.com.br/chamada" not in href.lower():
+            if "ped.celesc.com.br/chamadapublica" not in href_low and "ped.celesc.com.br/chamada-publica-" not in href_low:
                 continue
-            if "veja como foi" in txt_link or href in vistos:
+            if "veja como foi" in txt_link or href in vistos or "#" in href:
                 continue
             vistos.add(href)
-            # Pega título do bloco pai se o texto do botão for genérico
-            bloco = a.find_parent(["div", "article", "section", "li"])
-            titulo = ""
-            if bloco:
-                h = bloco.find(["h2", "h3", "h4", "strong"])
-                if h:
-                    titulo = _limpar_espacos(h.get_text(" ", strip=True))
-            if not titulo or len(titulo) < 12:
-                titulo = _limpar_espacos(a.get_text(" ", strip=True))
-            if "001-2025" in href or "001/2025" in titulo:
-                titulo = "CELESC (PDI ANEEL) — Chamada Pública 001/2025 (IA, IoT, Cibersegurança e Redes Elétricas)"
-            elif not titulo.lower().startswith("celesc"):
-                titulo = f"CELESC (PDI ANEEL) — {titulo}"
 
+            titulo = ""
             prazo_br = "Fluxo Contínuo"
             resumo_extra = ""
             det = _requisicao_get_resiliente(sessao, href, timeout=15)
             if det and det.text:
-                txt_det = _limpar_espacos(BeautifulSoup(det.text, "html.parser").get_text(" ", strip=True))
+                soup_det = BeautifulSoup(det.text, "html.parser")
+                h_det = soup_det.find(["h1", "h2"])
+                if h_det:
+                    titulo = _limpar_espacos(h_det.get_text(" ", strip=True))
+                for tag_rm in soup_det(["script", "style", "nav", "footer", "header"]):
+                    tag_rm.decompose()
+                txt_det = _limpar_espacos(soup_det.get_text(" ", strip=True))
                 m_vig = re.search(r"(\d{2}/\d{2}/20[23]\d)", txt_det)
                 if "31/12/2028" in txt_det:
                     prazo_br = "31/12/2028"
-                elif m_vig and "001-2025" not in href:
+                elif m_vig and "001-2025" not in href_low:
                     prazo_br = m_vig.group(1)
                 resumo_extra = txt_det[:420]
+
+            if "001-2025" in href_low:
+                titulo = "CELESC (PDI ANEEL) — Chamada Pública 001/2025 (IA, IoT, Cibersegurança e Redes Elétricas)"
+            elif not titulo or len(titulo) < 10:
+                titulo = _limpar_espacos(a.get_text(" ", strip=True))
+            if not titulo.lower().startswith("celesc"):
+                titulo = f"CELESC (PDI ANEEL) — {titulo}"
 
             id_ed = gerar_id_edital(orgao, href)
             if id_ed in ids_conhecidos:
                 continue
             ids_conhecidos.add(id_ed)
+            texto_item = (
+                f"{titulo}. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). "
+                f"Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. {resumo_extra}"
+            )[:1400]
             candidatos.append({
                 "id_edital": id_ed,
                 "orgao": orgao,
                 "titulo": titulo[:180],
                 "link": href,
-                "prazo_submissao": prazo_br,
-                "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
-                "texto_bruto": (
-                    f"{titulo}. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). "
-                    f"Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. {resumo_extra}"
-                )[:1400],
+                "datas_detectadas": prazo_br,
+                "valores_detectados": "Conforme Termo de Referência (PDI ANEEL)",
+                "texto_interno": texto_item,
+                "contexto_listagem": texto_item,
+                "cronograma_etapas": f"Edital vigente no portal PDI CELESC ({prazo_br}).",
             })
         return candidatos
 
@@ -1843,10 +1848,12 @@ def _extrair_aneel_celesc_cemig(
         resumo_extra = ""
         det = _requisicao_get_resiliente(sessao, href, timeout=15)
         if det and det.text:
-            txt_det = _limpar_espacos(BeautifulSoup(det.text, "html.parser").get_text(" ", strip=True))
+            soup_det = BeautifulSoup(det.text, "html.parser")
+            for tag_rm in soup_det(["script", "style", "nav", "footer", "header"]):
+                tag_rm.decompose()
+            txt_det = _limpar_espacos(soup_det.get_text(" ", strip=True))
             datas = re.findall(r"\b(\d{2}/\d{2}/20[23]\d)\b", txt_det)
             if datas:
-                # Se houver intervalo "de DD/MM/AAAA a DD/MM/AAAA", pega a data final de submissão
                 prazo_br = datas[-1] if len(datas) >= 2 else datas[0]
             resumo_extra = txt_det[:420]
 
@@ -1857,16 +1864,17 @@ def _extrair_aneel_celesc_cemig(
         titulo_limpo = re.sub(r"^202\d\s+", "", titulo).strip()
         if not titulo_limpo.lower().startswith("cemig"):
             titulo_limpo = f"CEMIG (ANEEL) — {titulo_limpo}"
+        texto_item = f"{titulo_limpo}. Chamada Pública oficial da CEMIG regulada pela ANEEL. {resumo_extra}"[:1400]
         candidatos.append({
             "id_edital": id_ed,
             "orgao": orgao,
             "titulo": titulo_limpo[:180],
             "link": href,
-            "prazo_submissao": prazo_br,
-            "valor_financiado": "Conforme Regulamento (PDI / PEE ANEEL)",
-            "texto_bruto": (
-                f"{titulo_limpo}. Chamada Pública oficial da CEMIG regulada pela ANEEL. {resumo_extra}"
-            )[:1400],
+            "datas_detectadas": prazo_br,
+            "valores_detectados": "Conforme Regulamento (PDI / PEE ANEEL)",
+            "texto_interno": texto_item,
+            "contexto_listagem": texto_item,
+            "cronograma_etapas": f"Prazo verificado na chamada oficial CEMIG: {prazo_br}.",
         })
     return candidatos
 
