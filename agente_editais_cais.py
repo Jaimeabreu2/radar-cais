@@ -420,6 +420,93 @@ def inicializar_sqlite() -> None:
                 conn.execute("ALTER TABLE editais ADD COLUMN origem TEXT DEFAULT 'REAL'")
             if "cronograma_etapas" not in colunas_existentes:
                 conn.execute("ALTER TABLE editais ADD COLUMN cronograma_etapas TEXT DEFAULT ''")
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS saude_scrapers_historico (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    data_execucao TEXT,
+                    orgao TEXT,
+                    url TEXT,
+                    status_codigo INTEGER,
+                    estado TEXT,
+                    itens_brutos_portal INTEGER,
+                    novos_extraidos INTEGER,
+                    latencia_ms INTEGER,
+                    sub_falhas INTEGER,
+                    detalhe_erro TEXT
+                )
+                """
+            )
+
+
+def obter_media_bruta_scraper(url: str, janela: int = 7) -> float:
+    """Retorna a média móvel de itens_brutos_portal dos últimos ciclos no SQLite."""
+    if not ARQUIVO_SQLITE.exists():
+        return 0.0
+    try:
+        with sqlite3.connect(ARQUIVO_SQLITE) as conn:
+            rows = conn.execute(
+                """
+                SELECT itens_brutos_portal FROM saude_scrapers_historico
+                WHERE url = ? AND estado IN ('OK', 'FALHA_PARCIAL', 'DEGRADADO')
+                ORDER BY id DESC LIMIT ?
+                """,
+                (url, janela),
+            ).fetchall()
+        valores = [int(r[0]) for r in rows if r and r[0] is not None]
+        return round(sum(valores) / len(valores), 2) if valores else 0.0
+    except Exception:
+        return 0.0
+
+
+def registrar_saude_scrapers_sqlite(resultados_saude: Dict[str, Dict[str, Any]]) -> None:
+    """Persiste série histórica de saúde dos scrapers em saude_scrapers_historico."""
+    if not resultados_saude:
+        return
+    agora_iso = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with LOCK_PERSISTENCIA, sqlite3.connect(ARQUIVO_SQLITE) as conn:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS saude_scrapers_historico (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    data_execucao TEXT,
+                    orgao TEXT,
+                    url TEXT,
+                    status_codigo INTEGER,
+                    estado TEXT,
+                    itens_brutos_portal INTEGER,
+                    novos_extraidos INTEGER,
+                    latencia_ms INTEGER,
+                    sub_falhas INTEGER,
+                    detalhe_erro TEXT
+                )
+                """
+            )
+            for url, info in resultados_saude.items():
+                conn.execute(
+                    """
+                    INSERT INTO saude_scrapers_historico (
+                        data_execucao, orgao, url, status_codigo, estado,
+                        itens_brutos_portal, novos_extraidos, latencia_ms,
+                        sub_falhas, detalhe_erro
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        agora_iso,
+                        str(info.get("orgao", "")),
+                        str(url),
+                        int(info.get("status_codigo") or 0),
+                        str(info.get("estado") or ("OK" if info.get("ok") else "ERRO_HTTP")),
+                        int(info.get("itens_brutos_portal") or 0),
+                        int(info.get("novos_extraidos") or 0),
+                        int(info.get("latencia_ms") or 0),
+                        int(info.get("sub_falhas") or 0),
+                        str(info.get("erro") or "")[:300],
+                    ),
+                )
+    except Exception as exc:
+        logger.warning(f"Falha ao registrar histórico de saúde dos scrapers no SQLite: {exc}")
 
 
 def carregar_memoria() -> Dict[str, Any]:
@@ -1895,65 +1982,103 @@ def extrair_candidatos_fonte(
     orgao = fonte["orgao"]
     candidatos: List[Dict[str, str]] = []
 
-    def _marcar_saude(ok: bool, erro: str = "") -> None:
+    t_inicio = datetime.datetime.now()
+    itens_brutos_portal = 0
+    sub_falhas = 0
+
+    def _marcar_saude(
+        ok: bool,
+        erro: str = "",
+        status_codigo: int = 0,
+        itens_brutos: int = 0,
+        novos: int = 0,
+        sub_falhas_qtd: int = 0,
+        estrutura_ok: bool = True,
+        estado: str = "",
+    ) -> None:
         if saude_out is not None:
-            saude_out[url_base] = {"orgao": orgao, "url": url_base, "ok": ok, "erro": erro}
+            lat_ms = int((datetime.datetime.now() - t_inicio).total_seconds() * 1000)
+            est_final = estado
+            if not est_final:
+                if not ok:
+                    est_final = "TIMEOUT" if "timeout" in erro.lower() or "timed out" in erro.lower() else "ERRO_HTTP"
+                elif not estrutura_ok or (itens_brutos == 0 and status_codigo == 200):
+                    est_final = "DEGRADADO"
+                elif sub_falhas_qtd > 0:
+                    est_final = "FALHA_PARCIAL"
+                else:
+                    est_final = "OK"
+            saude_out[url_base] = {
+                "orgao": orgao,
+                "url": url_base,
+                "ok": ok,
+                "erro": erro,
+                "status_codigo": status_codigo or (200 if ok else 0),
+                "itens_brutos_portal": itens_brutos,
+                "novos_extraidos": novos,
+                "latencia_ms": lat_ms,
+                "sub_falhas": sub_falhas_qtd,
+                "estrutura_ok": estrutura_ok,
+                "estado": est_final,
+            }
 
     if "finep" in orgao.lower():
         cand_fn = _extrair_finep_api_liferay(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_fn), novos=len(cand_fn))
         logger.info(f"[{orgao}] {len(cand_fn)} novas chamadas abertas extraídas via API REST oficial da FINEP.")
         return cand_fn
 
     if "horizon europe" in orgao.lower():
         cand_he = _extrair_horizon_europe_api(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_he), novos=len(cand_he))
         logger.info(f"[{orgao}] {len(cand_he)} novos candidatos extraídos via API oficial SEDIA.")
         return cand_he
 
     if "funcap" in orgao.lower() and "montenegro.funcap.ce.gov.br" in url_base.lower():
         cand_fc = _extrair_funcap_montenegro(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_fc), novos=len(cand_fc))
         logger.info(f"[{orgao}] {len(cand_fc)} novos editais 2026 extraídos via Plataforma Montenegro.")
         return cand_fc
 
     if "pncp" in orgao.lower():
         cand_pncp = _extrair_pncp_api_compras_inovacao(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_pncp), novos=len(cand_pncp))
         logger.info(f"[{orgao}] {len(cand_pncp)} novas compras públicas de inovação/TIC extraídas via API oficial do PNCP.")
         return cand_pncp
 
     if orgao.upper() in ("ANP", "MME"):
         cand_og = _extrair_anp_mme_petroleo_gas(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_og), novos=len(cand_og))
         logger.info(f"[{orgao}] {len(cand_og)} oportunidades oficiais de Petróleo, Gás e Energia verificadas.")
         return cand_og
 
     if "transferegov" in orgao.lower():
         cand_tg = _extrair_transferegov_emendas_api(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_tg), novos=len(cand_tg))
         logger.info(f"[{orgao}] {len(cand_tg)} oportunidades oficiais de Emendas Parlamentares e Convênios verificadas.")
         return cand_tg
 
     if "celesc" in orgao.lower() or "cemig" in orgao.lower():
         cand_aneel = _extrair_aneel_celesc_cemig(sessao, fonte, ids_conhecidos)
-        _marcar_saude(True)
+        _marcar_saude(True, status_codigo=200, itens_brutos=len(cand_aneel), novos=len(cand_aneel))
         logger.info(f"[{orgao}] {len(cand_aneel)} oportunidades PDI/PEE ANEEL verificadas.")
         return cand_aneel
 
     try:
         resposta = _requisicao_get_resiliente(sessao, url_base, timeout=25)
         if not resposta:
-            _marcar_saude(False, "Sem resposta HTTP")
+            _marcar_saude(False, "Sem resposta HTTP", status_codigo=0)
             return candidatos
         resposta.raise_for_status()
-        _marcar_saude(True)
+        status_http = int(getattr(resposta, "status_code", 200) or 200)
     except Exception as erro:
-        _marcar_saude(False, str(erro)[:180])
+        _marcar_saude(False, str(erro)[:180], status_codigo=0)
         logger.warning(f"Falha ao acessar {orgao} ({url_base}): {erro}")
         return candidatos
 
-    soup = BeautifulSoup(resposta.text, "html.parser")
+    texto_html = resposta.text or ""
+    estrutura_ok = len(texto_html.strip()) >= 300
+    soup = BeautifulSoup(texto_html, "html.parser")
 
     # Remove áreas de navegação, cabeçalhos, rodapés para evitar links administrativos falsos
     for tag in soup(["script", "style", "nav", "footer", "header", "aside", "noscript"]):
@@ -2013,6 +2138,7 @@ def extrair_candidatos_fonte(
 
         if any(pos in combinado_lower for pos in PALAVRAS_POSITIVAS):
             links_vistos.add(url_completa)
+            itens_brutos_portal += 1
             id_ed = gerar_id_edital(orgao, url_completa)
             if id_ed in ids_conhecidos:
                 continue
@@ -2063,7 +2189,11 @@ def extrair_candidatos_fonte(
 
     # Deep-fetch inteligente nos candidatos da fonte
     for item in candidatos[:MAX_DEEP_FETCH_POR_FONTE]:
-        detalhes = enriquecer_detalhes_pagina(sessao, item["link"])
+        try:
+            detalhes = enriquecer_detalhes_pagina(sessao, item["link"])
+        except Exception:
+            sub_falhas += 1
+            detalhes = {}
         if detalhes.get("texto_interno"):
             item["texto_interno"] = detalhes["texto_interno"]
         if detalhes.get("datas_detectadas"):
@@ -2073,6 +2203,14 @@ def extrair_candidatos_fonte(
         if detalhes.get("cronograma_etapas"):
             item["cronograma_etapas"] = detalhes["cronograma_etapas"]
 
+    _marcar_saude(
+        True,
+        status_codigo=status_http,
+        itens_brutos=itens_brutos_portal,
+        novos=len(candidatos),
+        sub_falhas_qtd=sub_falhas,
+        estrutura_ok=estrutura_ok,
+    )
     logger.info(f"[{orgao}] {len(candidatos)} novos candidatos extraídos com sucesso.")
     return candidatos
 
@@ -3846,18 +3984,75 @@ def obter_top5_vigentes_cais(historico_editais: Dict[str, Any]) -> List[Dict[str
 def atualizar_saude_fontes(
     memoria: Dict[str, Any], resultados_saude: Dict[str, Dict[str, Any]]
 ) -> List[Dict[str, Any]]:
-    """Registra falhas consecutivas por portal e alerta apenas erros acionáveis (ex.: 404/URL alterada), ignorando bloqueios geográficos/timeout externos."""
+    """Registra falhas consecutivas e degradação silenciosa por portal (sem falsos positivos)."""
     hoje_br = datetime.date.today().strftime("%d/%m/%Y")
     saude = memoria.setdefault("saude_fontes", {})
+    hist_saude = memoria.setdefault("historico_saude_fontes", {})
+    desativar_alerta = os.environ.get("DESATIVAR_ALERTA_DEGRADACAO", "").strip() == "1"
     alertas: List[Dict[str, Any]] = []
     for url, info in resultados_saude.items():
-        atual = saude.get(url, {"orgao": info["orgao"], "url": url, "falhas_consecutivas": 0})
+        atual = saude.get(
+            url,
+            {
+                "orgao": info["orgao"],
+                "url": url,
+                "falhas_consecutivas": 0,
+                "zeros_consecutivos": 0,
+            },
+        )
         atual["orgao"] = info["orgao"]
         atual["ultima_verificacao"] = hoje_br
         if info.get("ok"):
             atual["falhas_consecutivas"] = 0
             atual["ultimo_sucesso"] = hoje_br
             atual["ultimo_erro"] = ""
+
+            if "itens_brutos_portal" in info:
+                itens_brutos = int(info.get("itens_brutos_portal") or 0)
+                novos_qtd = int(info.get("novos_extraidos") or 0)
+                lat_ms = int(info.get("latencia_ms") or 0)
+                status_http = int(info.get("status_codigo") or 200)
+                estrutura_ok = bool(info.get("estrutura_ok", True))
+
+                serie_url = hist_saude.setdefault(url, [])
+                anteriores = [int(h.get("itens_brutos_portal", 0)) for h in serie_url[-7:] if h.get("estado") in ("OK", "DEGRADADO", "FALHA_PARCIAL")]
+                media_7 = round(sum(anteriores) / len(anteriores), 2) if anteriores else obter_media_bruta_scraper(url)
+
+                anomalia = ""
+                if not estrutura_ok:
+                    anomalia = "MUDANCA_ESTRUTURA_HTML"
+                    atual["zeros_consecutivos"] = int(atual.get("zeros_consecutivos", 0)) + 1
+                elif itens_brutos == 0 and status_http == 200 and media_7 > 0:
+                    atual["zeros_consecutivos"] = int(atual.get("zeros_consecutivos", 0)) + 1
+                    if atual["zeros_consecutivos"] >= 2:
+                        anomalia = "ZERO_BRUTO_COM_HTTP_200"
+                elif len(anteriores) >= 3 and media_7 >= 3 and itens_brutos <= media_7 * 0.30:
+                    atual["zeros_consecutivos"] = 0
+                    anomalia = "QUEDA_ABRUPTA_VOLUME"
+                else:
+                    atual["zeros_consecutivos"] = 0
+
+                estado_atual = "DEGRADADO" if anomalia else ("FALHA_PARCIAL" if int(info.get("sub_falhas") or 0) > 0 else "OK")
+                atual["itens_brutos_portal"] = itens_brutos
+                atual["novos_extraidos"] = novos_qtd
+                atual["media_7_ciclos"] = media_7
+                atual["latencia_ms"] = lat_ms
+                atual["status_codigo"] = status_http
+                atual["estado"] = estado_atual
+
+                serie_url.append({
+                    "data": hoje_br,
+                    "estado": estado_atual,
+                    "itens_brutos_portal": itens_brutos,
+                    "novos_extraidos": novos_qtd,
+                    "latencia_ms": lat_ms,
+                })
+                hist_saude[url] = serie_url[-14:]
+
+                if anomalia and not desativar_alerta:
+                    atual["tipo_anomalia"] = anomalia
+                    atual["ultimo_erro"] = f"{anomalia}: {itens_brutos} itens hoje (média 7 ciclos: {media_7}, HTTP {status_http}, {lat_ms} ms)"
+                    alertas.append(dict(atual))
         else:
             erro_str = str(info.get("erro", "Falha HTTP"))
             atual["falhas_consecutivas"] = int(atual.get("falhas_consecutivas", 0)) + 1
@@ -3868,6 +4063,7 @@ def atualizar_saude_fontes(
                 for k in ("max retries", "timed out", "timeout", "sem resposta", "403", "502", "503", "504", "connection")
             )
             if atual["falhas_consecutivas"] >= 3 and not eh_bloqueio_externo:
+                atual["tipo_anomalia"] = "ERRO_HTTP_PERSISTENTE"
                 alertas.append(atual)
         saude[url] = atual
     return alertas
@@ -3952,9 +4148,14 @@ def montar_relatorio_markdown(
         md.append("")
 
     if alertas_saude:
-        md.append("## 🩺 Alerta de Saúde dos Portais Monitorados (3+ falhas seguidas)")
+        md.append("## 🩺 Alerta de Saúde & Degradação Silenciosa dos Scrapers")
         for s in alertas_saude:
-            md.append(f"- **{s['orgao']}** ({s['url']}): {s['falhas_consecutivas']} falhas seguidas — último erro: {s.get('ultimo_erro', 'Indisponível')}")
+            anom = s.get("tipo_anomalia") or "ERRO_HTTP_PERSISTENTE"
+            det = s.get("ultimo_erro") or f"{s.get('falhas_consecutivas', 0)} falhas seguidas"
+            md.append(
+                f"- **{s['orgao']}** ({s['url']}) — `{anom}`: {det} | "
+                f"*Ação sugerida:* conferir o portal oficial para validar seletores HTML/API."
+            )
         md.append("")
 
     md.extend([
@@ -4107,12 +4308,14 @@ def montar_relatorio_html(
     bloco_saude_html = ""
     if alertas_saude:
         linhas_s = "".join(
-            f"<li style='margin-bottom:4px;'><strong>{html.escape(s['orgao'])}</strong> ({html.escape(s['url'])}) — {s['falhas_consecutivas']} falhas seguidas</li>"
+            f"<li style='margin-bottom:4px;'><strong>{html.escape(s['orgao'])}</strong> "
+            f"({html.escape(s['url'])}) — <code>{html.escape(str(s.get('tipo_anomalia') or 'ERRO_HTTP'))}</code>: "
+            f"{html.escape(str(s.get('ultimo_erro') or str(s.get('falhas_consecutivas', 0)) + ' falhas seguidas'))}</li>"
             for s in alertas_saude
         )
         bloco_saude_html = f"""
         <div style="background:#FFF1F2; border:1px solid #FDA4AF; border-left:5px solid #BE123C; border-radius:8px; padding:12px 16px; margin:14px 0;">
-          <strong style="color:#9F1239;">🩺 Alerta de Saúde dos Portais (3+ dias sem responder)</strong>
+          <strong style="color:#9F1239;">🩺 Alerta de Saúde &amp; Degradação Silenciosa dos Scrapers</strong>
           <ul style="margin:6px 0 0 0; padding-left:18px; font-size:12.5px; color:#881337;">{linhas_s}</ul>
         </div>
         """
@@ -4401,6 +4604,7 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
         )
 
         if not dry_run:
+            registrar_saude_scrapers_sqlite(resultados_saude)
             ARQUIVO_RELATORIO_MD.write_text(relatorio_md, encoding="utf-8")
             ARQUIVO_RELATORIO_HTML.write_text(relatorio_html, encoding="utf-8")
             salvar_memoria_e_exportar(memoria)

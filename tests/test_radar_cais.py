@@ -193,6 +193,103 @@ class TestRadarCais(unittest.TestCase):
             data_desc = str(ed.get("data_descoberta", ""))
             self.assertRegex(data_desc, r"^\d{2}/\d{2}/20\d{2}$", f"data_descoberta inválida em {id_ed}: {data_desc}")
 
+    def test_09_alerta_degradacao_silenciosa_scrapers(self):
+        """Valida detecção de degradação silenciosa (HTTP 200 com 0 itens, queda >=70%, estrutura inválida) sem falsos positivos."""
+        mem_teste = {}
+        url_portal = "https://portal.exemplo.gov.br/editais"
+
+        # 1. Simula 3 ciclos saudáveis com 10 itens brutos e 0 novos -> zero falso positivo
+        for _ in range(3):
+            alertas = ag.atualizar_saude_fontes(
+                mem_teste,
+                {
+                    url_portal: {
+                        "orgao": "PortalTeste",
+                        "ok": True,
+                        "status_codigo": 200,
+                        "itens_brutos_portal": 10,
+                        "novos_extraidos": 0,
+                        "latencia_ms": 120,
+                        "sub_falhas": 0,
+                        "estrutura_ok": True,
+                    }
+                },
+            )
+            self.assertEqual(alertas, [], "Portal com itens_brutos > 0 e novos == 0 não pode gerar falso positivo")
+
+        # 2. Queda abrupta de 10 para 2 itens (80% de queda >= 70%) -> deve alertar QUEDA_ABRUPTA_VOLUME
+        alertas_queda = ag.atualizar_saude_fontes(
+            mem_teste,
+            {
+                url_portal: {
+                    "orgao": "PortalTeste",
+                    "ok": True,
+                    "status_codigo": 200,
+                    "itens_brutos_portal": 2,
+                    "novos_extraidos": 0,
+                    "latencia_ms": 140,
+                    "sub_falhas": 0,
+                    "estrutura_ok": True,
+                }
+            },
+        )
+        self.assertEqual(len(alertas_queda), 1)
+        self.assertEqual(alertas_queda[0].get("tipo_anomalia"), "QUEDA_ABRUPTA_VOLUME")
+
+        # 3. HTTP 200 com 0 itens brutos por 2 ciclos seguidos -> deve alertar ZERO_BRUTO_COM_HTTP_200
+        alertas_z1 = ag.atualizar_saude_fontes(
+            mem_teste,
+            {
+                url_portal: {
+                    "orgao": "PortalTeste",
+                    "ok": True,
+                    "status_codigo": 200,
+                    "itens_brutos_portal": 0,
+                    "novos_extraidos": 0,
+                    "latencia_ms": 95,
+                    "sub_falhas": 0,
+                    "estrutura_ok": True,
+                }
+            },
+        )
+        self.assertEqual(alertas_z1, [], "1º ciclo com 0 itens deve aguardar confirmação antes de alertar")
+        alertas_z2 = ag.atualizar_saude_fontes(
+            mem_teste,
+            {
+                url_portal: {
+                    "orgao": "PortalTeste",
+                    "ok": True,
+                    "status_codigo": 200,
+                    "itens_brutos_portal": 0,
+                    "novos_extraidos": 0,
+                    "latencia_ms": 98,
+                    "sub_falhas": 0,
+                    "estrutura_ok": True,
+                }
+            },
+        )
+        self.assertEqual(len(alertas_z2), 1)
+        self.assertEqual(alertas_z2[0].get("tipo_anomalia"), "ZERO_BRUTO_COM_HTTP_200")
+
+        # 4. Mudança de estrutura HTML (estrutura_ok=False) -> alerta imediato MUDANCA_ESTRUTURA_HTML
+        alertas_html = ag.atualizar_saude_fontes(
+            mem_teste,
+            {
+                "https://portal.quebrado.gov.br": {
+                    "orgao": "PortalQuebrado",
+                    "ok": True,
+                    "status_codigo": 200,
+                    "itens_brutos_portal": 0,
+                    "novos_extraidos": 0,
+                    "latencia_ms": 60,
+                    "sub_falhas": 0,
+                    "estrutura_ok": False,
+                }
+            },
+        )
+        self.assertEqual(len(alertas_html), 1)
+        self.assertEqual(alertas_html[0].get("tipo_anomalia"), "MUDANCA_ESTRUTURA_HTML")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

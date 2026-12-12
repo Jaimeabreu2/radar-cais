@@ -1,5 +1,5 @@
 {
-  "ultima_execucao": "2026-12-12T11:05:52.173531",
+  "ultima_execucao": "2026-12-12T19:17:26.429825",
   "editais": {
     "97cdc23387068d1a": {
       "id_edital": "97cdc23387068d1a",
@@ -2746,6 +2746,62 @@
       "categoria_fomento": "compras_publicas",
       "score_ponderado": 7.88,
       "origem": "REAL"
+    },
+    "47cb6c5ce5d8535b": {
+      "id_edital": "47cb6c5ce5d8535b",
+      "orgao": "CELESC (PDI ANEEL)",
+      "titulo": "CELESC (PDI ANEEL) — Chamada Pública: Parceiros para Instalação de Eletropostos",
+      "link": "https://ped.celesc.com.br/chamadapublicaparceirosinstalacaoeletropostos2024/",
+      "prazo_submissao": "28/02/2024",
+      "cronograma_etapas": "Edital vigente no portal PDI CELESC (28/02/2024).",
+      "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
+      "contrapartida": "Dispensada para ICTs como executoras (recurso regulatório PDI/PEE ANEEL da concessionária; verificar contrapartida econômica em parcerias).",
+      "publico_elegivel": "ICTs, Universidades (UECE) e empresas de tecnologia parceiras em projetos de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL) ou Eficiência Energética.",
+      "resumo_objetivo": "CELESC (PDI ANEEL) — Chamada Pública: Parceiros para Instalação de Eletropostos. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. ChamadaPublicaParceirosInstalacaoEletropostos2024 – PDI",
+      "nota_aderencia": 9.0,
+      "nota_financeira": 8.6,
+      "nota_complexidade": 4.0,
+      "nota_chance_aprovacao": 8.4,
+      "prioridade": "Baixa",
+      "decisao_recomendada": "NO-GO (Prazo Encerrado)",
+      "ideia_projeto_cais": "Submeter Termo de Referência ao PDI ANEEL com solução CAIS em IA aplicada à medição/perdas, IoT em redes inteligentes, geração fotovoltaica ou cibersegurança.",
+      "parceiros_sugeridos": "CELESC / CEMIG, Empresas de Tecnologia do Ceará, UECE e Núcleo de Sistemas Críticos/IA do CAIS.",
+      "justificativa_cais": "Recursos regulatórios do PDI ANEEL possuem alta aderência a IA, IoT e cibersegurança aplicada ao setor elétrico, com financiamento direto pela concessionária.",
+      "data_descoberta": "12/12/2026",
+      "data_atualizacao": "12/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": false,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 8.32,
+      "origem": "REAL"
+    },
+    "487b832a218049b7": {
+      "id_edital": "487b832a218049b7",
+      "orgao": "CELESC (PDI ANEEL)",
+      "titulo": "CELESC (PDI ANEEL) — ChamadaPublica002-19",
+      "link": "https://ped.celesc.com.br/chamadapublica002-19/",
+      "prazo_submissao": "01/03/2021",
+      "cronograma_etapas": "Edital vigente no portal PDI CELESC (01/03/2021).",
+      "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
+      "contrapartida": "Dispensada para ICTs como executoras (recurso regulatório PDI/PEE ANEEL da concessionária; verificar contrapartida econômica em parcerias).",
+      "publico_elegivel": "ICTs, Universidades (UECE) e empresas de tecnologia parceiras em projetos de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL) ou Eficiência Energética.",
+      "resumo_objetivo": "CELESC (PDI ANEEL) — ChamadaPublica002-19. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. ChamadaPublica002-19 – PDI Celesc Pular para o conteúdo principal Chamada Pública 002/2019 Se",
+      "nota_aderencia": 9.0,
+      "nota_financeira": 8.6,
+      "nota_complexidade": 4.0,
+      "nota_chance_aprovacao": 8.4,
+      "prioridade": "Baixa",
+      "decisao_recomendada": "NO-GO (Prazo Encerrado)",
+      "ideia_projeto_cais": "Submeter Termo de Referência ao PDI ANEEL com solução CAIS em IA aplicada à medição/perdas, IoT em redes inteligentes, geração fotovoltaica ou cibersegurança.",
+      "parceiros_sugeridos": "CELESC / CEMIG, Empresas de Tecnologia do Ceará, UECE e Núcleo de Sistemas Críticos/IA do CAIS.",
+      "justificativa_cais": "Recursos regulatórios do PDI ANEEL possuem alta aderência a IA, IoT e cibersegurança aplicada ao setor elétrico, com financiamento direto pela concessionária.",
+      "data_descoberta": "12/12/2026",
+      "data_atualizacao": "12/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": false,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 8.32,
+      "origem": "REAL"
     }
   },
   "gestao_interna": {
@@ -2828,7 +2884,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 5,
+      "novos_extraidos": 1,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 1746,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.finep.gov.br/chamadas-publicas": {
       "orgao": "FINEP",
@@ -2836,7 +2899,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 1385,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://petrobras.com.br/inovacao-e-tecnologia": {
       "orgao": "Petrobras",
@@ -2844,7 +2914,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 1059,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais": {
       "orgao": "CAPES",
@@ -2852,7 +2929,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 575,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://embrapii.org.br/chamadas-publicas/": {
       "orgao": "EMBRAPII",
@@ -2860,7 +2944,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 860,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.gov.br/mme/pt-br/composicao/secretaria-nacional-de-transicao-energetica-e-planejamento-sntep": {
       "orgao": "MME",
@@ -2868,7 +2959,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 0,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://mover.fundep.ufmg.br/": {
       "orgao": "Programa Mover (MDIC/FUNDEP)",
@@ -2876,7 +2974,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 14,
+      "novos_extraidos": 13,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 52159,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://pncp.gov.br/api/search/": {
       "orgao": "PNCP — Compras Públicas",
@@ -2884,7 +2989,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 1,
+      "novos_extraidos": 1,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 2840,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.gov.br/transferegov/pt-br/comunicados/cronogramas-de-emendas-parlamentares": {
       "orgao": "Transferegov — Emendas",
@@ -2892,7 +3004,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 924,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/pesquisa-desenvolvimento-inovacao": {
       "orgao": "ANP",
@@ -2900,7 +3019,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 0,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://montenegro.funcap.ce.gov.br/sugba/script/id_solicitacao.php?cnpj=00078007000126": {
       "orgao": "FUNCAP",
@@ -2908,7 +3034,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 5283,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.ce.gov.br/etice/edital-de-credenciamento/": {
       "orgao": "ETICE",
@@ -2916,7 +3049,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 788,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.ce.gov.br/etice/pre-qualificacao-permanente/": {
       "orgao": "ETICE",
@@ -2924,7 +3064,14 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 2,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 815,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://sebrae.com.br/subsites/catalisa-ict": {
       "orgao": "Sebrae / Catalisa ICT",
@@ -3032,9 +3179,16 @@
       "orgao": "CELESC (PDI ANEEL)",
       "url": "https://ped.celesc.com.br/chamadas-publicas/",
       "falhas_consecutivas": 0,
-      "ultima_verificacao": "11/12/2026",
-      "ultimo_sucesso": "11/12/2026",
-      "ultimo_erro": ""
+      "ultima_verificacao": "12/12/2026",
+      "ultimo_sucesso": "12/12/2026",
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 2,
+      "novos_extraidos": 2,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 5418,
+      "status_codigo": 200,
+      "estado": "OK"
     },
     "https://www.cemig.com.br/chamada-publica/": {
       "orgao": "CEMIG (PDI / PEE ANEEL)",
@@ -3042,7 +3196,151 @@
       "falhas_consecutivas": 0,
       "ultima_verificacao": "12/12/2026",
       "ultimo_sucesso": "12/12/2026",
-      "ultimo_erro": ""
+      "ultimo_erro": "",
+      "zeros_consecutivos": 0,
+      "itens_brutos_portal": 0,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 0.0,
+      "latencia_ms": 2880,
+      "status_codigo": 200,
+      "estado": "OK"
     }
+  },
+  "historico_saude_fontes": {
+    "https://www.ce.gov.br/etice/edital-de-credenciamento/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 788
+      }
+    ],
+    "https://www.ce.gov.br/etice/pre-qualificacao-permanente/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 2,
+        "novos_extraidos": 0,
+        "latencia_ms": 815
+      }
+    ],
+    "https://petrobras.com.br/inovacao-e-tecnologia": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 1059
+      }
+    ],
+    "https://www.finep.gov.br/chamadas-publicas": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 1385
+      }
+    ],
+    "https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 575
+      }
+    ],
+    "https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/pesquisa-desenvolvimento-inovacao": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 0
+      }
+    ],
+    "https://www.gov.br/mme/pt-br/composicao/secretaria-nacional-de-transicao-energetica-e-planejamento-sntep": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 0
+      }
+    ],
+    "https://embrapii.org.br/chamadas-publicas/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 860
+      }
+    ],
+    "https://www.gov.br/cnpq/pt-br/chamadas/Busca_abertas": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 5,
+        "novos_extraidos": 1,
+        "latencia_ms": 1746
+      }
+    ],
+    "https://www.gov.br/transferegov/pt-br/comunicados/cronogramas-de-emendas-parlamentares": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 924
+      }
+    ],
+    "https://pncp.gov.br/api/search/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 1,
+        "novos_extraidos": 1,
+        "latencia_ms": 2840
+      }
+    ],
+    "https://www.cemig.com.br/chamada-publica/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 2880
+      }
+    ],
+    "https://montenegro.funcap.ce.gov.br/sugba/script/id_solicitacao.php?cnpj=00078007000126": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 5283
+      }
+    ],
+    "https://ped.celesc.com.br/chamadas-publicas/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 2,
+        "novos_extraidos": 2,
+        "latencia_ms": 5418
+      }
+    ],
+    "https://mover.fundep.ufmg.br/": [
+      {
+        "data": "12/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 14,
+        "novos_extraidos": 13,
+        "latencia_ms": 52159
+      }
+    ]
   }
 }

@@ -23,6 +23,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Roteiro pessoal local (nunca subir para o GitHub)
+# Documentos e roteiros pessoais locais (nunca subir para o GitHub)
 ROTEIRO_APRESENTACAO_LIDERANCA.md
 ROTEIRO_APRESENTACAO_LIDERANCA.docx
+RADAR_CAIS_CONTEXT.md
+RADAR_CAIS_TECHNICAL_AUDIT.md
+RADAR_CAIS_ROADMAP.md
+SCRAPER_HEALTH_PLAN.md

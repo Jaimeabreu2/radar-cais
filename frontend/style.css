@@ -7097,6 +7097,96 @@ body {
   border-top: 1px solid #e2e8f0;
 }
 
+/* Etapa 1 — Refino de Alto Impacto (Itens 1 a 7, zero mudança de layout/JS) */
+.cabecalho-resultados,
+.painel-filtros.recolhido {
+  color: #e2e8f0;
+  border-radius: 10px;
+}
+
+.card-kpi,
+.painel-filtros,
+.cartao-edital {
+  border-radius: 10px;
+}
+
+.badge-tag,
+.badge-lab-cais {
+  font-size: 10.5px;
+  line-height: 1.25;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.btn-ver-resumo-card,
+.btn-ver-detalhes-card,
+.btn-telegram-card,
+.btn-link-direto-card {
+  font-size: 11.5px;
+  line-height: 1.2;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.titulo-edital {
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+.metrica-modal-label,
+.resumo-visual-label {
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+.abas-navegacao-modal {
+  gap: 6px;
+}
+
+.aba-item:not(.ativa) {
+  border-bottom-color: #cbd5e1;
+}
+
+/* Etapa 2 — Refinos Essenciais & Desejáveis (Itens 8, 9, 10, 11, 14 e 15) */
+.painel-filtros,
+.barra-trilhas-fomento {
+  margin-bottom: 12px;
+}
+
+.tabela-editais th,
+.tabela-editais td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabela-editais tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.busca-amigavel input,
+.filtro-grupo select,
+.ordenador-simples select {
+  min-height: 36px;
+  border-color: #cbd5e1;
+}
+
+.busca-amigavel input:focus-visible,
+.filtro-grupo select:focus-visible,
+.ordenador-simples select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.painel-rag-ml p {
+  margin-bottom: 8px;
+}
+
+.rodape-modal,
+.rodape-modal-esquerda,
+.rodape-modal-direita {
+  gap: 8px;
+}
+
 /* Refino Sutil SaaS (legibilidade + conforto sem mudar identidade) */
 .painel-filtros.recolhido .titulo-painel-filtros {
   color: #f8fafc;

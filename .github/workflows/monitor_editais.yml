@@ -49,6 +49,7 @@ jobs:
         run: |
           CICLO="${{ github.event.inputs.ciclo || 'auto' }}"
           python agente_editais_cais.py --ciclo "$CICLO"
+          if [ -f relatorio_ultimo_ciclo.md ]; then head -n 45 relatorio_ultimo_ciclo.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Executar Testes Automatizados (Quality Gate)
         run: |

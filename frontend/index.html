@@ -5,10 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#091D36">
-  <meta name="description" content="Radar CAIS — Plataforma de inteligência e monitoramento diário de 20 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
+  <meta name="description"
+    content="Radar CAIS — Plataforma de inteligência e monitoramento diário de 20 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Radar CAIS — Inteligência de Editais e Fomento em PD&amp;I">
-  <meta property="og:description" content="Monitoramento diário de 20 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
+  <meta property="og:description"
+    content="Monitoramento diário de 20 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -20,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261211_saas_refino_v49">
+  <link rel="stylesheet" href="style.css?v=20261212_refino_medio_v51">
 </head>
 
 <body>
@@ -54,8 +56,8 @@
         <!-- Botão Assistente Inteligente (destaque principal com estrela amarela) -->
         <button class="botao botao-copiloto-topo" id="btnAbrirCopilotoTopo" type="button"
           title="Abrir Assistente Inteligente para encontrar o edital ideal para sua ideia">
-          <svg class="estrela-ia-amarela" width="16" height="16" viewBox="0 0 24 24" fill="#FACC15" stroke="#FACC15" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round">
+          <svg class="estrela-ia-amarela" width="16" height="16" viewBox="0 0 24 24" fill="#FACC15" stroke="#FACC15"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
           </svg>
           <span>Assistente IA</span>
@@ -111,16 +113,22 @@
             <span class="contador-noticias-sino" id="contadorNoticiasSino" style="display:none;">0</span>
           </button>
 
-          <div class="popover-noticias" id="popoverNoticias" role="dialog" aria-label="Notícias de Fomento" style="display:none;">
+          <div class="popover-noticias" id="popoverNoticias" role="dialog" aria-label="Notícias de Fomento"
+            style="display:none;">
             <div class="popover-noticias-topo">
               <div>
                 <strong class="titulo-popover-svg">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
                   <span>Notícias de Fomento</span>
                 </strong>
                 <span class="popover-noticias-sub">Comunicados e resultados (não são editais)</span>
               </div>
-              <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNoticias" aria-label="Fechar notificações">✕</button>
+              <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNoticias"
+                aria-label="Fechar notificações">✕</button>
             </div>
             <div class="popover-noticias-lista" id="listaPopoverNoticias"></div>
             <div class="popover-noticias-rodape">
@@ -151,7 +159,8 @@
         <div class="titulo-passos">
           <div class="titulo-passos-esquerda">
             <span class="indicador-secao">COMO FUNCIONA</span>
-            <span class="resumo-guia-encolhido">Triagem em 20 Portais Oficiais • Semáforo e Critérios da Nota CAIS</span>
+            <span class="resumo-guia-encolhido">Triagem em 20 Portais Oficiais • Semáforo e Critérios da Nota
+              CAIS</span>
           </div>
           <div class="legenda-semaforo-topo">
             <button class="btn-toggle-guia" id="btnToggleGuia" type="button" aria-expanded="false"
@@ -165,8 +174,10 @@
           <div class="linha-legenda-expandida">
             <strong>Triagem Inteligente em 20 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
             <div class="badges-semaforo-expandidos">
-              <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO: Priorizar</span>
-              <span class="semaforo-mini amarelo" title="Bom potencial, mas exige parceria ou avaliação de escopo">● AVALIAR: Articular</span>
+              <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO:
+                Priorizar</span>
+              <span class="semaforo-mini amarelo" title="Bom potencial, mas exige parceria ou avaliação de escopo">●
+                AVALIAR: Articular</span>
               <span class="semaforo-mini vermelho" title="Prazo encerrando em até 7 dias">● URGENTE: &le; 7 dias</span>
             </div>
           </div>
@@ -397,7 +408,8 @@
     <!-- PAINEL DE FILTROS (INICIA ENCOLHIDO PARA TELA INICIAL MAIS OBJETIVA) -->
     <section class="painel-filtros recolhido" id="painelFiltros" style="display:none;">
       <div class="cabecalho-painel-filtros">
-        <span class="titulo-painel-filtros">Busca e Filtros Rápidos <span class="dica-atalho-inline">(pressione <code>/</code> ou clique para filtrar)</span></span>
+        <span class="titulo-painel-filtros">Busca e Filtros Rápidos <span class="dica-atalho-inline">(pressione
+            <code>/</code> ou clique para filtrar)</span></span>
         <div class="acoes-cabecalho-filtros">
           <button type="button" class="badge-filtro-ativo-topo" id="badgeFiltroAtivoTopo" style="display:none;"
             title="Clique para limpar os filtros ativos e voltar a ver todos os editais vigentes"></button>
@@ -542,12 +554,18 @@
 
     <!-- LISTA DE OPORTUNIDADES -->
     <section class="area-resultados" id="areaResultados" style="display:none;">
-      <div class="barra-trilhas-fomento" id="barraTrilhasFomento" role="tablist" aria-label="Filtrar por trilha de oportunidade">
-        <button type="button" class="btn-trilha-fomento ativo" data-trilha="" aria-selected="true">Todas <span class="trilha-contador" data-trilha-count="">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="editais_pdi" aria-selected="false">Editais PD&amp;I <span class="trilha-contador" data-trilha-count="editais_pdi">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás &amp; Energia <span class="trilha-contador" data-trilha-count="petroleo_gas">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="compras_publicas" aria-selected="false">Compras Públicas (PNCP) <span class="trilha-contador" data-trilha-count="compras_publicas">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="emendas" aria-selected="false">Emendas (Transferegov) <span class="trilha-contador" data-trilha-count="emendas">0</span></button>
+      <div class="barra-trilhas-fomento" id="barraTrilhasFomento" role="tablist"
+        aria-label="Filtrar por trilha de oportunidade">
+        <button type="button" class="btn-trilha-fomento ativo" data-trilha="" aria-selected="true">Todas <span
+            class="trilha-contador" data-trilha-count="">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="editais_pdi" aria-selected="false">Editais
+          PD&amp;I <span class="trilha-contador" data-trilha-count="editais_pdi">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás
+          &amp; Energia <span class="trilha-contador" data-trilha-count="petroleo_gas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="compras_publicas" aria-selected="false">Compras
+          Públicas (PNCP) <span class="trilha-contador" data-trilha-count="compras_publicas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="emendas" aria-selected="false">Emendas
+          (Transferegov) <span class="trilha-contador" data-trilha-count="emendas">0</span></button>
       </div>
       <div class="cabecalho-resultados">
         <div class="contador-editais" id="contadorResultados">Carregando oportunidades...</div>
@@ -602,7 +620,8 @@
       <!-- ESTADO DE BUSCA VAZIA -->
       <div class="estado-vazio" id="estadoVazio" style="display:none;">
         <div class="icone-estado-vazio" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
             <path d="M8 11h6" />
@@ -910,7 +929,8 @@
                 <span class="bloco-label">Guia Prático de Inscrição • Passo a Passo</span>
                 <h4 class="box-gestao-titulo">Como submeter ou se inscrever nesta oportunidade</h4>
               </div>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario" id="btnAbrirPortalSubmissao">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario"
+                id="btnAbrirPortalSubmissao">
                 Ir para Submissão &rarr;
               </a>
             </div>
@@ -953,7 +973,8 @@
   </div>
 
   <!-- BOTÃO DISCRETO VOLTAR AO TOPO (APARECE APENAS AO ROLAR) -->
-  <button type="button" class="btn-voltar-topo" id="btnVoltarTopo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+  <button type="button" class="btn-voltar-topo" id="btnVoltarTopo" aria-label="Voltar ao topo"
+    title="Voltar ao topo">↑</button>
 
   <!-- TOAST DE NOTIFICAÇÃO -->
   <!-- MODAL DISCRETO: METODOLOGIA DE CÁLCULO DA NOTA CAIS -->
@@ -966,15 +987,18 @@
             <span class="badge-tag badge-origem-real">Metodologia Auditável</span>
           </div>
           <h2 class="titulo-modal" id="tituloModalMetodologia">Como é calculada a Nota CAIS (0 a 10)</h2>
-          <div class="meta-modal">Critérios ponderados e régua determinística aplicada a todos os editais monitorados</div>
+          <div class="meta-modal">Critérios ponderados e régua determinística aplicada a todos os editais monitorados
+          </div>
         </div>
-        <button type="button" class="btn-fechar-modal" id="btnFecharModalMetodologia" aria-label="Fechar metodologia">✕</button>
+        <button type="button" class="btn-fechar-modal" id="btnFecharModalMetodologia"
+          aria-label="Fechar metodologia">✕</button>
       </div>
 
       <div class="corpo-modal corpo-modal-metodologia">
         <div class="formula-metodologia-box">
           <span class="formula-label">Fórmula Ponderada</span>
-          <code class="formula-equacao">Nota CAIS = (Aderência × 40%) + (Aprovação × 25%) + (Financeiro × 20%) + (Operacional × 15%)</code>
+          <code
+            class="formula-equacao">Nota CAIS = (Aderência × 40%) + (Aprovação × 25%) + (Financeiro × 20%) + (Operacional × 15%)</code>
         </div>
 
         <div class="lista-pilares-metodologia">
@@ -982,28 +1006,32 @@
             <span class="peso-pilar-met font-mono">40%</span>
             <div>
               <strong>Aderência Estratégica ao CAIS</strong>
-              <p>Alinhamento com as áreas prioritárias (IA, Ciência de Dados, Semicondutores, Nuvem, Cibersegurança, Energia/Clima) e perfil ICT/UECE.</p>
+              <p>Alinhamento com as áreas prioritárias (IA, Ciência de Dados, Semicondutores, Nuvem, Cibersegurança,
+                Energia/Clima) e perfil ICT/UECE.</p>
             </div>
           </div>
           <div class="item-pilar-met">
             <span class="peso-pilar-met font-mono">25%</span>
             <div>
               <strong>Chance de Aprovação</strong>
-              <p>Elegibilidade direta para ICTs, modalidade da chamada (fluxo contínuo vs. concorrência nacional) e sinergia com parceiros regionais.</p>
+              <p>Elegibilidade direta para ICTs, modalidade da chamada (fluxo contínuo vs. concorrência nacional) e
+                sinergia com parceiros regionais.</p>
             </div>
           </div>
           <div class="item-pilar-met">
             <span class="peso-pilar-met font-mono">20%</span>
             <div>
               <strong>Atratividade Financeira</strong>
-              <p>Porte do recurso disponível, fomento não reembolsável (subvenção/bolsas) e isenção ou baixa exigência de contrapartida financeira.</p>
+              <p>Porte do recurso disponível, fomento não reembolsável (subvenção/bolsas) e isenção ou baixa exigência
+                de contrapartida financeira.</p>
             </div>
           </div>
           <div class="item-pilar-met">
             <span class="peso-pilar-met font-mono">15%</span>
             <div>
               <strong>Facilidade Operacional</strong>
-              <p>Prazo hábil de submissão, clareza documental do edital e aderência imediata aos laboratórios e equipes ativas do Instituto CAIS.</p>
+              <p>Prazo hábil de submissão, clareza documental do edital e aderência imediata aos laboratórios e equipes
+                ativas do Instituto CAIS.</p>
             </div>
           </div>
         </div>
@@ -1027,20 +1055,23 @@
         </div>
 
         <p class="rodape-auditoria-met">
-          Cálculo determinístico sobre dados extraídos dos 20 portais oficiais. Para auditar a pontuação exata de um edital específico, abra o cartão e acesse a aba <strong>Scorecard &amp; Nota</strong>.
+          Cálculo determinístico sobre dados extraídos dos 20 portais oficiais. Para auditar a pontuação exata de um
+          edital específico, abra o cartão e acesse a aba <strong>Scorecard &amp; Nota</strong>.
         </p>
       </div>
     </div>
   </div>
 
   <!-- POPOVER / HOVER CARD FLUTUANTE DA NOTA CAIS (HOVER OBJETIVO + CLIQUE EXPANDE INLINE) -->
-  <div class="popover-nota-flutuante" id="popoverNotaFlutuante" role="dialog" aria-label="Cálculo da Nota CAIS" style="display:none;">
+  <div class="popover-nota-flutuante" id="popoverNotaFlutuante" role="dialog" aria-label="Cálculo da Nota CAIS"
+    style="display:none;">
     <div class="popover-nota-topo">
       <div class="popover-nota-titulo-wrap">
         <strong id="popoverNotaTitulo">Cálculo da Nota CAIS</strong>
         <span class="popover-nota-valor font-mono" id="popoverNotaBadge">0.0/10</span>
       </div>
-      <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNota" aria-label="Fechar cálculo da nota">✕</button>
+      <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNota"
+        aria-label="Fechar cálculo da nota">✕</button>
     </div>
 
     <div class="popover-nota-corpo">
@@ -1055,7 +1086,8 @@
       <div class="popover-nota-detalhes" id="secaoDetalhesPopoverNota" style="display:none;">
         <div class="popover-conta-aberta" id="popoverNotaContaAberta"></div>
         <div class="popover-criterios-mini">
-          <div><strong>Aderência (40%):</strong> alinhamento temático (IA, Chips, Nuvem, Energia) e perfil ICT/UECE.</div>
+          <div><strong>Aderência (40%):</strong> alinhamento temático (IA, Chips, Nuvem, Energia) e perfil ICT/UECE.
+          </div>
           <div><strong>Aprovação (25%):</strong> elegibilidade direta, fluxo contínuo e sinergia com parceiros.</div>
           <div><strong>Financeiro (20%):</strong> porte do recurso, subvenção/bolsas e contrapartida.</div>
           <div><strong>Operacional (15%):</strong> prazo hábil, clareza documental e encaixe nos labs CAIS.</div>
@@ -1080,13 +1112,15 @@
           Inovação.</p>
       </div>
       <div class="rodape-links">
-        <span>FINEP • Petrobras • ANP • MME • PNCP • Transferegov • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC • BNDES</span>
-        <div class="rodape-atalhos">Atalhos: <code>/</code> Buscar • <code>A</code> Assistente IA • <code>T</code> Mapa Top 5 • <code>←</code><code>→</code> Navegar • <code>Esc</code> Fechar</div>
+        <span>FINEP • Petrobras • ANP • MME • PNCP • Transferegov • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC •
+          BNDES</span>
+        <div class="rodape-atalhos">Atalhos: <code>/</code> Buscar • <code>A</code> Assistente IA • <code>T</code> Mapa
+          Top 5 • <code>←</code><code>→</code> Navegar • <code>Esc</code> Fechar</div>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261211_saas_refino_v49"></script>
+  <script src="app.js?v=20261212_refino_medio_v51"></script>
 </body>
 
 </html>
