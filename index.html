@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#091D36">
+  <meta name="description" content="Radar CAIS — Plataforma de inteligência e monitoramento diário de 20 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radar CAIS — Inteligência de Editais e Fomento em PD&amp;I">
+  <meta property="og:description" content="Monitoramento diário de 20 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Radar CAIS — Sistema de Inteligência de Editais e Fomento</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%230B2545'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338BDF8' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='4' stroke='%230284C7' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261211_saas_refino_v49">
+</head>
+
+<body>
+
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="header-didatico">
+    <div class="container header-flex">
+      <div class="logo-area logo-clicavel" id="btnLogoHome" role="button" tabindex="0"
+        title="Voltar ao início do Radar CAIS (limpar filtros e ir para o topo)">
+        <div class="logo-icone">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#38BDF8" stroke-width="1.75" />
+            <circle cx="12" cy="12" r="5" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3 2" />
+            <circle cx="12" cy="12" r="2" fill="#38BDF8" />
+            <path d="M12 3v3M21 12h-3M12 21v-3M3 12h3" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-titulo">Radar CAIS <span class="tag-versao">Base Auditada</span></div>
+          <div class="logo-subtitulo">Inteligência de Editais e Captação de Fomento em PD&amp;I • Instituto CAIS</div>
+        </div>
+      </div>
+
+      <div class="header-acoes">
+        <!-- Indicador de Status -->
+        <div class="badge-status-conexao" id="badgeStatus">
+          <span class="ponto-status verde" id="pontoStatus"></span>
+          <span id="textoStatus">Base Sincronizada</span>
+        </div>
+
+        <!-- Botão Assistente Inteligente (destaque principal com estrela amarela) -->
+        <button class="botao botao-copiloto-topo" id="btnAbrirCopilotoTopo" type="button"
+          title="Abrir Assistente Inteligente para encontrar o edital ideal para sua ideia">
+          <svg class="estrela-ia-amarela" width="16" height="16" viewBox="0 0 24 24" fill="#FACC15" stroke="#FACC15" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+          </svg>
+          <span>Assistente IA</span>
+        </button>
+
+        <!-- Botão Mapa Top 5 com destaque executivo -->
+        <button class="botao botao-mapa-topo" id="btnMapaBolso" type="button"
+          title="Abrir tela limpa com os Top 5 editais mais compatíveis e mensagem pronta para a diretoria">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+            <line x1="8" y1="2" x2="8" y2="18" />
+            <line x1="16" y1="6" x2="16" y2="22" />
+          </svg>
+          <span>Mapa Top 5</span>
+        </button>
+
+        <!-- Botões utilitários discretos (PDF e CSV) -->
+        <button class="botao botao-secundario botao-utilitario-discreto" id="btnRelatorioExecutivo"
+          title="Gerar relatório executivo formatado para reunião de diretoria (Impressão / PDF)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>PDF</span>
+        </button>
+
+        <button class="botao botao-secundario botao-utilitario-discreto" id="btnExportarCsv"
+          title="Exportar pipeline completo em formato CSV compatível com Excel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>CSV</span>
+        </button>
+
+        <!-- Botão discreto de Notificações + Popover flutuante -->
+        <div class="wrapper-sino-noticias" id="wrapperSinoNoticias">
+          <button class="botao botao-secundario botao-utilitario-discreto btn-noticias-sino" id="btnAbrirNoticias"
+            type="button" aria-haspopup="true" aria-expanded="false"
+            title="Ver Notícias e Comunicados de Fomento (separados dos editais)"
+            aria-label="Notícias e Comunicados de Fomento">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="contador-noticias-sino" id="contadorNoticiasSino" style="display:none;">0</span>
+          </button>
+
+          <div class="popover-noticias" id="popoverNoticias" role="dialog" aria-label="Notícias de Fomento" style="display:none;">
+            <div class="popover-noticias-topo">
+              <div>
+                <strong class="titulo-popover-svg">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span>Notícias de Fomento</span>
+                </strong>
+                <span class="popover-noticias-sub">Comunicados e resultados (não são editais)</span>
+              </div>
+              <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNoticias" aria-label="Fechar notificações">✕</button>
+            </div>
+            <div class="popover-noticias-lista" id="listaPopoverNoticias"></div>
+            <div class="popover-noticias-rodape">
+              <button type="button" class="btn-ver-todas-noticias" id="btnVerTodasNoticias">
+                Ver todas as notícias &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão Principal de Varredura -->
+        <button class="botao botao-primario" id="btnVarreduraTopo"
+          title="Executar coleta em tempo real nos portais governamentais">
+          <svg class="icone-giratorio" id="iconeGirar" width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+          </svg>
+          <span id="labelVarredura">Atualizar Varredura</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAINEL DE GOVERNANÇA E METODOLOGIA (INICIA ENCOLHIDO PARA TELA MAIS OBJETIVA) -->
+  <section class="banner-didatico" id="bannerDidatico">
+    <div class="container">
+      <div class="caixa-passo-a-passo recolhida" id="caixaGuiaMetodologia">
+        <div class="titulo-passos">
+          <div class="titulo-passos-esquerda">
+            <span class="indicador-secao">COMO FUNCIONA</span>
+            <span class="resumo-guia-encolhido">Triagem em 20 Portais Oficiais • Semáforo e Critérios da Nota CAIS</span>
+          </div>
+          <div class="legenda-semaforo-topo">
+            <button class="btn-toggle-guia" id="btnToggleGuia" type="button" aria-expanded="false"
+              title="Expandir legenda de cores e critérios de cálculo da Nota CAIS">
+              <span id="textoToggleGuia">▼ Expandir guia</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="conteudo-guia-expandido" id="conteudoGuiaExpandido" style="display:none;">
+          <div class="linha-legenda-expandida">
+            <strong>Triagem Inteligente em 20 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
+            <div class="badges-semaforo-expandidos">
+              <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO: Priorizar</span>
+              <span class="semaforo-mini amarelo" title="Bom potencial, mas exige parceria ou avaliação de escopo">● AVALIAR: Articular</span>
+              <span class="semaforo-mini vermelho" title="Prazo encerrando em até 7 dias">● URGENTE: &le; 7 dias</span>
+            </div>
+          </div>
+          <div class="grid-passos" id="gridPassos" style="display:none;">
+            <div class="card-passo">
+              <div class="numero-passo">01. Coleta Oficial Verificada</div>
+              <p>Monitoramento direto em <strong>20 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
+                EMBRAPII, CONFAP, MDIC, BNDES e Horizon Europe) com link original auditado.</p>
+            </div>
+            <div class="card-passo">
+              <div class="numero-passo">02. Cálculo da Nota (0 a 10)</div>
+              <p>Média ponderada entre <strong>Aderência ao CAIS (40%)</strong>, <strong>Chance de Aprovação
+                  (25%)</strong>, <strong>Atratividade Financeira (20%)</strong> e <strong>Facilidade Operacional
+                  (15%)</strong>.</p>
+            </div>
+            <div class="card-passo">
+              <div class="numero-passo">03. Plano Prático por Edital</div>
+              <p>Clique em qualquer edital para ver <strong>o que é</strong>, <strong>quem pode participar</strong>,
+                <strong>qual projeto propor</strong> e <strong>quais parceiros convidar</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- CARDS DE RESUMO (KPIS EXECUTIVOS CLICÁVEIS) -->
+    <section class="grid-kpis">
+      <div class="card-kpi kpi-clicavel" id="cardKpiTotal" role="button" tabindex="0"
+        title="Clique para exibir todos os editais mapeados">
+        <div class="kpi-topo">
+          <span class="kpi-rotulo">Total de Editais</span>
+          <span class="kpi-icone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-numero font-mono" id="kpiTotal">0</div>
+        <div class="kpi-legenda" id="kpiOrgaos">Fontes governamentais verificadas</div>
+      </div>
+
+      <div class="card-kpi kpi-verde kpi-clicavel" id="cardKpiGo" role="button" tabindex="0"
+        title="Clique para filtrar apenas oportunidades recomendadas (GO)">
+        <div class="kpi-topo">
+          <span class="kpi-rotulo">Recomendados (GO)</span>
+          <span class="kpi-icone icone-verde">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-numero font-mono cor-verde" id="kpiGo">0</div>
+        <div class="kpi-legenda">Alta aderência • Clique para filtrar</div>
+      </div>
+
+      <div class="card-kpi kpi-vermelho kpi-clicavel" id="cardKpiUrgentes" role="button" tabindex="0"
+        title="Clique para filtrar editais que vencem em até 7 dias">
+        <div class="kpi-topo">
+          <span class="kpi-rotulo">Prazo Crítico (&le; 7 dias)</span>
+          <span class="kpi-icone icone-vermelho">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-numero font-mono cor-vermelho" id="kpiUrgentes">0</div>
+        <div class="kpi-legenda">Atenção imediata • Clique para filtrar</div>
+      </div>
+
+      <div class="card-kpi">
+        <div class="kpi-topo">
+          <span class="kpi-rotulo">Nota Média CAIS</span>
+          <span class="kpi-icone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </span>
+        </div>
+        <div class="kpi-numero font-mono" id="kpiMediaScore">0.0<span class="kpi-max">/10</span></div>
+        <div class="kpi-legenda kpi-legenda-flex">
+          <span>Aderência média da carteira</span>
+          <button type="button" class="btn-metodologia-discreto" id="btnComoCalculada"
+            title="Ver a fórmula ponderada e os critérios de cálculo da Nota CAIS">Como é calculada?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADO INICIAL VAZIO -->
+    <section class="painel-inicial-limpo" id="painelInicialLimpo">
+      <div class="cartao-decolagem">
+        <h2>Base de Inteligência Pronta para Coleta</h2>
+        <p class="sub-decolagem">
+          O sistema opera exclusivamente com dados extraídos das páginas oficiais de fomento. Inicie a varredura para
+          consultar os portais governamentais.
+        </p>
+
+        <div class="caixa-acao-central">
+          <button class="botao botao-primario botao-gigante" id="btnIniciarVarreduraCentral">
+            <span>Executar Varredura nos Portais Oficiais</span>
+          </button>
+          <div class="texto-dica-botao">Inspeção concorrente em 20 fontes nacionais e internacionais de PD&amp;I.</div>
+        </div>
+
+        <div class="portais-mapeados-lista">
+          <div class="portais-titulo">Instituições Monitoradas:</div>
+          <div class="tags-portais">
+            <span class="tag-portal">FINEP</span>
+            <span class="tag-portal">ETICE (Ceará)</span>
+            <span class="tag-portal">FUNCAP (Ceará)</span>
+            <span class="tag-portal">CNPq</span>
+            <span class="tag-portal">EMBRAPII</span>
+            <span class="tag-portal">CONFAP</span>
+            <span class="tag-portal">Programa Mover (MDIC)</span>
+            <span class="tag-portal">Sebrae (Catalisa ICT)</span>
+            <span class="tag-portal">BNDES Funtec</span>
+            <span class="tag-portal">Banco do Nordeste (FUNDECI)</span>
+            <span class="tag-portal">MCTI</span>
+            <span class="tag-portal">Horizon Europe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSISTENTE INTELIGENTE CAIS (RECOLHIDO POR PADRÃO PARA NÃO POLUIR A PÁGINA PRINCIPAL) -->
+    <section class="painel-copiloto-ml" id="painelCopilotoRagMl" style="display:none;">
+      <div class="cabecalho-copiloto-ml">
+        <div class="cabecalho-copiloto-esquerda">
+          <span class="badge-ia-novo">✨ ASSISTENTE CAIS</span>
+          <div>
+            <h2 class="titulo-copiloto-ml">Não sabe qual edital escolher? Descreva sua ideia e o Assistente indica os
+              melhores</h2>
+          </div>
+        </div>
+        <div class="cabecalho-copiloto-acoes">
+          <button type="button" class="btn-toggle-copiloto" id="btnToggleCorpoCopiloto" aria-expanded="false">
+            <span id="textoToggleCopiloto">Abrir Assistente Inteligente</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CORPO DO ASSISTENTE (OCULTO POR PADRÃO — SÓ ABRE QUANDO O USUÁRIO CLICA) -->
+      <div class="corpo-copiloto-ml" id="corpoCopilotoRagMl" style="display:none;">
+        <!-- Navegação simples em 2 abas -->
+        <div class="abas-assistente-didatico">
+          <button type="button" class="aba-assistente-btn ativa" id="btnAbaAssistenteBusca">
+            Buscar por Ideia
+          </button>
+          <button type="button" class="aba-assistente-btn" id="btnAbaAssistentePrioridades">
+            Top 3 &amp; Prazos
+          </button>
+          <button type="button" class="btn-config-gemini" id="btnConfigGeminiKey"
+            title="Opcional: conectar chave gratuita do Google Gemini">
+            <span id="labelStatusGemini">⚙️ Gemini</span>
+          </button>
+        </div>
+
+        <!-- Configuração opcional de chave Gemini (oculta) -->
+        <div class="box-config-gemini" id="boxConfigGemini" style="display:none;">
+          <div class="box-config-gemini-interno">
+            <div>
+              <strong>Opcional — Conectar Google Gemini (Gratuito):</strong>
+              <p>O assistente já funciona sozinho sem chave. Se quiser respostas redigidas pelo Google Gemini, cole uma
+                chave gratuita do <a href="https://aistudio.google.com/app/apikey" target="_blank"
+                  rel="noopener noreferrer">Google AI Studio</a>:</p>
+            </div>
+            <div class="linha-input-gemini">
+              <input type="password" id="inputChaveGeminiUser" placeholder="Cole sua chave AIzaSy... (opcional)"
+                autocomplete="off">
+              <button type="button" class="botao botao-primario" id="btnSalvarChaveGemini">Ativar Gemini</button>
+              <button type="button" class="botao botao-secundario" id="btnRemoverChaveGemini"
+                style="color:#0F172A; border-color:#CBD5E1;">Usar Modo Padrão</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 1 DO ASSISTENTE: BUSCA POR IDEIA -->
+        <div class="painel-assistente-aba" id="abaAssistenteBusca">
+          <div class="coluna-rag-box">
+            <div class="caixa-input-rag">
+              <input type="text" id="inputPerguntaRag"
+                placeholder="Descreva sua ideia de projeto ou escolha uma opção abaixo...">
+              <button type="button" class="botao botao-primario" id="btnExecutarRag">
+                <span>Buscar Editais</span>
+              </button>
+            </div>
+
+            <div class="chips-prompts-rag" id="chipsPromptsRag">
+              <button type="button" class="chip-prompt-ia ativo"
+                data-prompt="Quais editais abertos financiam Inteligência Artificial, Ciência de Dados ou Semicondutores sem exigir contrapartida financeira?">💡
+                Projeto de IA ou Chips sem contrapartida</button>
+              <button type="button" class="chip-prompt-ia"
+                data-prompt="Temos pesquisadores e doutores na UECE; quais os melhores editais abertos hoje para bolsas de mestrado, doutorado e fixação?">🎓
+                Bolsas para pesquisadores (UECE)</button>
+              <button type="button" class="chip-prompt-ia"
+                data-prompt="Queremos submeter projeto em parceria com indústria ou startup; quais editais de subvenção e fluxo contínuo têm maior nota?">🏭
+                Projeto em parceria com Empresa</button>
+              <button type="button" class="chip-prompt-ia"
+                data-prompt="Quais editais vigentes têm o maior retorno (ROI), aprovação mais rápida e menor burocracia para o CAIS iniciar esta semana?">⚡
+                Editais mais fáceis e rápidos de aprovar</button>
+            </div>
+
+            <div class="resultado-rag-container" id="resultadoRagContainer"></div>
+          </div>
+        </div>
+
+        <!-- ABA 2 DO ASSISTENTE: TOP 3 DA SEMANA & PRAZOS (OCULTA ATÉ CLICAR) -->
+        <div class="painel-assistente-aba" id="abaAssistentePrioridades" style="display:none;">
+          <div class="coluna-ml-box">
+            <div class="passo-didatico-label">🏆 Top 3 prioridades de hoje</div>
+            <div class="lista-top-roi-ml" id="listaTopRoiMl"></div>
+
+            <div class="passo-didatico-label" style="margin-top:16px;">⏱️ Prazos por Núcleo CAIS (clique para filtrar)
+            </div>
+            <div class="resumo-gargalos-ml" id="resumoGargalosMl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DE FILTROS (INICIA ENCOLHIDO PARA TELA INICIAL MAIS OBJETIVA) -->
+    <section class="painel-filtros recolhido" id="painelFiltros" style="display:none;">
+      <div class="cabecalho-painel-filtros">
+        <span class="titulo-painel-filtros">Busca e Filtros Rápidos <span class="dica-atalho-inline">(pressione <code>/</code> ou clique para filtrar)</span></span>
+        <div class="acoes-cabecalho-filtros">
+          <button type="button" class="badge-filtro-ativo-topo" id="badgeFiltroAtivoTopo" style="display:none;"
+            title="Clique para limpar os filtros ativos e voltar a ver todos os editais vigentes"></button>
+          <button type="button" class="btn-toggle-filtros" id="btnToggleFiltros" aria-expanded="false"
+            title="Expandir ou encolher a barra de busca, atalhos e filtros">
+            <span id="textoToggleFiltros">▼ Mostrar filtros</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="corpo-painel-filtros" id="corpoPainelFiltros" style="display:none;">
+        <div class="busca-amigavel">
+          <span class="icone-lupa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          <input type="text" id="campoBusca"
+            placeholder="Buscar por tema, palavra-chave ou órgão (ex: IA, Bolsas, Subvenção, Hidrogênio, CNPq)...">
+          <kbd class="atalho-teclado" id="dicaAtalhoBusca" title="Pressione / para focar na busca">/</kbd>
+          <button id="btnLimparBusca" class="btn-limpar" style="display:none;">Limpar</button>
+        </div>
+
+        <!-- CHIPS DE FILTRO RÁPIDO -->
+        <div class="barra-chips-atalhos">
+          <span class="label-chips">Atalhos:</span>
+          <div class="chips-container" id="chipsContainer">
+            <button class="chip-filtro ativo" data-tipo="todos">Todos</button>
+            <button class="chip-filtro chip-go" data-tipo="go">● Recomendados (GO)</button>
+            <button class="chip-filtro chip-novos" data-tipo="novos"
+              title="Mostrar apenas editais descobertos nos últimos 7 dias">✨ Novos (7d)</button>
+            <button class="chip-filtro chip-urgente" data-tipo="urgente">Prazo Crítico (&le; 7d)</button>
+            <button class="chip-filtro chip-favoritos" data-tipo="favoritos"
+              title="Filtrar editais marcados com estrela pela equipe de prospecção CAIS">★ Favoritos</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="ETICE">ETICE</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="FINEP">FINEP</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="Petrobras">Petrobras</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="FUNCAP">FUNCAP</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="CNPq">CNPq</button>
+            <button class="chip-filtro" data-tipo="orgao" data-valor="EMBRAPII">EMBRAPII</button>
+          </div>
+        </div>
+
+        <div class="linha-filtros">
+          <!-- Filtro de Semáforo -->
+          <div class="item-filtro">
+            <label for="filtroDecisao">Recomendação</label>
+            <select id="filtroDecisao">
+              <option value="">Todas as recomendações</option>
+              <option value="GO">● GO — Priorizar submissão</option>
+              <option value="AVALIAR">● AVALIAR — Articular parceiros</option>
+              <option value="NO-GO">● NO-GO / Encerrados</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Órgão -->
+          <div class="item-filtro">
+            <label for="filtroOrgao">Órgão Fomentador</label>
+            <select id="filtroOrgao">
+              <option value="">Todas as instituições</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Urgência de Prazo -->
+          <div class="item-filtro">
+            <label for="filtroPrazo">Prazo Restante</label>
+            <select id="filtroPrazo">
+              <option value="">Qualquer prazo</option>
+              <option value="urgente">Até 7 dias (Urgente)</option>
+              <option value="quinzena">Até 15 dias</option>
+              <option value="mes">Até 30 dias</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Laboratório / Núcleo CAIS -->
+          <div class="item-filtro">
+            <label for="filtroLaboratorio">Núcleo / Lab CAIS</label>
+            <select id="filtroLaboratorio">
+              <option value="">Todos os núcleos técnicos</option>
+              <option value="Lab IA & Ciência de Dados">Lab IA &amp; Ciência de Dados</option>
+              <option value="Lab Semicondutores & Embarcados">Lab Semicondutores &amp; Embarcados</option>
+              <option value="Lab Nuvem, Redes & Cibersegurança">Lab Nuvem, Redes &amp; Cibersegurança</option>
+              <option value="Lab Transição Energética & Clima">Lab Transição Energética &amp; Clima</option>
+              <option value="Núcleo de Inovação & Spin-offs">Núcleo de Inovação &amp; Spin-offs</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-limpar-filtros-inline" id="btnLimparFiltrosTopo" style="display:none;"
+            title="Restaurar visualização de todos os editais">
+            Limpar filtros
+          </button>
+
+          <!-- Alternar Cards vs Tabela vs Cronograma vs Pipeline -->
+          <div class="bloco-modo-visualizacao">
+            <span class="label-modo-visao">Formato de Exibição</span>
+            <div class="modo-visualizacao">
+              <button class="btn-modo ativo" id="btnModoCards" title="Visualizar em cartões executivos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span>Cartões</span>
+              </button>
+              <button class="btn-modo" id="btnModoTabela" title="Visualizar em formato de planilha compacta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <span>Tabela</span>
+              </button>
+              <button class="btn-modo" id="btnModoCronograma"
+                title="Linha do tempo de prazos e exportação para Agenda (.ics)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Cronograma</span>
+              </button>
+              <button class="btn-modo" id="btnModoPipeline"
+                title="Funil de gestão interna de submissões do Instituto CAIS">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="5" height="18" rx="1" />
+                  <rect x="10" y="3" width="5" height="12" rx="1" />
+                  <rect x="17" y="3" width="5" height="15" rx="1" />
+                </svg>
+                <span>Funil CAIS</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA DE OPORTUNIDADES -->
+    <section class="area-resultados" id="areaResultados" style="display:none;">
+      <div class="barra-trilhas-fomento" id="barraTrilhasFomento" role="tablist" aria-label="Filtrar por trilha de oportunidade">
+        <button type="button" class="btn-trilha-fomento ativo" data-trilha="" aria-selected="true">Todas <span class="trilha-contador" data-trilha-count="">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="editais_pdi" aria-selected="false">Editais PD&amp;I <span class="trilha-contador" data-trilha-count="editais_pdi">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás &amp; Energia <span class="trilha-contador" data-trilha-count="petroleo_gas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="compras_publicas" aria-selected="false">Compras Públicas (PNCP) <span class="trilha-contador" data-trilha-count="compras_publicas">0</span></button>
+        <button type="button" class="btn-trilha-fomento" data-trilha="emendas" aria-selected="false">Emendas (Transferegov) <span class="trilha-contador" data-trilha-count="emendas">0</span></button>
+      </div>
+      <div class="cabecalho-resultados">
+        <div class="contador-editais" id="contadorResultados">Carregando oportunidades...</div>
+        <div class="controles-resultados-direita">
+          <label class="toggle-ocultar-encerrados"
+            title="Ocultar chamadas cujo prazo de submissão já encerrou (desmarque para ver o histórico completo)">
+            <input type="checkbox" id="chkOcultarEncerrados" checked>
+            <span id="labelOcultarEncerrados">Ocultar encerrados</span>
+          </label>
+          <button type="button" class="btn-densidade-compacta" id="btnDensidadeCompacta" aria-pressed="false"
+            title="Alternar entre visualização normal e modo compacto para varrer mais editais de uma vez">
+            <span>Compacto</span>
+          </button>
+          <div class="ordenador-simples">
+            <label for="selectOrdenacao">Ordenação:</label>
+            <select id="selectOrdenacao">
+              <option value="score_desc">Maior Score Ponderado</option>
+              <option value="prazo_asc">Prazo de Submissão Mais Próximo</option>
+              <option value="orgao_asc">Órgão Fomentador (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO CARTÕES -->
+      <div class="grid-cartoes" id="gridCartoes"></div>
+
+      <!-- MODO TABELA -->
+      <div class="wrapper-tabela" id="wrapperTabela" style="display:none;">
+        <table class="tabela-didatica">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Órgão</th>
+              <th>Chamada Pública / Edital</th>
+              <th>Prazo Final</th>
+              <th>Dotação / Teto</th>
+              <th>Score</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+
+      <!-- MODO CRONOGRAMA DE PRAZOS -->
+      <div class="wrapper-cronograma" id="wrapperCronograma" style="display:none;"></div>
+
+      <!-- MODO FUNIL DE SUBMISSÃO CAIS (PIPELINE) -->
+      <div class="wrapper-pipeline" id="wrapperPipeline" style="display:none;"></div>
+
+      <!-- ESTADO DE BUSCA VAZIA -->
+      <div class="estado-vazio" id="estadoVazio" style="display:none;">
+        <div class="icone-estado-vazio" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M8 11h6" />
+          </svg>
+        </div>
+        <h3>Nenhum edital encontrado para os filtros atuais</h3>
+        <p>Experimente ampliar os termos da busca, desmarcar "Ocultar encerrados" ou restaurar os filtros ativos.</p>
+        <button class="botao botao-primario" id="btnResetarFiltros">Limpar filtros e ver todos</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MASTER MODAL: DETALHES COMPLETOS, ESTRATÉGIA CAIS & SCORECARD -->
+  <div class="fundo-modal" id="fundoModal">
+    <div class="painel-modal" id="painelModal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+
+      <!-- TOPO FIXO DO MODAL -->
+      <div class="topo-modal">
+        <div class="topo-modal-textos">
+          <div class="tags-modal" id="tagsModal"></div>
+          <h2 class="titulo-modal" id="modalTitulo">Título do Edital</h2>
+          <div class="meta-modal" id="modalSubtitulo">Órgão Oficial • Identificador CAIS</div>
+        </div>
+        <div class="topo-modal-acoes">
+          <button class="btn-favorito-modal" id="btnFavoritoModal" type="button"
+            title="Adicionar ou remover dos Favoritos da equipe CAIS">☆ Favoritar</button>
+          <button class="btn-favorito-modal" id="btnCopiarLinkEdital" type="button"
+            title="Copiar link direto que abre exatamente este edital no Radar CAIS">🔗 Copiar Link</button>
+          <div class="navegacao-modal-setas">
+            <button class="btn-nav-modal" id="btnEditalAnterior" type="button"
+              title="Edital anterior (Seta Esquerda)">&larr;</button>
+            <span class="indice-nav-modal font-mono" id="indiceNavModal">1/1</span>
+            <button class="btn-nav-modal" id="btnEditalProximo" type="button"
+              title="Próximo edital (Seta Direita)">&rarr;</button>
+          </div>
+          <button class="btn-fechar-modal" id="btnFecharModal" type="button" title="Fechar (ESC)">&times;</button>
+        </div>
+      </div>
+
+      <!-- SELETOR DE ABAS -->
+      <div class="abas-navegacao-modal">
+        <button class="aba-item ativa" id="abaBtnEstrategia" type="button">
+          Visão Geral &amp; Plano
+        </button>
+        <button class="aba-item" id="abaBtnSubmissao" type="button">
+          Como Submeter
+        </button>
+        <button class="aba-item" id="abaBtnResumo" type="button">
+          Resumo &amp; Telegram
+        </button>
+        <button class="aba-item" id="abaBtnNotas" type="button">
+          Nota (Scorecard)
+        </button>
+        <button class="aba-item" id="abaBtnChecklist" type="button">
+          Checklist &amp; Funil
+        </button>
+      </div>
+
+      <!-- CORPO DO MODAL -->
+      <div class="corpo-modal" id="corpoModal">
+
+        <!-- ABA 1: PLANO DE AÇÃO CAIS & DETALHES -->
+        <div class="painel-aba ativo" id="painelAbaEstrategia">
+
+          <!-- SÍNTESE DIDÁTICA DE DECISÃO EM 1 LINHA -->
+          <div class="faixa-sintese-decisao" id="faixaSinteseModal"></div>
+
+          <!-- FAIXA DE 3 MÉTRICAS-CHAVE -->
+          <div class="faixa-metricas-modal">
+            <div class="metrica-modal-card">
+              <span class="metrica-modal-label">Recurso / Financiamento</span>
+              <span class="metrica-modal-valor valor-grana font-mono" id="modalValor">—</span>
+            </div>
+            <div class="metrica-modal-card">
+              <span class="metrica-modal-label">Prazo Final de Submissão</span>
+              <span class="metrica-modal-valor font-mono" id="modalPrazo">—</span>
+            </div>
+            <div class="metrica-modal-card">
+              <span class="metrica-modal-label">Investimento Próprio Exigido</span>
+              <span class="metrica-modal-valor" id="modalContrapartida">—</span>
+            </div>
+          </div>
+
+          <!-- CRONOGRAMA OFICIAL EXTRAÍDO DO EDITAL / PDF -->
+          <div class="faixa-cronograma-modal" id="boxCronogramaModal">
+            <span class="label-cronograma-modal">📅 Cronograma Oficial do Edital:</span>
+            <span class="texto-cronograma-modal" id="modalCronogramaEtapas">—</span>
+          </div>
+
+          <!-- GRADE DUPLA NO TOPO: RESUMO OBJETIVO + POR QUE VALE A PENA -->
+          <div class="grid-resumo-justificativa">
+            <div class="bloco-info-didatico">
+              <span class="bloco-label">O que o edital financia (Resumo)</span>
+              <p id="modalResumo">—</p>
+            </div>
+
+            <div class="bloco-info-didatico bloco-parecer-destaque">
+              <span class="bloco-label">Por que vale a pena para o CAIS</span>
+              <p id="modalJustificativa">—</p>
+            </div>
+          </div>
+
+          <!-- PASSO 1: ELEGIBILIDADE -->
+          <div class="balao-elegibilidade">
+            <div class="balao-cabecalho">
+              <span class="passo-badge-modal azul">1. QUEM PODE SUBMETER</span>
+              <span class="balao-titulo">Elegibilidade e Enquadramento</span>
+            </div>
+            <p class="balao-texto" id="modalPublicoDetalhado">—</p>
+          </div>
+
+          <!-- PASSO 2: IDEIA DE PROJETO CAIS -->
+          <div class="balao-ideia">
+            <div class="balao-cabecalho">
+              <span class="passo-badge-modal verde">2. O QUE PROPOR</span>
+              <span class="balao-titulo">Sugestão de Projeto para o Instituto CAIS</span>
+            </div>
+            <p class="balao-texto" id="modalIdeiaProjeto">—</p>
+          </div>
+
+          <!-- PASSO 3: CONSÓRCIO E PARCERIAS -->
+          <div class="balao-parceiros">
+            <div class="balao-cabecalho balao-cabecalho-parceiros">
+              <div class="balao-cabecalho-esquerda">
+                <span class="passo-badge-modal ambar">3. COM QUEM ARTICULAR</span>
+                <span class="balao-titulo">Parceiros e Consórcio Recomendado</span>
+              </div>
+              <div class="acoes-parceiro-modal">
+                <button type="button" class="btn-ver-convite-parceiro" id="btnTogglePreviaConvite" aria-expanded="false"
+                  title="Ver ou editar o convite personalizado antes de copiar">
+                  Ver texto
+                </button>
+                <button type="button" class="btn-copiar-convite-parceiro" id="btnCopiarConviteParceiro"
+                  title="Monta e copia uma mensagem simples, respeitosa e direta para convidar o parceiro ideal no WhatsApp ou E-mail">
+                  🤝 Copiar Convite para Parceiro
+                </button>
+              </div>
+            </div>
+            <p class="balao-texto" id="modalParceiros">—</p>
+
+            <div class="box-previa-convite-parceiro" id="boxPreviaConviteParceiro" style="display:none;">
+              <label for="textareaConviteParceiro" class="label-previa-convite">
+                Mensagem pronta para WhatsApp ou E-mail (você pode ajustar o texto abaixo antes de copiar, se quiser):
+              </label>
+              <textarea id="textareaConviteParceiro" class="textarea-convite-parceiro" rows="11"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ABA 2: SCORECARD -->
+        <div class="painel-aba" id="painelAbaNotas">
+          <div class="barras-notas">
+            <div class="linha-nota">
+              <div class="info-nota">
+                <span>1. Aderência Temática e Tecnológica (Peso: 40%)</span>
+                <strong class="font-mono" id="notaAderencia">0/10</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" id="barraAderencia" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="linha-nota">
+              <div class="info-nota">
+                <span>2. Competitividade e Chance de Aprovação (Peso: 25%)</span>
+                <strong class="font-mono" id="notaChance">0/10</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" id="barraChance" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="linha-nota">
+              <div class="info-nota">
+                <span>3. Atratividade Financeira e Escala (Peso: 20%)</span>
+                <strong class="font-mono" id="notaFinanceira">0/10</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" id="barraFinanceira" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="linha-nota">
+              <div class="info-nota">
+                <span>4. Viabilidade Operacional e Administrativa (Peso: 15%)</span>
+                <strong class="font-mono" id="notaViabilidade">0/10</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" id="barraViabilidade" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="caixa-veredito-final">
+            <div>
+              <div class="veredito-sub">Índice Ponderado Final (Framework CAIS)</div>
+              <div class="veredito-nota font-mono" id="modalScoreFinal">0.0 <span class="max-nota">/ 10</span></div>
+            </div>
+            <div class="veredito-badge-grande" id="modalDecisaoFinal">AVALIAR COM PARCEIROS</div>
+          </div>
+
+          <!-- DIAGNÓSTICO PREDITIVO DE MACHINE LEARNING + CLUSTER DE REAPROVEITAMENTO -->
+          <div class="box-predicao-ml-modal" id="boxPredicaoMlModal"></div>
+        </div>
+
+        <!-- ABA 3: CHECKLIST DE DOCUMENTOS & GESTÃO INTERNA CAIS -->
+        <div class="painel-aba" id="painelAbaChecklist">
+          <div class="box-gestao-interna">
+            <div class="box-gestao-topo">
+              <div>
+                <span class="bloco-label">Controle Interno de Captação • Instituto CAIS</span>
+                <h4 class="box-gestao-titulo">Status no Funil &amp; Alocação de Equipe</h4>
+              </div>
+              <button type="button" class="botao botao-secundario btn-agenda-modal" id="btnAdicionarAgendaModal"
+                title="Baixar evento de calendário (.ics) compatível com Outlook e Google Agenda">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Salvar Prazo na Agenda (.ics)</span>
+              </button>
+            </div>
+
+            <div class="grid-campos-gestao">
+              <div class="item-filtro">
+                <label for="selectEtapaFunilModal">Etapa no Funil CAIS</label>
+                <select id="selectEtapaFunilModal">
+                  <option value="triagem">1. Em Triagem / Radar</option>
+                  <option value="articulacao">2. Em Articulação de Parceiros</option>
+                  <option value="redacao">3. Redigindo Proposta Técnica</option>
+                  <option value="submetido">4. Proposta Submetida ao Órgão</option>
+                </select>
+              </div>
+
+              <div class="item-filtro">
+                <label for="inputResponsavelModal">Líder / Pesquisador Responsável (CAIS / UECE)</label>
+                <input type="text" id="inputResponsavelModal" class="input-gestao"
+                  placeholder="Ex: Prof. Coordenador IA / Equipe Sistemas Embarcados...">
+              </div>
+            </div>
+
+            <div class="item-filtro" style="margin-top:10px;">
+              <label for="inputNotasInternasModal">Anotações Executivas / Próximos Passos</label>
+              <div class="linha-notas-salvar">
+                <input type="text" id="inputNotasInternasModal" class="input-gestao"
+                  placeholder="Ex: Agendar reunião com empresa parceira e solicitar carta de anuência...">
+                <button type="button" class="botao botao-primario" id="btnSalvarGestaoModal">Salvar Status</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="box-checklist-orgao">
+            <div class="checklist-cabecalho">
+              <div>
+                <span class="bloco-label" id="labelChecklistOrgao">Requisitos de Submissão</span>
+                <h4 class="box-gestao-titulo">Checklist Institucional &amp; Documentação Obrigatória</h4>
+              </div>
+              <span class="progresso-checklist-badge font-mono" id="badgeProgressoChecklist">0/6 concluídos</span>
+            </div>
+            <div class="lista-itens-checklist" id="listaItensChecklist"></div>
+          </div>
+        </div>
+
+        <!-- ABA 4: RESUMO VISUAL & COMPARTILHAR NO TELEGRAM -->
+        <div class="painel-aba" id="painelAbaResumo">
+          <div class="box-gestao-interna">
+            <div class="box-gestao-topo">
+              <div>
+                <span class="bloco-label">Leitura Rápida &amp; Compartilhamento</span>
+                <h4 class="box-gestao-titulo">Resumo Estruturado da Oportunidade</h4>
+              </div>
+              <button type="button" class="botao botao-secundario" id="btnCopiarResumoModalAba"
+                title="Copiar sumário executivo completo">
+                Copiar Sumário
+              </button>
+            </div>
+            <div class="resumo-visual-grid" id="resumoVisualCardModal"></div>
+          </div>
+
+          <div class="box-checklist-orgao" style="margin-top:12px;">
+            <div class="checklist-cabecalho">
+              <div>
+                <span class="bloco-label">Formato Adaptado para Mensagem</span>
+                <h4 class="box-gestao-titulo">Pronto para enviar no Telegram</h4>
+              </div>
+              <button type="button" class="botao botao-primario" id="btnCopiarTelegramModal"
+                title="Copiar mensagem formatada para colar direto no Telegram">
+                Copiar para Telegram
+              </button>
+            </div>
+            <textarea id="textareaResumoTelegram" class="textarea-convite-parceiro" rows="10"
+              aria-label="Prévia editável do resumo formatado para Telegram"></textarea>
+          </div>
+        </div>
+
+        <!-- ABA 5: COMO SUBMETER / COMO SE INSCREVER -->
+        <div class="painel-aba" id="painelAbaSubmissao">
+          <div class="box-gestao-interna">
+            <div class="box-gestao-topo">
+              <div>
+                <span class="bloco-label">Guia Prático de Inscrição • Passo a Passo</span>
+                <h4 class="box-gestao-titulo">Como submeter ou se inscrever nesta oportunidade</h4>
+              </div>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario" id="btnAbrirPortalSubmissao">
+                Ir para Submissão &rarr;
+              </a>
+            </div>
+            <div id="conteudoComoSubmeterModal"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RODAPÉ FIXO DO MODAL -->
+      <div class="rodape-modal">
+        <div class="rodape-modal-esquerda">
+          <button class="botao botao-secundario botao-grande" id="btnCopiarResumo" type="button"
+            title="Copiar resumo executivo rápido para WhatsApp ou E-mail">
+            Copiar Sumário
+          </button>
+          <button class="botao botao-secundario botao-grande" id="btnCopiarTelegramRodape" type="button"
+            title="Copiar mensagem formatada para compartilhar no Telegram">
+            ✈️ Telegram
+          </button>
+          <button class="botao botao-secundario botao-grande btn-minuta-tecnica" id="btnGerarMinuta" type="button"
+            title="Gerar Minuta Técnica de Pré-Projeto (Concept Note 1-Page) estruturada com Pacotes de Trabalho (Work Packages) para iniciar a escrita">
+            Minuta (1-Page)
+          </button>
+        </div>
+        <div class="rodape-modal-direita">
+          <a href="#" target="_blank" rel="noopener noreferrer"
+            class="botao botao-secundario botao-grande btn-link-direto-edital" id="btnPortalOrgao"
+            title="Abrir o site oficial de editais do órgão financiador">
+            🏛️ Portal do Órgão
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario botao-grande"
+            id="btnLinkOficial" title="Abrir diretamente a página ou PDF oficial desta oportunidade">
+            📄 Abrir Edital &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTÃO DISCRETO VOLTAR AO TOPO (APARECE APENAS AO ROLAR) -->
+  <button type="button" class="btn-voltar-topo" id="btnVoltarTopo" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <!-- MODAL DISCRETO: METODOLOGIA DE CÁLCULO DA NOTA CAIS -->
+  <div class="fundo-modal" id="fundoModalMetodologia">
+    <div class="painel-modal painel-modal-metodologia" id="painelModalMetodologia" role="dialog" aria-modal="true"
+      aria-labelledby="tituloModalMetodologia">
+      <div class="topo-modal">
+        <div class="topo-modal-textos">
+          <div class="tags-modal">
+            <span class="badge-tag badge-origem-real">Metodologia Auditável</span>
+          </div>
+          <h2 class="titulo-modal" id="tituloModalMetodologia">Como é calculada a Nota CAIS (0 a 10)</h2>
+          <div class="meta-modal">Critérios ponderados e régua determinística aplicada a todos os editais monitorados</div>
+        </div>
+        <button type="button" class="btn-fechar-modal" id="btnFecharModalMetodologia" aria-label="Fechar metodologia">✕</button>
+      </div>
+
+      <div class="corpo-modal corpo-modal-metodologia">
+        <div class="formula-metodologia-box">
+          <span class="formula-label">Fórmula Ponderada</span>
+          <code class="formula-equacao">Nota CAIS = (Aderência × 40%) + (Aprovação × 25%) + (Financeiro × 20%) + (Operacional × 15%)</code>
+        </div>
+
+        <div class="lista-pilares-metodologia">
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">40%</span>
+            <div>
+              <strong>Aderência Estratégica ao CAIS</strong>
+              <p>Alinhamento com as áreas prioritárias (IA, Ciência de Dados, Semicondutores, Nuvem, Cibersegurança, Energia/Clima) e perfil ICT/UECE.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">25%</span>
+            <div>
+              <strong>Chance de Aprovação</strong>
+              <p>Elegibilidade direta para ICTs, modalidade da chamada (fluxo contínuo vs. concorrência nacional) e sinergia com parceiros regionais.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">20%</span>
+            <div>
+              <strong>Atratividade Financeira</strong>
+              <p>Porte do recurso disponível, fomento não reembolsável (subvenção/bolsas) e isenção ou baixa exigência de contrapartida financeira.</p>
+            </div>
+          </div>
+          <div class="item-pilar-met">
+            <span class="peso-pilar-met font-mono">15%</span>
+            <div>
+              <strong>Facilidade Operacional</strong>
+              <p>Prazo hábil de submissão, clareza documental do edital e aderência imediata aos laboratórios e equipes ativas do Instituto CAIS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="regua-decisao-met">
+          <div class="regua-titulo">Régua de Classificação (Semáforo)</div>
+          <div class="regua-itens">
+            <div class="regua-item">
+              <span class="badge-tag badge-go">● GO!</span>
+              <span><strong>Nota &ge; 7.5</strong> e prazo vigente — priorizar submissão.</span>
+            </div>
+            <div class="regua-item">
+              <span class="badge-tag badge-avaliar">● AVALIAR</span>
+              <span><strong>Nota 5.5 a 7.4</strong> — analisar escopo ou articular parceiros.</span>
+            </div>
+            <div class="regua-item">
+              <span class="badge-tag badge-encerrado">● NO-GO / ENCERRADO</span>
+              <span><strong>Nota &lt; 5.5</strong> ou prazo expirado — nunca recebe recomendação GO.</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="rodape-auditoria-met">
+          Cálculo determinístico sobre dados extraídos dos 20 portais oficiais. Para auditar a pontuação exata de um edital específico, abra o cartão e acesse a aba <strong>Scorecard &amp; Nota</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOVER / HOVER CARD FLUTUANTE DA NOTA CAIS (HOVER OBJETIVO + CLIQUE EXPANDE INLINE) -->
+  <div class="popover-nota-flutuante" id="popoverNotaFlutuante" role="dialog" aria-label="Cálculo da Nota CAIS" style="display:none;">
+    <div class="popover-nota-topo">
+      <div class="popover-nota-titulo-wrap">
+        <strong id="popoverNotaTitulo">Cálculo da Nota CAIS</strong>
+        <span class="popover-nota-valor font-mono" id="popoverNotaBadge">0.0/10</span>
+      </div>
+      <button type="button" class="btn-fechar-popover" id="btnFecharPopoverNota" aria-label="Fechar cálculo da nota">✕</button>
+    </div>
+
+    <div class="popover-nota-corpo">
+      <p class="popover-nota-sub" id="popoverNotaSub">Média ponderada de 4 critérios auditáveis:</p>
+      <div class="popover-nota-pilares" id="popoverNotaPilares"></div>
+
+      <button type="button" class="btn-expandir-popover-nota" id="btnExpandirPopoverNota" aria-expanded="false">
+        <span id="textoExpandirPopoverNota">Clique na nota para ver critérios e régua ↓</span>
+      </button>
+
+      <!-- SEÇÃO EXPANSÍVEL INLINE (ABRE DENTRO DO MESMO POPOVER AO CLICAR NA NOTA) -->
+      <div class="popover-nota-detalhes" id="secaoDetalhesPopoverNota" style="display:none;">
+        <div class="popover-conta-aberta" id="popoverNotaContaAberta"></div>
+        <div class="popover-criterios-mini">
+          <div><strong>Aderência (40%):</strong> alinhamento temático (IA, Chips, Nuvem, Energia) e perfil ICT/UECE.</div>
+          <div><strong>Aprovação (25%):</strong> elegibilidade direta, fluxo contínuo e sinergia com parceiros.</div>
+          <div><strong>Financeiro (20%):</strong> porte do recurso, subvenção/bolsas e contrapartida.</div>
+          <div><strong>Operacional (15%):</strong> prazo hábil, clareza documental e encaixe nos labs CAIS.</div>
+        </div>
+        <div class="popover-regua-mini">
+          <span class="badge-tag badge-go">● GO! &ge; 7.5</span>
+          <span class="badge-tag badge-avaliar">● AVALIAR 5.5–7.4</span>
+          <span class="badge-tag badge-encerrado">● NO-GO &lt; 5.5 / vencido</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-toasts" id="containerToasts"></div>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape-didatico">
+    <div class="container rodape-flex">
+      <div>
+        <strong>Radar CAIS</strong> — Instituto CAIS (Centro Ágil de Inovação e Saber)
+        <p class="rodape-sub">Plataforma de Inteligência e Monitoramento de Fomento à Pesquisa, Desenvolvimento e
+          Inovação.</p>
+      </div>
+      <div class="rodape-links">
+        <span>FINEP • Petrobras • ANP • MME • PNCP • Transferegov • FUNCAP • ETICE • CNPq • EMBRAPII • CONFAP • MDIC • BNDES</span>
+        <div class="rodape-atalhos">Atalhos: <code>/</code> Buscar • <code>A</code> Assistente IA • <code>T</code> Mapa Top 5 • <code>←</code><code>→</code> Navegar • <code>Esc</code> Fechar</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261211_saas_refino_v49"></script>
+</body>
+
+</html>
