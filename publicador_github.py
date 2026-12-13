@@ -1,38 +1,31 @@
 import http.server
-import json
-import os
-import pathlib
-import subprocess
-import threading
 import webbrowser
-import urllib.parse
+import threading
+import time
 
 PORT = 8765
-BASE_DIR = pathlib.Path(__file__).resolve().parent
 
-def contar_editais():
-    try:
-        arq = BASE_DIR / "frontend" / "historico_editais.json"
-        if not arq.exists():
-            arq = BASE_DIR / "historico_editais.json"
-        if arq.exists():
-            data = json.loads(arq.read_text(encoding="utf-8"))
-
-class PublicadorHandler(http.server.SimpleHTTPRequestHandler):
+class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        parsed_url = urllib.parse.urlparse(self.path)
-        if parsed_url.path == "/" or parsed_url.path == "":
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            total_editais = contar_editais()
-            self.wfile.write(f"<html><body><h1>Radar CAIS - {total_editais} editais</h1></body></html>".encode("utf-8"))
-            return
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
+        html = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Radar CAIS - Publicador Local</title>
+</head>
+<body style="font-family: sans-serif; background: #0A1128; color: white; text-align: center; padding-top: 50px;">
+    <h1>🚀 Radar CAIS - Servidor na Porta 8765 Ativo!</h1>
+    <p>O servidor local está rodando corretamente.</p>
+</body>
+</html>"""
+        self.wfile.write(html.encode('utf-8'))
 
-            if isinstance(data, list):
-                return len(data)
-            elif isinstance(data, dict):
-                return len(data.get("editais", data.get("oportunidades", [])))
-    except Exception:
-        pass
-    return 56
+if __name__ == '__main__':
+    threading.Thread(target=lambda: http.server.HTTPServer(('127.0.0.1', PORT), Handler).serve_forever(), daemon=True).start()
+    print(f"Servidor rodando em http://127.0.0.1:{PORT}/")
+    webbrowser.open(f"http://127.0.0.1:{PORT}/")
+    while True:
+        time.sleep(1)

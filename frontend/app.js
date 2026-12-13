@@ -876,7 +876,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const estavaOculto = boxPreviaConviteParceiro.style.display === 'none';
         boxPreviaConviteParceiro.style.display = estavaOculto ? 'block' : 'none';
         btnTogglePreviaConvite.setAttribute('aria-expanded', estavaOculto ? 'true' : 'false');
-        btnTogglePreviaConvite.textContent = estavaOculto ? 'Ocultar texto' : 'Ver texto';
+        btnTogglePreviaConvite.textContent = estavaOculto ? 'Ocultar' : 'Prévia';
         if (estavaOculto && textareaConviteParceiro && editalSelecionado && !textareaConviteParceiro.value.trim()) {
           textareaConviteParceiro.value = montarTextoConviteParceiro(editalSelecionado);
         }
@@ -1163,7 +1163,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const media = total > 0 ? (somaScore / total).toFixed(1) : '0.0';
 
-    kpiTotal.textContent = total;
+    const vigentesCount = editais.filter(e => {
+      const d = calcularDiasRestantes(e.prazo_submissao);
+      const dec = (e.decisao_recomendada || '').toUpperCase();
+      return !((d !== null && d < 0) || dec.includes('ENCERRADO'));
+    }).length;
+
+    kpiTotal.textContent = vigentesCount;
     kpiGo.textContent = gos;
     kpiUrgentes.textContent = urgentes;
     kpiMediaScore.innerHTML = `${media}<span class="kpi-max">/10</span>`;
@@ -1174,13 +1180,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (total === 0) {
       kpiOrgaos.textContent = 'Clique para puxar oportunidades oficiais';
     } else {
-      const vigentesCount = editais.filter(e => {
-        const d = calcularDiasRestantes(e.prazo_submissao);
-        const dec = (e.decisao_recomendada || '').toUpperCase();
-        return !((d !== null && d < 0) || dec.includes('ENCERRADO'));
-      }).length;
       const histCount = total - vigentesCount;
-      kpiOrgaos.textContent = `${vigentesCount} vigentes • ${histCount} histórico • ${orgaosSet.size} órgãos`;
+      kpiOrgaos.textContent = `${total} monitorados (${histCount} encerrados) • ${orgaosSet.size} órgãos`;
     }
 
     if (dados && dados.ultima_execucao) {
@@ -1353,7 +1354,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (encA !== encB) return encA - encB;
 
       if (ordenacao === 'score_desc') {
-        return (Number(b.score_ponderado) || 0) - (Number(a.score_ponderado) || 0);
+        const scA = Number(a.score_ponderado) || 0;
+        const scB = Number(b.score_ponderado) || 0;
+        const urgA = (diasA !== null && diasA >= 0 && diasA <= 15 && scA >= 7.0) ? 1 : 0;
+        const urgB = (diasB !== null && diasB >= 0 && diasB <= 15 && scB >= 7.0) ? 1 : 0;
+        if (urgA !== urgB) return urgB - urgA;
+        return scB - scA;
       }
       if (ordenacao === 'orgao_asc') {
         return (a.orgao || '').localeCompare(b.orgao || '');
@@ -1454,6 +1460,22 @@ document.addEventListener('DOMContentLoaded', () => {
    * Informações essenciais (Órgão, Semáforo, Nota, Título, Valor e Prazo),
    * botão rápido de cópia de resumo e botão "Ver Detalhes".
    */
+  function obterEnquadramentoCurto(ed) {
+    const pub = ((ed && ed.publico_elegivel) || '').toLowerCase();
+    const con = ((ed && ed.contrapartida) || '').toLowerCase();
+    if (
+      (pub.includes('empresa') || pub.includes('startup') || pub.includes('consórcio') || pub.includes('consorcio')) &&
+      !pub.includes('proponente principal') &&
+      !pub.includes('credenciamento')
+    ) {
+      return 'Via Empresa / UECE';
+    }
+    if (con.includes('parceira') && !con.includes('isenta') && !con.includes('não exigida')) {
+      return 'Via Empresa / UECE';
+    }
+    return 'Direto ICT';
+  }
+
   function renderizarCartoes() {
     gridCartoes.innerHTML = '';
     editaisFiltrados.forEach(ed => {
@@ -1514,6 +1536,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<span class="badge-etapa-card" title="Status interno no Funil CAIS">${escapeHtml(rotuloEtapaFunil(infoGestao.etapa))}</span>`
         : '';
       const labCais = obterLaboratorioCais(ed);
+      const enquadramentoCurto = obterEnquadramentoCurto(ed);
       const termoAtivo = (campoBusca.value || '').trim();
       const tituloFormatado = destacarTermoBusca(ed.titulo, termoAtivo);
       const sinteseFormatada = destacarTermoBusca(sinteseCurta, termoAtivo);
@@ -1536,6 +1559,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="grupo-badges">
               <button type="button" class="btn-favorito-card ${isFavorito ? 'ativo' : ''}" title="${isFavorito ? 'Remover dos Favoritos da equipe CAIS' : 'Marcar como Favorito / Priorizado pela equipe CAIS'}">${isFavorito ? '★' : '☆'}</button>
               <span class="badge-tag badge-orgao">${escapeHtml(ed.orgao)}</span>
+              <span class="badge-tag badge-enquadramento" title="Enquadramento rápido para o Instituto CAIS">${escapeHtml(enquadramentoCurto)}</span>
               ${badgeSemaforo}
               ${badgeUrgente}
               ${badgeRetificacao}
@@ -2113,16 +2137,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const faixaSinteseModal = document.getElementById('faixaSinteseModal');
     if (faixaSinteseModal) {
+      const enqModal = obterEnquadramentoCurto(ed);
+      const diasModal = calcularDiasRestantes(ed.prazo_submissao);
+      const prazoBadgeTxt = diasModal === null
+        ? (ed.prazo_submissao || 'Consultar edital')
+        : (diasModal < 0 ? 'Prazo encerrado' : (diasModal === 0 ? 'Encerra hoje' : `${diasModal} ${diasModal === 1 ? 'dia restante' : 'dias restantes'}`));
+      const passosModal = obterPassosSubmissao(ed);
+      const passo1Titulo = (passosModal[0] && passosModal[0].t.replace(/^\d+\.\s*/, '')) || 'Conferir edital oficial';
+      const proximoPassoTxt = isEncerrado
+        ? 'Monitorar próxima edição e usar este edital como referência.'
+        : (enqModal === 'Via Empresa / UECE'
+          ? `Articular parceria (${truncarTexto(ed.parceiros_sugeridos || 'UECE / empresa parceira', 68)}) — ${passo1Titulo}.`
+          : `${passo1Titulo}${ed.parceiros_sugeridos ? ` (${truncarTexto(ed.parceiros_sugeridos, 60)})` : ''}.`);
+      const gestaoAtual = obterGestaoEdital(ed.id_edital);
+      const mapaEtapa = { triagem: 'Triagem', articulacao: 'Articulação', redacao: 'Redação', submetido: 'Submetido' };
+      const etapaTxt = gestaoAtual && gestaoAtual.etapa && gestaoAtual.etapa !== 'triagem'
+        ? `<span>📌 Funil: ${escapeHtml(mapaEtapa[gestaoAtual.etapa] || gestaoAtual.etapa)}</span>`
+        : '';
+
+      let statusSelo = 'AVALIAR';
+      let statusClasse = 'pill-avaliar';
+      faixaSinteseModal.className = 'faixa-sintese-decisao sintese-avaliar';
       if (isEncerrado) {
+        statusSelo = 'NO-GO (Encerrado)';
+        statusClasse = 'pill-nogo';
         faixaSinteseModal.className = 'faixa-sintese-decisao sintese-encerrado';
-        faixaSinteseModal.innerHTML = `<span>● <strong>Chamada Encerrada:</strong> Mantida na base para histórico e preparação para a próxima edição.</span><span><strong>Núcleo:</strong> ${escapeHtml(labCaisModal)}</span>`;
       } else if (isGo) {
+        statusSelo = 'GO';
+        statusClasse = 'pill-go';
         faixaSinteseModal.className = 'faixa-sintese-decisao';
-        faixaSinteseModal.innerHTML = `<span>● <strong>Recomendação GO (Prioridade Alta):</strong> Excelente aderência técnica e institucional para submissão pelo CAIS.</span><span><strong>Núcleo Indicado:</strong> ${escapeHtml(labCaisModal)}</span>`;
-      } else {
-        faixaSinteseModal.className = 'faixa-sintese-decisao sintese-avaliar';
-        faixaSinteseModal.innerHTML = `<span>● <strong>Recomendação AVALIAR:</strong> Viável mediante articulação prévia de consórcio ou parceiro externo.</span><span><strong>Núcleo Indicado:</strong> ${escapeHtml(labCaisModal)}</span>`;
       }
+
+      let prazoPillClasse = 'prazo-normal';
+      if (isEncerrado || (diasModal !== null && diasModal < 0)) {
+        prazoPillClasse = 'prazo-encerrado';
+      } else if (diasModal !== null && diasModal <= 7) {
+        prazoPillClasse = 'prazo-urgente';
+      } else if (diasModal !== null && diasModal <= 15) {
+        prazoPillClasse = 'prazo-atencao';
+      }
+
+      faixaSinteseModal.innerHTML = `
+        <div class="sintese-decisao-topo">
+          <span class="sintese-status-pill ${statusClasse}">${statusSelo}</span>
+          <span>🔵 ${escapeHtml(enqModal)}</span>
+          <span class="sintese-prazo-pill ${prazoPillClasse}">⏰ ${escapeHtml(prazoBadgeTxt)}</span>
+          ${etapaTxt}
+        </div>
+        <div class="sintese-proximo-passo">
+          <span class="sintese-pp-label">PRÓXIMO PASSO:</span> ${escapeHtml(proximoPassoTxt)}
+        </div>
+      `;
     }
 
     document.getElementById('modalIdeiaProjeto').textContent = ed.ideia_projeto_cais || 'Ideia de projeto em elaboração pela equipe CAIS.';
@@ -2137,7 +2202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!preservarAba && boxPreviaConviteParceiro && btnTogglePreviaConvite) {
       boxPreviaConviteParceiro.style.display = 'none';
       btnTogglePreviaConvite.setAttribute('aria-expanded', 'false');
-      btnTogglePreviaConvite.textContent = 'Ver texto';
+      btnTogglePreviaConvite.textContent = 'Prévia';
     }
 
     // Aba 2: Termômetro de Notas 5 Etapas
@@ -2225,7 +2290,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!btnFavoritoModal || !ed) return;
     const isFav = Boolean(obterGestaoEdital(ed.id_edital).favorito);
     btnFavoritoModal.classList.toggle('ativo', isFav);
-    btnFavoritoModal.textContent = isFav ? '★ Favoritado' : '☆ Favoritar';
+    btnFavoritoModal.textContent = isFav ? '★' : '☆';
+    btnFavoritoModal.setAttribute('aria-pressed', isFav ? 'true' : 'false');
   }
 
   function fecharModal() {
@@ -2494,45 +2560,53 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
   }
 
+  function obterPlataformaSubmissao(ed) {
+    const org = ((ed && ed.orgao) || '').toLowerCase();
+    if (org.includes('pncp') || org.includes('compras públicas')) return 'PNCP / Compras.gov.br';
+    if (org.includes('transferegov') || org.includes('emenda')) return 'Transferegov.br';
+    if (org.includes('finep')) return 'Sistema FINEP (FAP / SIGFap)';
+    if (org.includes('cnpq')) return 'Plataforma Carlos Chagas (CNPq)';
+    if (org.includes('funcap')) return 'Plataforma Montenegro (FUNCAP)';
+    if (org.includes('celesc') || org.includes('cemig') || org.includes('aneel')) return 'Portal PDI / PEE ANEEL da Concessionária';
+    if (org.includes('petrobras')) return 'Portal Conexões para Inovação (Petrobras)';
+    if (org.includes('anp')) return 'Sistema ANP / Prospecção Direta de Petrolíferas';
+    if (org.includes('embrapii')) return 'Unidade EMBRAPII Credenciada';
+    return `Portal Oficial (${(ed && ed.orgao) || 'Órgão Financiador'})`;
+  }
+
   function popularAbaSubmissaoModal(ed) {
     if (!ed || !conteudoComoSubmeterModal) return;
     if (btnAbrirPortalSubmissao) {
       btnAbrirPortalSubmissao.href = sanitizarUrlSegura(ed.link);
     }
+    const labelPlat = document.getElementById('plataformaSubmissaoLabel');
+    if (labelPlat) {
+      labelPlat.textContent = `ONDE PROTOCOLAR · ${obterPlataformaSubmissao(ed).toUpperCase()}`;
+    }
     const dias = calcularDiasRestantes(ed.prazo_submissao);
     const prazoFormatado = formatarPrazoDidatico(ed.prazo_submissao, dias);
+    const enq = obterEnquadramentoCurto(ed);
+    const inv = ed.contrapartida || 'Consultar edital';
     const passos = obterPassosSubmissao(ed);
     const passosHtml = passos.map((p, idx) => `
-      <div class="passo-submissao-item">
-        <span class="passo-submissao-num">${idx + 1}</span>
-        <div>
-          <div class="passo-submissao-titulo">${escapeHtml(p.t.replace(/^\d+\.\s*/, ''))}</div>
-          <div class="passo-submissao-desc">${escapeHtml(p.d)}</div>
+      <div class="passo-zebra-item ${idx % 2 === 1 ? 'zebra-par' : 'zebra-impar'}">
+        <div class="passo-zebra-cabecalho">
+          <span class="passo-zebra-num font-mono">0${idx + 1}</span>
+          <h5 class="passo-zebra-titulo">${escapeHtml(p.t.replace(/^\d+\.\s*/, ''))}</h5>
         </div>
+        <p class="passo-zebra-desc">${escapeHtml(p.d)}</p>
       </div>
     `).join('');
 
     conteudoComoSubmeterModal.innerHTML = `
-      <div class="resumo-visual-grid">
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Prazo para Inscrição</span>
-          <div class="resumo-visual-valor"><strong>${escapeHtml(prazoFormatado)}</strong></div>
-        </div>
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Investimento Próprio Exigido</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital oficial')}</div>
-        </div>
-        <div class="resumo-visual-item full">
-          <span class="resumo-visual-label">Quem pode se inscrever / submeter</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.publico_elegivel || 'Consultar edital oficial')}</div>
-        </div>
-        ${ed.cronograma_etapas ? `
-        <div class="resumo-visual-item full">
-          <span class="resumo-visual-label">Cronograma / Observação da Fonte</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.cronograma_etapas)}</div>
-        </div>` : ''}
+      <div class="submissao-contexto-linha">
+        <span><strong>Prazo:</strong> ${escapeHtml(prazoFormatado)}</span>
+        <span>·</span>
+        <span><strong>Enquadramento:</strong> ${escapeHtml(enq)}</span>
+        <span>·</span>
+        <span><strong>Investimento próprio:</strong> ${escapeHtml(inv)}</span>
       </div>
-      <div class="passos-submissao-lista">${passosHtml}</div>
+      <div class="passos-submissao-zebra">${passosHtml}</div>
     `;
   }
 
@@ -2541,36 +2615,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const dias = calcularDiasRestantes(ed.prazo_submissao);
     const prazoFormatado = formatarPrazoDidatico(ed.prazo_submissao, dias);
     const nota = Number(ed.score_ponderado || 0).toFixed(1);
+    const enq = obterEnquadramentoCurto(ed);
+    const plat = obterPlataformaSubmissao(ed);
     if (resumoVisualCardModal) {
       resumoVisualCardModal.innerHTML = `
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Órgão &amp; Nota CAIS</span>
-          <div class="resumo-visual-valor"><strong>${escapeHtml(ed.orgao || '—')}</strong> • ${nota}/10 (${escapeHtml(ed.decisao_recomendada || '—')})</div>
-        </div>
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Prazo de Submissão</span>
-          <div class="resumo-visual-valor">${escapeHtml(prazoFormatado)}</div>
-        </div>
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Recurso / Financiamento</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.valor_financiado || 'Consultar edital')}</div>
-        </div>
-        <div class="resumo-visual-item">
-          <span class="resumo-visual-label">Investimento Próprio Exigido</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.contrapartida || 'Consultar edital')}</div>
-        </div>
-        <div class="resumo-visual-item full">
-          <span class="resumo-visual-label">Resumo da Oportunidade</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.resumo_objetivo || ed.titulo || '—')}</div>
-        </div>
-        <div class="resumo-visual-item full">
-          <span class="resumo-visual-label">Ideia de Projeto para o CAIS</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.ideia_projeto_cais || '—')}</div>
-        </div>
-        <div class="resumo-visual-item full">
-          <span class="resumo-visual-label">Público Elegível &amp; Parceiros</span>
-          <div class="resumo-visual-valor">${escapeHtml(ed.publico_elegivel || '—')}<br><strong>Parceiros:</strong> ${escapeHtml(ed.parceiros_sugeridos || '—')}</div>
-        </div>
+        <div class="fichamento-titulo-label">FICHAMENTO DE BOLSO (3 LINHAS)</div>
+        <div class="fichamento-linha"><strong>Síntese:</strong> ${escapeHtml(ed.orgao || '—')} · Nota ${nota}/10 (${escapeHtml(ed.decisao_recomendada || '—')}) · Prazo: ${escapeHtml(prazoFormatado)} · ${escapeHtml(enq)}</div>
+        <div class="fichamento-linha"><strong>Encaixe CAIS:</strong> ${escapeHtml(truncarTexto(ed.ideia_projeto_cais || ed.resumo_objetivo || ed.titulo || '—', 220))}</div>
+        <div class="fichamento-linha"><strong>Parceiros &amp; Canal:</strong> ${escapeHtml(truncarTexto(ed.parceiros_sugeridos || 'UECE e parceiros CAIS', 160))} · <em>${escapeHtml(plat)}</em></div>
       `;
     }
     if (textareaResumoTelegram) {
@@ -2620,7 +2672,7 @@ ${ed.parceiros_sugeridos}
     varreduraEmProgresso = false;
     btnVarreduraTopo.disabled = false;
     if (btnIniciarVarreduraCentral) btnIniciarVarreduraCentral.disabled = false;
-    document.getElementById('labelVarredura').textContent = 'Atualizar Varredura';
+    document.getElementById('labelVarredura').textContent = 'Atualizar';
     const icone = document.getElementById('iconeGirar');
     if (icone) icone.style.animation = '';
   }
@@ -3640,43 +3692,71 @@ ${ed.parceiros_sugeridos}
             background-attachment: fixed;
             color: #090D16;
             line-height: 1.58;
-            padding: 24px 16px 52px 16px;
+            padding: 0 0 52px 0;
             min-height: 100vh;
           }
-          .container { max-width: 960px; margin: 0 auto; }
+          .container { max-width: 1000px; margin: 24px auto 0; padding: 0 20px; }
           .topo-pagina {
-            background: linear-gradient(135deg, rgba(25, 102, 168, 0.96) 0%, rgba(36, 128, 198, 0.96) 52%, rgba(45, 146, 218, 0.96) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            width: 100%;
+            background: linear-gradient(115deg, rgba(20, 88, 152, 0.97) 0%, rgba(31, 118, 188, 0.97) 44%, rgba(45, 148, 218, 0.97) 78%, rgba(64, 169, 238, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: #FFFFFF;
-            border: 1px solid rgba(186, 230, 253, 0.48);
-            border-radius: 14px;
-            padding: 22px 26px;
-            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(186, 230, 253, 0.48);
+            box-shadow: 0 10px 30px rgba(4, 15, 30, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+          }
+          .topo-pagina-interno {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 15px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            box-shadow: 0 10px 28px rgba(11, 37, 69, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            gap: 24px;
+            flex-wrap: nowrap;
+          }
+          .topo-marca {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1 1 auto;
+            min-width: 0;
+          }
+          .topo-logo-icone {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(224, 242, 254, 0.48);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
           }
           .eyebrow {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: #FDE047;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
           }
-          h1 { margin: 0; font-size: 21px; line-height: 1.3; color: #FFFFFF; letter-spacing: -0.01em; }
-          .sub { margin: 5px 0 0 0; font-size: 13.5px; color: #E0F2FE; max-width: 580px; }
-          .acoes-topo { display: flex; gap: 8px; flex-wrap: wrap; }
+          h1 { margin: 0; font-size: 20px; line-height: 1.25; color: #FFFFFF; letter-spacing: -0.01em; }
+          .sub { margin: 3px 0 0 0; font-size: 13px; color: #E0F2FE; line-height: 1.4; }
+          .acoes-topo { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: 0 0 auto; }
           .btn {
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            padding: 9px 15px;
+            padding: 8px 13px;
             border-radius: 8px;
             cursor: pointer;
             border: 1px solid transparent;
+            white-space: nowrap;
             transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
           }
           .btn-primario {
@@ -3698,7 +3778,7 @@ ${ed.parceiros_sugeridos}
             border-radius: 12px;
             padding: 18px 22px;
             margin-bottom: 22px;
-            box-shadow: 0 8px 24px -6px rgba(11, 37, 69, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 28px -4px rgba(4, 15, 30, 0.30), 0 3px 8px rgba(11, 37, 69, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
           }
           .topo-box-msg {
             display: flex;
@@ -3735,7 +3815,7 @@ ${ed.parceiros_sugeridos}
             border-radius: 12px;
             padding: 20px 22px;
             margin-bottom: 18px;
-            box-shadow: 0 8px 24px -6px rgba(11, 37, 69, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            box-shadow: 0 12px 28px -4px rgba(4, 15, 30, 0.32), 0 3px 8px rgba(11, 37, 69, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.90);
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
             page-break-inside: avoid;
             break-inside: avoid;
@@ -3743,7 +3823,7 @@ ${ed.parceiros_sugeridos}
           .card-top5:hover {
             background: rgba(255, 255, 255, 0.94);
             transform: translateY(-2px);
-            box-shadow: 0 14px 32px -6px rgba(11, 37, 69, 0.36);
+            box-shadow: 0 18px 38px -6px rgba(4, 15, 30, 0.42), 0 6px 14px rgba(11, 37, 69, 0.20);
           }
           .card-topo {
             display: flex;
@@ -3802,6 +3882,7 @@ ${ed.parceiros_sugeridos}
             border: 1px solid #94A3B8;
             border-radius: 8px;
             padding: 10px 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.70);
           }
           .metrica-label {
             display: block;
@@ -3841,6 +3922,7 @@ ${ed.parceiros_sugeridos}
             font-size: 13px;
             font-weight: 500;
             color: #0F172A;
+            box-shadow: 0 3px 8px rgba(11, 37, 69, 0.08);
           }
           .box-verde { background: #ECFDF5; border: 1px solid #34D399; border-left: 4px solid #047857; }
           .box-azul { background: #F0F9FF; border: 1px solid #38BDF8; border-left: 4px solid #0284C7; }
@@ -3894,7 +3976,15 @@ ${ed.parceiros_sugeridos}
             display: none;
           }
 
+          @media (max-width: 1080px) {
+            .topo-pagina-interno { flex-wrap: wrap; gap: 14px; }
+            .acoes-topo { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+          }
           @media (max-width: 720px) {
+            .topo-pagina { position: static; }
+            .topo-pagina-interno { padding: 14px 16px; gap: 12px; }
+            .topo-pagina h1 { font-size: 18px; }
+            .container { margin-top: 16px; padding: 0 14px; }
             .metricas-linha, .grade-dupla { grid-template-columns: 1fr; }
             .area-msg { font-size: 16px; }
           }
@@ -3902,29 +3992,29 @@ ${ed.parceiros_sugeridos}
           /* ABA LATERAL SUTIL DE INTELIGÊNCIA (70 EDITAIS) + CARD NA TELA */
           .dock-inteligencia-mapa {
             position: fixed;
-            right: 14px;
+            right: 16px;
             top: 50%;
             transform: translateY(-50%);
             z-index: 250;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            background: rgba(11, 37, 69, 0.88);
+            gap: 8px;
+            background: rgba(11, 37, 69, 0.92);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(186, 230, 253, 0.34);
-            border-radius: 10px;
-            padding: 8px 6px;
-            box-shadow: 0 10px 26px rgba(4, 15, 30, 0.34);
+            border: 1px solid rgba(186, 230, 253, 0.38);
+            border-radius: 14px;
+            padding: 10px 8px;
+            box-shadow: 0 18px 40px rgba(2, 8, 20, 0.48), 0 4px 12px rgba(4, 15, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
           }
           .dock-titulo-mini {
-            font-size: 9px;
+            font-size: 9.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: #93C5FD;
             text-align: center;
-            padding-bottom: 4px;
+            padding-bottom: 6px;
             border-bottom: 1px solid rgba(186, 230, 253, 0.22);
             margin-bottom: 2px;
           }
@@ -3933,31 +4023,39 @@ ${ed.parceiros_sugeridos}
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
-            width: 72px;
-            padding: 7px 4px;
-            border-radius: 7px;
+            gap: 5px;
+            width: 84px;
+            padding: 10px 6px;
+            border-radius: 10px;
             border: 1px solid transparent;
             background: transparent;
             color: #E0F2FE;
             font-family: inherit;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
             line-height: 1.15;
             text-align: center;
             cursor: pointer;
-            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+          }
+          .btn-dock-inteligencia svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
           }
           .btn-dock-inteligencia:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(186, 230, 253, 0.36);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(186, 230, 253, 0.42);
             color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(2, 8, 20, 0.28);
           }
           .btn-dock-inteligencia.ativo {
             background: #FFFFFF;
             border-color: #7DD3FC;
             color: #0B2545;
             font-weight: 700;
+            box-shadow: 0 4px 12px rgba(2, 8, 20, 0.30);
           }
           .card-inteligencia-mapa {
             display: none;
@@ -3965,7 +4063,7 @@ ${ed.parceiros_sugeridos}
             border: 1.5px solid #38BDF8;
             border-radius: 12px;
             margin-bottom: 20px;
-            box-shadow: 0 14px 34px rgba(4, 15, 30, 0.32);
+            box-shadow: 0 18px 42px rgba(2, 8, 20, 0.40), 0 4px 12px rgba(4, 15, 30, 0.20);
             overflow: hidden;
           }
           .card-inteligencia-mapa.aberto {
@@ -4152,50 +4250,62 @@ ${ed.parceiros_sugeridos}
           }
           @media print {
             body { background: #FFFFFF; padding: 0; }
+            .topo-pagina { position: static; border-radius: 10px; margin-bottom: 16px; box-shadow: none; }
             .acoes-topo, .box-mensagem-chefe, .btn-copiar-item, .dock-inteligencia-mapa, .card-inteligencia-mapa { display: none !important; }
             .card-top5 { box-shadow: none; border-color: #CBD5E1; }
           }
         </style>
       </head>
       <body>
-        <div class="container">
-          <header class="topo-pagina">
-            <div>
-              <div class="eyebrow">Mapa de Bolso • Radar CAIS (${hojeBR})</div>
-              <h1>Top 5 Editais Prioritários para o Instituto CAIS</h1>
-              <p class="sub">
-                Seleção automática dos 5 editais abertos com maior aderência técnica e institucional
-                (de ${editais.length} monitorados • ${vigentes.length} vigentes hoje), prontos para apresentação à diretoria.
-              </p>
+        <header class="topo-pagina">
+          <div class="topo-pagina-interno">
+            <div class="topo-marca">
+              <div class="topo-logo-icone" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="#E0F2FE" stroke-width="1.8" />
+                  <circle cx="12" cy="12" r="5" stroke="#BAE6FD" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="12" cy="12" r="2" fill="#FFFFFF" />
+                  <path d="M12 3v3M21 12h-3M12 21v-3M3 12h3" stroke="#E0F2FE" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="eyebrow">Mapa de Bolso • Radar CAIS (${hojeBR})</div>
+                <h1>Top 5 Editais Prioritários — Instituto CAIS</h1>
+                <p class="sub">
+                  ${vigentes.length} vigentes hoje (de ${editais.length} monitorados) com maior aderência para decisão da diretoria.
+                </p>
+              </div>
             </div>
             <div class="acoes-topo">
-              <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" style="display:inline-flex;align-items:center;gap:6px;" title="Voltar para a tela principal do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
-              <button type="button" class="btn btn-primario" id="btnCopiarChefeTopo">Copiar Mensagem para o Chefe</button>
-              <button type="button" class="btn btn-claro" id="btnCopiarTop5Telegram">✈️ Copiar Top 5 (Telegram)</button>
-              <button type="button" class="btn btn-claro" id="btnImprimirMapa">Imprimir / Salvar PDF</button>
+              <button type="button" class="btn btn-claro" id="btnVoltarHomeSecundaria" style="display:inline-flex;align-items:center;gap:6px;" title="Voltar para a tela principal do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar</span></button>
+              <button type="button" class="btn btn-primario" id="btnCopiarChefeTopo">Copiar p/ Chefe</button>
+              <button type="button" class="btn btn-claro" id="btnCopiarTop5Telegram">✈️ Telegram</button>
+              <button type="button" class="btn btn-claro" id="btnImprimirMapa">Salvar PDF</button>
             </div>
-          </header>
+          </div>
+        </header>
+        <div class="container">
 
           <aside class="dock-inteligencia-mapa" id="dockInteligenciaMapa" aria-label="Ferramentas estratégicas da base de 70 editais">
             <div class="dock-titulo-mini">Base (${editais.length})</div>
             <button type="button" class="btn-dock-inteligencia" data-ferramenta="preditivo" title="Calendário Preditivo das próximas edições cíclicas">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
               <span>Preditivo</span>
             </button>
             <button type="button" class="btn-dock-inteligencia" data-ferramenta="comparador" title="Comparar 2 a 3 editais lado a lado">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
               <span>Comparar</span>
             </button>
             <button type="button" class="btn-dock-inteligencia" data-ferramenta="raiox" title="Raio-X de oportunidades por Núcleo / Laboratório CAIS">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/></svg>
               <span>Raio-X Labs</span>
             </button>
             <button type="button" class="btn-dock-inteligencia" data-ferramenta="match" title="Match Reverso: Projetos-Âncora do CAIS para Editais">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
               <span>Match CAIS</span>
             </button>
             <button type="button" class="btn-dock-inteligencia" data-ferramenta="roi" title="Registrar desfecho e calcular ROI do Funil de Submissão">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
               <span>Funil &amp; ROI</span>
             </button>
           </aside>
@@ -5522,8 +5632,8 @@ ${ed.parceiros_sugeridos}
 
     const similaresHtml = similares.length > 0
       ? `<div class="bloco-cluster-ml">
-           <div class="titulo-cluster-ml">💡 Dica Prática — Aproveite o mesmo projeto em outros editais parecidos:</div>
-           <p class="sub-cluster-ml">Se você escrever uma proposta para este edital, pode usar quase o mesmo texto para concorrer também nestes:</p>
+           <div class="titulo-cluster-ml">💡 Aproveite este projeto em editais parecidos:</div>
+           <p class="sub-cluster-ml">Mesmo escopo técnico permite submissão em paralelo:</p>
            <div class="lista-similares-ml">
              ${similares.map(s => `
                <button type="button" class="item-similar-ml" data-id="${escapeHtml(s.ed.id_edital)}">
@@ -5544,7 +5654,7 @@ ${ed.parceiros_sugeridos}
 
     boxPredicaoMlModal.innerHTML = `
       <div class="cabecalho-predicao-modal">
-        <span class="tag-modulo-ia tag-ml">⏱️ PLANEJAMENTO PRÁTICO DE SUBMISSÃO</span>
+        <span class="tag-modulo-ia tag-ml">📌 RESUMO PRÁTICO &amp; SIMILARES</span>
       </div>
       <div class="grid-metricas-ml-modal">
         <div class="item-metrica-ml-modal">

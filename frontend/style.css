@@ -4709,11 +4709,11 @@ body {
     linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
 }
 
-/* Cabeçalho principal na tonalidade Azul CAIS (azul bebê encorpado / cerúleo vivo) */
+/* Cabeçalho principal na tonalidade Azul CAIS (gradiente azul celeste/cerúleo luminoso) */
 .header-didatico {
-  background: linear-gradient(135deg, rgba(25, 102, 168, 0.95) 0%, rgba(36, 128, 198, 0.95) 52%, rgba(45, 146, 218, 0.95) 100%);
-  border-bottom: 1px solid rgba(186, 230, 253, 0.42);
-  box-shadow: 0 6px 22px rgba(11, 37, 69, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: linear-gradient(115deg, rgba(20, 88, 152, 0.97) 0%, rgba(31, 118, 188, 0.97) 44%, rgba(45, 148, 218, 0.97) 78%, rgba(64, 169, 238, 0.96) 100%);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.48);
+  box-shadow: 0 8px 26px rgba(6, 24, 48, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .logo-icone {
@@ -5358,11 +5358,14 @@ body {
    (Mantém o cabeçalho Azul CAIS intacto)
    ============================================================================== */
 body {
-  background-color: #142B47;
+  background-color: #132A46;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(180deg, #142B47 0%, #193658 55%, #132842 100%);
-  background-size: 24px 24px, 100% 100%;
+    radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.22), transparent 72%),
+    radial-gradient(ellipse 60% 42% at 88% 22%, rgba(96, 165, 250, 0.14), transparent 68%),
+    radial-gradient(ellipse 50% 35% at 12% 75%, rgba(14, 165, 233, 0.10), transparent 68%),
+    linear-gradient(180deg, #163354 0%, #1F456D 48%, #132A46 100%);
+  background-attachment: fixed;
+  background-size: cover;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -5425,9 +5428,11 @@ body {
   box-shadow: 0 2px 8px rgba(4, 15, 30, 0.16) !important;
 }
 
-/* KPIs: superfície branca limpa, sem wash colorido, borda hairline e tabular-nums */
+/* KPIs: superfície branca translúcida (86%) para integrar com o gradiente azul escuro */
 .card-kpi {
-  background: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border: 1px solid rgba(203, 213, 225, 0.88);
@@ -5483,30 +5488,35 @@ body {
   border-radius: 6px;
 }
 
-/* Cartões de Editais: SaaS Enterprise limpo (sem excesso de sombras, gradientes ou caixas) */
+/* Cartões de Editais: superfície branca translúcida (86%) integrada ao fundo azul escuro */
 .cartao-edital {
-  background: #FFFFFF !important;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid rgba(203, 213, 225, 0.90) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
   border-left: 3px solid #64748B !important;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(4, 15, 30, 0.12) !important;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.cartao-edital:hover,
+.card-kpi.kpi-clicavel:hover {
+  background: rgba(255, 255, 255, 0.94) !important;
 }
 
 .cartao-edital.cartao-go {
-  background: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.86) !important;
   border-left-color: #10B981 !important;
 }
 
 .cartao-edital.cartao-avaliar {
-  background: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.86) !important;
   border-left-color: #D97706 !important;
 }
 
 .cartao-edital.cartao-encerrado {
-  background: #F8FAFC !important;
+  background: rgba(248, 250, 252, 0.82) !important;
   border-left-color: #94A3B8 !important;
 }
 
@@ -7185,6 +7195,850 @@ body {
 .rodape-modal-esquerda,
 .rodape-modal-direita {
   gap: 8px;
+}
+
+/* Etapa Modal — Alto Impacto (Itens 1 a 5: menos caixas, melhor hierarquia) */
+.topo-modal-acoes .btn-favorito-modal {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+.faixa-cronograma-modal {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 2px 6px 2px !important;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.balao-elegibilidade,
+.balao-ideia,
+.balao-parceiros {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 14px 2px 6px 12px !important;
+  margin-top: 4px;
+}
+
+.balao-elegibilidade {
+  border-left: 3px solid #0284c7 !important;
+}
+
+.balao-ideia {
+  border-left: 3px solid #059669 !important;
+}
+
+.balao-parceiros {
+  border-left: 3px solid #d97706 !important;
+}
+
+.balao-cabecalho {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.balao-cabecalho-parceiros {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.balao-cabecalho-esquerda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.passo-badge-modal {
+  background: transparent !important;
+  border: none !important;
+  color: #64748b !important;
+  padding: 0 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+}
+
+.balao-texto {
+  max-width: 74ch;
+  line-height: 1.6;
+}
+
+.rodape-modal .botao-secundario {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+  padding: 7px 11px;
+  font-size: 12.5px;
+}
+
+.rodape-modal .botao-secundario:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* UX Triagem Rápida: selo discreto de enquadramento no card fechado */
+.badge-enquadramento {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+}
+
+/* Síntese de Decisão em 10s no topo do Modal */
+.faixa-sintese-decisao {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sintese-decisao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.sintese-proximo-passo {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f172a;
+}
+
+.sintese-pp-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+/* Intervenção Editorial no Modal (tipografia, contraste e hierarquia sem mudar estrutura) */
+.titulo-modal {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #ffffff;
+  margin: 6px 0;
+}
+
+.meta-modal {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.topo-modal-acoes .btn-favorito-modal {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+}
+
+.topo-modal-acoes .btn-favorito-modal:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.sintese-decisao-topo {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.sintese-pp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.sintese-proximo-passo {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #090d16;
+}
+
+.metrica-modal-valor {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.metrica-modal-valor.valor-grana {
+  color: #075985;
+}
+
+.metrica-modal-label,
+.bloco-label,
+.passo-badge-modal {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+
+.balao-titulo {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.balao-texto,
+#modalResumo {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #334155;
+}
+
+#modalJustificativa {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #0f172a;
+}
+
+/* Correção do título espremido à esquerda no topo do modal + conforto de leitura leve */
+.topo-modal {
+  display: block !important;
+  position: relative;
+}
+
+.topo-modal-textos {
+  width: 100%;
+  max-width: 100%;
+}
+
+.tags-modal {
+  padding-right: 310px;
+}
+
+.topo-modal-acoes {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+}
+
+.titulo-modal {
+  font-size: 19.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #ffffff;
+  margin: 10px 0 6px 0;
+  max-width: 100%;
+}
+
+.meta-modal {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.sintese-proximo-passo {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.52;
+  color: #0f172a;
+}
+
+.balao-texto,
+#modalResumo,
+#modalJustificativa {
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.resumo-curto-card {
+  color: #1e293b;
+  font-weight: 400;
+  line-height: 1.52;
+}
+
+.pilar-label {
+  color: #334155;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .tags-modal {
+    padding-right: 0;
+    margin-bottom: 8px;
+  }
+  .topo-modal-acoes {
+    position: static;
+    margin-bottom: 8px;
+  }
+}
+
+/* 3 Capítulos Executivos na Aba 1 (alinhamento único + zebra suave sem caixas) */
+.balao-elegibilidade,
+.balao-ideia,
+.balao-parceiros {
+  display: block !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-top: 1px solid #e2e8f0 !important;
+  padding: 16px 20px !important;
+  margin-top: 2px !important;
+  border-radius: 6px !important;
+}
+
+.balao-elegibilidade,
+.balao-parceiros {
+  background: #ffffff !important;
+}
+
+.balao-ideia {
+  background: #f4f8fc !important;
+}
+
+.balao-elegibilidade .passo-badge-modal,
+.balao-ideia .passo-badge-modal,
+.balao-parceiros .passo-badge-modal {
+  color: #0284c7 !important;
+}
+
+.balao-elegibilidade .balao-titulo,
+.balao-parceiros .balao-titulo {
+  color: #0b2545;
+}
+
+.balao-ideia .balao-titulo {
+  color: #075985;
+}
+
+/* Aba 2 (Como Submeter) — Linguagem Editorial Alinhada à Aba 1 */
+.submissao-cabecalho-exec {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 4px 4px 10px 4px;
+}
+
+.submissao-plataforma-eyebrow {
+  color: #0284c7 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.submissao-titulo-exec {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0b2545;
+  line-height: 1.32;
+}
+
+.btn-link-plataforma-submissao {
+  font-size: 13px;
+  font-weight: 600;
+  color: #075985;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.btn-link-plataforma-submissao:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #0369a1;
+}
+
+.submissao-contexto-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+  padding: 6px 4px 14px 4px;
+}
+
+.passos-submissao-zebra {
+  display: flex;
+  flex-direction: column;
+}
+
+.passo-zebra-item {
+  padding: 16px 20px;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.passo-zebra-item.zebra-impar {
+  background: #ffffff;
+}
+
+.passo-zebra-item.zebra-par {
+  background: #f4f8fc;
+}
+
+.passo-zebra-cabecalho {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.passo-zebra-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.passo-zebra-titulo {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0b2545;
+  line-height: 1.35;
+}
+
+.passo-zebra-item.zebra-par .passo-zebra-titulo {
+  color: #075985;
+}
+
+.passo-zebra-desc {
+  margin: 0;
+  padding-left: 28px;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #1e293b;
+  max-width: 72ch;
+}
+
+/* Identidade CAIS (40%-50% da força da Aba Nota) nas Abas 1 e 2 */
+.faixa-sintese-decisao {
+  background: #eef5fc !important;
+  border: 1px solid #dbeafe !important;
+  border-left: 4px solid #0b2545 !important;
+  border-radius: 6px !important;
+  padding: 13px 16px !important;
+}
+
+.sintese-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.sintese-status-pill.pill-go {
+  background: #047857;
+}
+
+.sintese-status-pill.pill-avaliar {
+  background: #b45309;
+}
+
+.sintese-status-pill.pill-nogo {
+  background: #be123c;
+}
+
+.sintese-decisao-topo {
+  color: #0b2545;
+}
+
+.sintese-proximo-passo {
+  color: #0b2545;
+}
+
+.metrica-modal-valor.valor-grana {
+  color: #0b2545;
+}
+
+#modalPrazo {
+  color: #075985;
+}
+
+.balao-elegibilidade .passo-badge-modal,
+.balao-ideia .passo-badge-modal,
+.balao-parceiros .passo-badge-modal {
+  display: inline-block;
+  background: #0b2545 !important;
+  color: #ffffff !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+
+.submissao-cabecalho-exec {
+  background: #eef5fc;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #0b2545;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 6px;
+}
+
+.btn-link-plataforma-submissao {
+  background: #0b2545;
+  border-color: #0b2545;
+  color: #ffffff;
+}
+
+.btn-link-plataforma-submissao:hover {
+  background: #075985;
+  border-color: #075985;
+  color: #ffffff;
+}
+
+.passo-zebra-num {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Aba 3 (Resumo & Telegram) — Central de Compartilhamento Executiva */
+.resumo-cabecalho-exec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #eef5fc;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #0b2545;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.resumo-acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-resumo-sec-exec {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-resumo-sec-exec:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.btn-telegram-exec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0b2545;
+  color: #ffffff;
+  border: 1px solid #0b2545;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-telegram-exec:hover {
+  background: #075985;
+  border-color: #075985;
+}
+
+.resumo-textarea-wrapper {
+  margin-bottom: 16px;
+}
+
+.resumo-previa-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.textarea-telegram-exec {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+.fichamento-exec-zebra {
+  background: #f4f8fc;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.fichamento-titulo-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #0284c7;
+}
+
+.fichamento-linha {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+/* Toque minimalista discreto nos botões do cabeçalho e rodapé do modal + tags do topo */
+.topo-modal-acoes .btn-favorito-modal,
+.topo-modal-acoes .btn-nav-modal,
+.topo-modal-acoes .btn-fechar-modal {
+  background: transparent;
+  border-color: transparent;
+  color: #e2e8f0;
+}
+
+.topo-modal-acoes .btn-favorito-modal:hover,
+.topo-modal-acoes .btn-nav-modal:hover,
+.topo-modal-acoes .btn-fechar-modal:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.rodape-modal {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.rodape-modal .botao-secundario {
+  background: transparent;
+  border-color: transparent;
+  color: #334155;
+  padding: 7px 10px;
+  font-weight: 500;
+}
+
+.rodape-modal .botao-secundario:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0b2545;
+}
+
+#tagsModal .badge-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.topo-modal-acoes .btn-estrela-modal {
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 7px;
+}
+
+.topo-modal-acoes .btn-estrela-modal.ativo {
+  color: #fbbf24;
+}
+
+/* Minimalismo nos cards fechados, Parceiros e Aba 5 (Checklist & Funil) */
+.btn-link-direto-card,
+.btn-ver-resumo-card,
+.btn-telegram-card {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn-link-direto-card:hover,
+.btn-ver-resumo-card:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.btn-telegram-card:hover {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.acoes-parceiro-modal .btn-ver-convite-parceiro,
+.acoes-parceiro-modal .btn-copiar-convite-parceiro {
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+#painelAbaChecklist .box-gestao-interna {
+  background: #eef5fc;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #0b2545;
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+#painelAbaChecklist .box-checklist-orgao {
+  background: #ffffff;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0;
+  padding: 16px 4px 4px 4px;
+}
+
+.dica-autosave-inline {
+  font-weight: 400;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.sintese-decisao-topo {
+  gap: 14px;
+}
+
+.sintese-prazo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.sintese-status-pill {
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+}
+
+/* Profundidade e sombras calibradas para fundo navy escuro e camadas internas */
+.painel-modal {
+  box-shadow: 0 36px 80px rgba(2, 8, 20, 0.62), 0 10px 26px rgba(5, 16, 32, 0.32), 0 0 0 1px rgba(148, 163, 184, 0.14) !important;
+}
+
+.faixa-sintese-decisao,
+.submissao-cabecalho-exec,
+.resumo-cabecalho-exec,
+#painelAbaChecklist .box-gestao-interna {
+  box-shadow: 0 6px 16px rgba(11, 37, 69, 0.13), 0 2px 5px rgba(11, 37, 69, 0.08) !important;
+}
+
+.metrica-modal-card {
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.card-kpi,
+.cartao-edital {
+  box-shadow: 0 6px 16px rgba(5, 16, 32, 0.22), 0 2px 5px rgba(5, 16, 32, 0.12) !important;
+}
+
+.cartao-edital:hover,
+.card-kpi.kpi-clicavel:hover {
+  box-shadow: 0 16px 32px rgba(5, 16, 32, 0.32), 0 4px 10px rgba(5, 16, 32, 0.16) !important;
+}
+
+.btn-link-plataforma-submissao,
+.btn-telegram-exec {
+  box-shadow: 0 1px 3px rgba(11, 37, 69, 0.16);
+}
+
+.sintese-prazo-pill.prazo-urgente {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+/* Modo Compacto confortável, conciso e respirado (sem perder dados importantes) */
+.grid-cartoes.densidade-compacta {
+  gap: 16px;
+}
+
+.grid-cartoes.densidade-compacta .cartao-edital {
+  padding: 14px 16px;
+}
+
+.grid-cartoes.densidade-compacta .corpo-card-minimal {
+  padding: 0;
+}
+
+.grid-cartoes.densidade-compacta .topo-cartao {
+  margin-bottom: 8px;
+}
+
+.grid-cartoes.densidade-compacta .titulo-edital {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 0;
+  font-size: 13.8px;
+  line-height: 1.42;
+  margin-bottom: 10px;
+}
+
+.grid-cartoes.densidade-compacta .pilares-card {
+  padding: 8px 12px;
+  margin: 0 0 10px 0;
+  gap: 12px;
+}
+
+.grid-cartoes.densidade-compacta .rodape-acao-card {
+  padding: 8px 0 0 0;
+}
+
+.sintese-prazo-pill.prazo-atencao {
+  background: #ffffff;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.sintese-prazo-pill.prazo-normal {
+  background: #ffffff;
+  color: #075985;
+  border: 1px solid #93c5fd;
+}
+
+.sintese-prazo-pill.prazo-encerrado {
+  background: #ffffff;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
 }
 
 /* Refino Sutil SaaS (legibilidade + conforto sem mudar identidade) */

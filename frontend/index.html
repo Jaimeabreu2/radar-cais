@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261212_refino_medio_v51">
+  <link rel="stylesheet" href="style.css?v=20261212_gradiente_opacidade_v72">
 </head>
 
 <body>
@@ -146,7 +146,7 @@
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
           </svg>
-          <span id="labelVarredura">Atualizar Varredura</span>
+          <span id="labelVarredura">Atualizar</span>
         </button>
       </div>
     </div>
@@ -213,7 +213,7 @@
       <div class="card-kpi kpi-clicavel" id="cardKpiTotal" role="button" tabindex="0"
         title="Clique para exibir todos os editais mapeados">
         <div class="kpi-topo">
-          <span class="kpi-rotulo">Total de Editais</span>
+          <span class="kpi-rotulo">Oportunidades Vigentes</span>
           <span class="kpi-icone">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -429,7 +429,7 @@
             </svg>
           </span>
           <input type="text" id="campoBusca"
-            placeholder="Buscar por tema, palavra-chave ou órgão (ex: IA, Bolsas, Subvenção, Hidrogênio, CNPq)...">
+            placeholder="Buscar por tema, palavra-chave ou órgão (ex: IA, Bolsas, ANP, Pró-Infra, PNCP)...">
           <kbd class="atalho-teclado" id="dicaAtalhoBusca" title="Pressione / para focar na busca">/</kbd>
           <button id="btnLimparBusca" class="btn-limpar" style="display:none;">Limpar</button>
         </div>
@@ -647,10 +647,10 @@
           <div class="meta-modal" id="modalSubtitulo">Órgão Oficial • Identificador CAIS</div>
         </div>
         <div class="topo-modal-acoes">
-          <button class="btn-favorito-modal" id="btnFavoritoModal" type="button"
-            title="Adicionar ou remover dos Favoritos da equipe CAIS">☆ Favoritar</button>
+          <button class="btn-favorito-modal btn-estrela-modal" id="btnFavoritoModal" type="button"
+            aria-label="Favoritar oportunidade" title="Adicionar ou remover dos Favoritos da equipe CAIS">☆</button>
           <button class="btn-favorito-modal" id="btnCopiarLinkEdital" type="button"
-            title="Copiar link direto que abre exatamente este edital no Radar CAIS">🔗 Copiar Link</button>
+            title="Copiar link direto que abre exatamente este edital no Radar CAIS">🔗 Link</button>
           <div class="navegacao-modal-setas">
             <button class="btn-nav-modal" id="btnEditalAnterior" type="button"
               title="Edital anterior (Seta Esquerda)">&larr;</button>
@@ -753,11 +753,11 @@
               <div class="acoes-parceiro-modal">
                 <button type="button" class="btn-ver-convite-parceiro" id="btnTogglePreviaConvite" aria-expanded="false"
                   title="Ver ou editar o convite personalizado antes de copiar">
-                  Ver texto
+                  Prévia
                 </button>
                 <button type="button" class="btn-copiar-convite-parceiro" id="btnCopiarConviteParceiro"
                   title="Monta e copia uma mensagem simples, respeitosa e direta para convidar o parceiro ideal no WhatsApp ou E-mail">
-                  🤝 Copiar Convite para Parceiro
+                  🤝 Convite
                 </button>
               </div>
             </div>
@@ -834,8 +834,8 @@
           <div class="box-gestao-interna">
             <div class="box-gestao-topo">
               <div>
-                <span class="bloco-label">Controle Interno de Captação • Instituto CAIS</span>
-                <h4 class="box-gestao-titulo">Status no Funil &amp; Alocação de Equipe</h4>
+                <span class="bloco-label submissao-plataforma-eyebrow">ACOMPANHAMENTO DA EQUIPE</span>
+                <h4 class="box-gestao-titulo">Status no Funil &amp; Responsável</h4>
               </div>
               <button type="button" class="botao botao-secundario btn-agenda-modal" id="btnAdicionarAgendaModal"
                 title="Baixar evento de calendário (.ics) compatível com Outlook e Google Agenda">
@@ -845,13 +845,13 @@
                   <line x1="8" y1="2" x2="8" y2="6" />
                   <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span>Salvar Prazo na Agenda (.ics)</span>
+                <span>Agenda (.ics)</span>
               </button>
             </div>
 
             <div class="grid-campos-gestao">
               <div class="item-filtro">
-                <label for="selectEtapaFunilModal">Etapa no Funil CAIS</label>
+                <label for="selectEtapaFunilModal">Etapa no Funil</label>
                 <select id="selectEtapaFunilModal">
                   <option value="triagem">1. Em Triagem / Radar</option>
                   <option value="articulacao">2. Em Articulação de Parceiros</option>
@@ -861,18 +861,18 @@
               </div>
 
               <div class="item-filtro">
-                <label for="inputResponsavelModal">Líder / Pesquisador Responsável (CAIS / UECE)</label>
+                <label for="inputResponsavelModal">Responsável</label>
                 <input type="text" id="inputResponsavelModal" class="input-gestao"
-                  placeholder="Ex: Prof. Coordenador IA / Equipe Sistemas Embarcados...">
+                  placeholder="Ex: Prof. Coordenador / Equipe IA...">
               </div>
             </div>
 
             <div class="item-filtro" style="margin-top:10px;">
-              <label for="inputNotasInternasModal">Anotações Executivas / Próximos Passos</label>
+              <label for="inputNotasInternasModal">Notas &amp; Próximos Passos <span class="dica-autosave-inline">· salvo automaticamente</span></label>
               <div class="linha-notas-salvar">
                 <input type="text" id="inputNotasInternasModal" class="input-gestao"
-                  placeholder="Ex: Agendar reunião com empresa parceira e solicitar carta de anuência...">
-                <button type="button" class="botao botao-primario" id="btnSalvarGestaoModal">Salvar Status</button>
+                  placeholder="Ex: Agendar reunião com parceiro e solicitar carta de anuência...">
+                <button type="button" class="botao botao-secundario" id="btnSalvarGestaoModal" title="Confirmar salvamento">✓ Salvar</button>
               </div>
             </div>
           </div>
@@ -881,7 +881,7 @@
             <div class="checklist-cabecalho">
               <div>
                 <span class="bloco-label" id="labelChecklistOrgao">Requisitos de Submissão</span>
-                <h4 class="box-gestao-titulo">Checklist Institucional &amp; Documentação Obrigatória</h4>
+                <h4 class="box-gestao-titulo">Checklist Documental</h4>
               </div>
               <span class="progresso-checklist-badge font-mono" id="badgeProgressoChecklist">0/6 concluídos</span>
             </div>
@@ -891,51 +891,46 @@
 
         <!-- ABA 4: RESUMO VISUAL & COMPARTILHAR NO TELEGRAM -->
         <div class="painel-aba" id="painelAbaResumo">
-          <div class="box-gestao-interna">
-            <div class="box-gestao-topo">
-              <div>
-                <span class="bloco-label">Leitura Rápida &amp; Compartilhamento</span>
-                <h4 class="box-gestao-titulo">Resumo Estruturado da Oportunidade</h4>
-              </div>
-              <button type="button" class="botao botao-secundario" id="btnCopiarResumoModalAba"
-                title="Copiar sumário executivo completo">
-                Copiar Sumário
+          <div class="resumo-cabecalho-exec">
+            <div>
+              <span class="bloco-label submissao-plataforma-eyebrow">COMUNICAÇÃO RÁPIDA · TELEGRAM, WHATSAPP OU E-MAIL</span>
+              <h4 class="submissao-titulo-exec">Mensagem pronta para compartilhar</h4>
+            </div>
+            <div class="resumo-acoes-topo">
+              <button type="button" class="btn-resumo-sec-exec" id="btnCopiarResumoModalAba"
+                title="Copiar resumo executivo completo para WhatsApp ou E-mail">
+                📋 Resumo
+              </button>
+              <button type="button" class="btn-telegram-exec" id="btnCopiarTelegramModal"
+                title="Copiar mensagem formatada para colar direto no Telegram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>Copiar</span>
               </button>
             </div>
-            <div class="resumo-visual-grid" id="resumoVisualCardModal"></div>
           </div>
 
-          <div class="box-checklist-orgao" style="margin-top:12px;">
-            <div class="checklist-cabecalho">
-              <div>
-                <span class="bloco-label">Formato Adaptado para Mensagem</span>
-                <h4 class="box-gestao-titulo">Pronto para enviar no Telegram</h4>
-              </div>
-              <button type="button" class="botao botao-primario" id="btnCopiarTelegramModal"
-                title="Copiar mensagem formatada para colar direto no Telegram">
-                Copiar para Telegram
-              </button>
-            </div>
-            <textarea id="textareaResumoTelegram" class="textarea-convite-parceiro" rows="10"
+          <div class="resumo-textarea-wrapper">
+            <label for="textareaResumoTelegram" class="resumo-previa-label">Prévia editável (ajuste o texto abaixo antes de copiar, se desejar):</label>
+            <textarea id="textareaResumoTelegram" class="textarea-convite-parceiro textarea-telegram-exec" rows="8"
               aria-label="Prévia editável do resumo formatado para Telegram"></textarea>
           </div>
+
+          <div class="fichamento-exec-zebra" id="resumoVisualCardModal"></div>
         </div>
 
         <!-- ABA 5: COMO SUBMETER / COMO SE INSCREVER -->
         <div class="painel-aba" id="painelAbaSubmissao">
-          <div class="box-gestao-interna">
-            <div class="box-gestao-topo">
-              <div>
-                <span class="bloco-label">Guia Prático de Inscrição • Passo a Passo</span>
-                <h4 class="box-gestao-titulo">Como submeter ou se inscrever nesta oportunidade</h4>
-              </div>
-              <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario"
-                id="btnAbrirPortalSubmissao">
-                Ir para Submissão &rarr;
-              </a>
+          <div class="submissao-cabecalho-exec">
+            <div>
+              <span class="bloco-label submissao-plataforma-eyebrow" id="plataformaSubmissaoLabel">ONDE PROTOCOLAR</span>
+              <h4 class="submissao-titulo-exec">Como submeter ou se inscrever nesta oportunidade</h4>
             </div>
-            <div id="conteudoComoSubmeterModal"></div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-link-plataforma-submissao"
+              id="btnAbrirPortalSubmissao">
+              Acessar plataforma &rarr;
+            </a>
           </div>
+          <div id="conteudoComoSubmeterModal"></div>
         </div>
 
       </div>
@@ -944,8 +939,8 @@
       <div class="rodape-modal">
         <div class="rodape-modal-esquerda">
           <button class="botao botao-secundario botao-grande" id="btnCopiarResumo" type="button"
-            title="Copiar resumo executivo rápido para WhatsApp ou E-mail">
-            Copiar Sumário
+            title="Copiar resumo executivo completo para WhatsApp ou E-mail">
+            📋 Resumo
           </button>
           <button class="botao botao-secundario botao-grande" id="btnCopiarTelegramRodape" type="button"
             title="Copiar mensagem formatada para compartilhar no Telegram">
@@ -953,14 +948,14 @@
           </button>
           <button class="botao botao-secundario botao-grande btn-minuta-tecnica" id="btnGerarMinuta" type="button"
             title="Gerar Minuta Técnica de Pré-Projeto (Concept Note 1-Page) estruturada com Pacotes de Trabalho (Work Packages) para iniciar a escrita">
-            Minuta (1-Page)
+            📝 Minuta
           </button>
         </div>
         <div class="rodape-modal-direita">
           <a href="#" target="_blank" rel="noopener noreferrer"
             class="botao botao-secundario botao-grande btn-link-direto-edital" id="btnPortalOrgao"
             title="Abrir o site oficial de editais do órgão financiador">
-            🏛️ Portal do Órgão
+            🏛️ Portal
           </a>
           <a href="#" target="_blank" rel="noopener noreferrer" class="botao botao-primario botao-grande"
             id="btnLinkOficial" title="Abrir diretamente a página ou PDF oficial desta oportunidade">
@@ -1120,7 +1115,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261212_refino_medio_v51"></script>
+  <script src="app.js?v=20261212_gradiente_opacidade_v72"></script>
 </body>
 
 </html>

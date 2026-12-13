@@ -2746,66 +2746,46 @@
       "categoria_fomento": "compras_publicas",
       "score_ponderado": 7.88,
       "origem": "REAL"
-    },
-    "47cb6c5ce5d8535b": {
-      "id_edital": "47cb6c5ce5d8535b",
-      "orgao": "CELESC (PDI ANEEL)",
-      "titulo": "CELESC (PDI ANEEL) — Chamada Pública: Parceiros para Instalação de Eletropostos",
-      "link": "https://ped.celesc.com.br/chamadapublicaparceirosinstalacaoeletropostos2024/",
-      "prazo_submissao": "28/02/2024",
-      "cronograma_etapas": "Edital vigente no portal PDI CELESC (28/02/2024).",
-      "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
-      "contrapartida": "Dispensada para ICTs como executoras (recurso regulatório PDI/PEE ANEEL da concessionária; verificar contrapartida econômica em parcerias).",
-      "publico_elegivel": "ICTs, Universidades (UECE) e empresas de tecnologia parceiras em projetos de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL) ou Eficiência Energética.",
-      "resumo_objetivo": "CELESC (PDI ANEEL) — Chamada Pública: Parceiros para Instalação de Eletropostos. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. ChamadaPublicaParceirosInstalacaoEletropostos2024 – PDI",
-      "nota_aderencia": 9.0,
-      "nota_financeira": 8.6,
-      "nota_complexidade": 4.0,
-      "nota_chance_aprovacao": 8.4,
-      "prioridade": "Baixa",
-      "decisao_recomendada": "NO-GO (Prazo Encerrado)",
-      "ideia_projeto_cais": "Submeter Termo de Referência ao PDI ANEEL com solução CAIS em IA aplicada à medição/perdas, IoT em redes inteligentes, geração fotovoltaica ou cibersegurança.",
-      "parceiros_sugeridos": "CELESC / CEMIG, Empresas de Tecnologia do Ceará, UECE e Núcleo de Sistemas Críticos/IA do CAIS.",
-      "justificativa_cais": "Recursos regulatórios do PDI ANEEL possuem alta aderência a IA, IoT e cibersegurança aplicada ao setor elétrico, com financiamento direto pela concessionária.",
-      "data_descoberta": "12/12/2026",
-      "data_atualizacao": "12/12/2026",
-      "prazo_verificado_fonte": true,
-      "valor_verificado_fonte": false,
-      "categoria_fomento": "editais_pdi",
-      "score_ponderado": 8.32,
-      "origem": "REAL"
-    },
-    "487b832a218049b7": {
-      "id_edital": "487b832a218049b7",
-      "orgao": "CELESC (PDI ANEEL)",
-      "titulo": "CELESC (PDI ANEEL) — ChamadaPublica002-19",
-      "link": "https://ped.celesc.com.br/chamadapublica002-19/",
-      "prazo_submissao": "01/03/2021",
-      "cronograma_etapas": "Edital vigente no portal PDI CELESC (01/03/2021).",
-      "valor_financiado": "Conforme Termo de Referência (PDI ANEEL)",
-      "contrapartida": "Dispensada para ICTs como executoras (recurso regulatório PDI/PEE ANEEL da concessionária; verificar contrapartida econômica em parcerias).",
-      "publico_elegivel": "ICTs, Universidades (UECE) e empresas de tecnologia parceiras em projetos de Pesquisa, Desenvolvimento e Inovação (PDI ANEEL) ou Eficiência Energética.",
-      "resumo_objetivo": "CELESC (PDI ANEEL) — ChamadaPublica002-19. Programa de Pesquisa, Desenvolvimento e Inovação regulado pela ANEEL (PDI CELESC). Temas incluem IA aplicada à medição, IoT, geração fotovoltaica e cibersegurança. ChamadaPublica002-19 – PDI Celesc Pular para o conteúdo principal Chamada Pública 002/2019 Se",
-      "nota_aderencia": 9.0,
-      "nota_financeira": 8.6,
-      "nota_complexidade": 4.0,
-      "nota_chance_aprovacao": 8.4,
-      "prioridade": "Baixa",
-      "decisao_recomendada": "NO-GO (Prazo Encerrado)",
-      "ideia_projeto_cais": "Submeter Termo de Referência ao PDI ANEEL com solução CAIS em IA aplicada à medição/perdas, IoT em redes inteligentes, geração fotovoltaica ou cibersegurança.",
-      "parceiros_sugeridos": "CELESC / CEMIG, Empresas de Tecnologia do Ceará, UECE e Núcleo de Sistemas Críticos/IA do CAIS.",
-      "justificativa_cais": "Recursos regulatórios do PDI ANEEL possuem alta aderência a IA, IoT e cibersegurança aplicada ao setor elétrico, com financiamento direto pela concessionária.",
-      "data_descoberta": "12/12/2026",
-      "data_atualizacao": "12/12/2026",
-      "prazo_verificado_fonte": true,
-      "valor_verificado_fonte": false,
-      "categoria_fomento": "editais_pdi",
-      "score_ponderado": 8.32,
-      "origem": "REAL"
     }
   },
   "gestao_interna": {
     "7439bb168b203f06": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "6fe5bb69b36f6fcf": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "82dbc0f6630d81ca": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "1abf064182b2745f": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "petrobras_icts_anp_01": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "3fb7ba11eacaf438": {
+      "etapa": "triagem",
+      "responsavel": "",
+      "notas": "",
+      "checks": {}
+    },
+    "3f1a28e21bce7f52": {
       "etapa": "triagem",
       "responsavel": "",
       "notas": "",
