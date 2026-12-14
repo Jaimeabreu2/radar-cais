@@ -4183,7 +4183,7 @@ def atualizar_saude_fontes(
                 if not estrutura_ok:
                     anomalia = "MUDANCA_ESTRUTURA_HTML"
                     atual["zeros_consecutivos"] = int(atual.get("zeros_consecutivos", 0)) + 1
-                elif itens_brutos == 0 and status_http == 200 and media_7 > 0:
+                elif itens_brutos == 0 and status_http == 200 and media_7 >= 1.0:
                     atual["zeros_consecutivos"] = int(atual.get("zeros_consecutivos", 0)) + 1
                     if atual["zeros_consecutivos"] >= 2:
                         anomalia = "ZERO_BRUTO_COM_HTTP_200"
@@ -4426,30 +4426,38 @@ def montar_relatorio_html(
         itens_top5 = []
         for idx, ed in enumerate(top5_semanal, 1):
             link_direto = f"{URL_PAINEL_ONLINE}#edital={ed.get('id_edital', '')}"
+            bg_zebra = "#FFFFFF" if idx % 2 == 1 else "#EEF5FC"
+            org_str = str(ed.get("orgao", "")).strip()
+            tit_str = str(ed.get("titulo", "")).strip()
+            titulo_exib = tit_str if tit_str.lower().startswith(org_str.lower()) else f"{org_str} — {tit_str}"
+            borda_sep = "" if idx == len(top5_semanal) else "border-bottom:1px solid #CBD5E1;"
             itens_top5.append(
                 f"""
-                <div style="border:1px solid #BAE6FD; border-left:4px solid #0284C7; border-radius:6px; padding:12px 14px; margin-bottom:10px; background:#F0F9FF;">
-                  <div style="font-size:13.5px; font-weight:bold; color:#0B2545;">
-                    {idx}º Lugar • {html.escape(ed['orgao'])} — {html.escape(ed['titulo'])} (Nota {ed.get('score_ponderado', 0)}/10)
+                <div style="padding:13px 16px; background:{bg_zebra}; {borda_sep}">
+                  <div style="font-size:14px; font-weight:bold; color:#0B2545; line-height:1.35;">
+                    {idx}º Lugar • {html.escape(titulo_exib)}
+                    <span style="display:inline-block; margin-left:6px; background:#0B2545; color:#FFFFFF; font-size:11.5px; padding:2px 8px; border-radius:999px;">Nota {ed.get('score_ponderado', 0)}/10</span>
                   </div>
-                  <div style="font-size:12.5px; color:#334155; margin-top:4px;">
+                  <div style="font-size:12.5px; color:#334155; margin-top:5px;">
                     <strong>Recurso:</strong> {html.escape(str(ed.get('valor_financiado', 'Consultar')))} &nbsp;|&nbsp;
                     <strong>Prazo:</strong> {html.escape(str(ed.get('prazo_submissao', 'Consultar')))}
                   </div>
-                  <div style="font-size:12.5px; color:#1E293B; margin-top:4px;">
+                  <div style="font-size:12.5px; color:#1E293B; margin-top:4px; line-height:1.45;">
                     <strong>Proposta CAIS:</strong> {html.escape(str(ed.get('ideia_projeto_cais', '')))}
                   </div>
-                  <div style="margin-top:6px; font-size:12px;">
-                    <a href="{html.escape(link_direto)}" style="color:#0284C7; font-weight:bold; text-decoration:none;">Abrir direto no Radar CAIS &rarr;</a>
+                  <div style="margin-top:7px; font-size:12px;">
+                    <a href="{html.escape(link_direto)}" style="color:#0284C7; font-weight:bold; text-decoration:none;">Abrir no Radar CAIS &rarr;</a>
                     &nbsp;&nbsp;|&nbsp;&nbsp;
-                    <a href="{html.escape(str(ed.get('link', '')))}" style="color:#475569; text-decoration:none;">Página Oficial do Órgão</a>
+                    <a href="{html.escape(str(ed.get('link', '')))}" style="color:#475569; text-decoration:none;">Página Oficial</a>
                   </div>
                 </div>
                 """
             )
         bloco_top5_html = (
-            "<h3 style='color:#0B2545; margin:18px 0 10px 0; font-size:16px;'>🏆 Mapa Top 5 da Semana — Maiores Aderências CAIS</h3>"
+            "<h3 style='color:#0B2545; margin:20px 0 10px 0; font-size:16px;'>🏆 Mapa Top 5 da Semana — Maiores Aderências CAIS</h3>"
+            "<div style='border:1px solid #CBD5E1; border-left:4px solid #0B2545; border-radius:8px; overflow:hidden;'>"
             + "\n".join(itens_top5)
+            + "</div>"
         )
 
     bloco_retif_html = ""
@@ -4486,30 +4494,35 @@ def montar_relatorio_html(
         is_go = "GO" in str(ed.get("decisao_recomendada", "")).upper() and "NO-GO" not in str(ed.get("decisao_recomendada", "")).upper()
         cor_badge = "#047857" if is_go else "#B45309"
         cor_bg_badge = "#ECFDF5" if is_go else "#FFFBEB"
+        bg_card_zebra = "#FFFFFF" if idx % 2 == 1 else "#F4F8FC"
 
         cards_html.append(
             f"""
-            <div style="border:1px solid #E2E8F0; border-left:5px solid {cor_badge}; border-radius:8px; padding:18px; margin-bottom:16px; background:#FFFFFF;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="background:{cor_bg_badge}; color:{cor_badge}; border:1px solid {cor_badge}; padding:3px 10px; border-radius:4px; font-size:12px; font-weight:bold;">
-                  {html.escape(ed['orgao'])} • Score {ed['score_ponderado']}/10
-                </span>
-                <span style="font-size:12px; color:#475569; font-weight:bold;">
-                  {html.escape(ed['decisao_recomendada'])}
-                </span>
-              </div>
-              <h3 style="margin:8px 0; color:#0B2545; font-size:16px;">
+            <div style="border:1px solid #CBD5E1; border-left:5px solid {cor_badge}; border-radius:8px; padding:16px 18px; margin-bottom:14px; background:{bg_card_zebra};">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:8px;">
+                <tr>
+                  <td align="left" style="vertical-align:middle;">
+                    <span style="display:inline-block; background:{cor_bg_badge}; color:{cor_badge}; border:1px solid {cor_badge}; padding:3px 10px; border-radius:4px; font-size:12px; font-weight:bold;">
+                      {html.escape(ed['orgao'])} • Score {ed['score_ponderado']}/10
+                    </span>
+                  </td>
+                  <td align="right" style="vertical-align:middle; font-size:12px; color:#334155; font-weight:bold;">
+                    {html.escape(ed['decisao_recomendada'])}
+                  </td>
+                </tr>
+              </table>
+              <h3 style="margin:6px 0 8px 0; color:#0B2545; font-size:15.5px; line-height:1.35;">
                 {idx}. <a href="{html.escape(ed['link'])}" style="color:#0284C7; text-decoration:none;">{html.escape(ed['titulo'])}</a>
               </h3>
-              <p style="margin:4px 0 8px 0; font-size:13px; color:#475569;">
+              <p style="margin:4px 0 8px 0; font-size:13px; color:#334155; line-height:1.45;">
                 <strong>Prazo:</strong> {html.escape(ed['prazo_submissao'])} &nbsp;|&nbsp;
                 <strong>Valor:</strong> {html.escape(ed['valor_financiado'])} &nbsp;|&nbsp;
                 <strong>Contrapartida:</strong> {html.escape(ed['contrapartida'])}
               </p>
-              <p style="margin:8px 0; font-size:13.5px; color:#1E293B; line-height:1.45;">
+              <p style="margin:8px 0; font-size:13.5px; color:#0F172A; line-height:1.5;">
                 {html.escape(ed['resumo_objetivo'])}
               </p>
-              <div style="background:#F0F9FF; border:1px solid #BAE6FD; padding:12px; border-radius:6px; font-size:13px; color:#0369A1; margin-top:10px;">
+              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-left:3px solid #0284C7; padding:10px 12px; border-radius:6px; font-size:12.5px; color:#1E293B; margin-top:10px; line-height:1.45;">
                 <div><strong>💡 Ideia de Projeto (CAIS):</strong> {html.escape(ed['ideia_projeto_cais'])}</div>
                 <div style="margin-top:4px;"><strong>🤝 Parceiros Sugeridos:</strong> {html.escape(ed['parceiros_sugeridos'])}</div>
               </div>
@@ -4545,8 +4558,8 @@ def montar_relatorio_html(
         {bloco_status_diario_html}
         {bloco_retif_html}
         {bloco_top5_html}
-        {bloco_saude_html}
         {corpo_cards}
+        {bloco_saude_html}
         <div style="font-size:12px; color:#64748B; border-top:1px solid #E2E8F0; padding-top:14px; margin-top:24px;">
           Relatório gerado pelo Radar CAIS. A planilha completa de acompanhamento está em anexo (<code>pipeline_oportunidades_cais.csv</code>).
         </div>
