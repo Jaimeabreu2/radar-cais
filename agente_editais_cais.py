@@ -2011,7 +2011,15 @@ def _extrair_embrapii_chamadas(
             el.decompose()
         h1 = soup.find("h1")
         titulo = re.sub(r"\s+", " ", h1.get_text(" ", strip=True)).strip() if h1 else ""
-        if not titulo or "resultado final" in titulo.lower() or "encerrad" in titulo.lower():
+        t_low_chk = titulo.lower()
+        if (
+            not titulo
+            or "resultado final" in t_low_chk
+            or "encerrad" in t_low_chk
+            or "chamada interna" in t_low_chk
+            or "região norte" in t_low_chk
+            or "regiao norte" in t_low_chk
+        ):
             continue
 
         paragrafos = [
