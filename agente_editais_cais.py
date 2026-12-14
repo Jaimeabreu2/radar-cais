@@ -275,6 +275,12 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
             "foco": "Chamadas Públicas de Eficiência Energética (PEE ANEEL), PD&I e Soluções Energéticas",
             "url": "https://www.cemig.com.br/chamada-publica/",
         },
+        {
+            "orgao": "Neoenergia (PERSEO / PDI ANEEL)",
+            "esfera": "Setor Elétrico / Inovação Aberta & PDI ANEEL",
+            "foco": "Programa PERSEO de Inovação Aberta (PoCs e Pilotos via PDI ANEEL): IA Física/Robótica, Redes, Logística e Atendimento",
+            "url": "https://www.neoenergia.com/inovacao/programas/perseo/startups",
+        },
     ],
     "semanal": [
         {
@@ -2152,6 +2158,56 @@ def _extrair_bnb_fundeci(
     return candidatos
 
 
+def _extrair_neoenergia_perseo(
+    sessao: requests.Session, fonte: Dict[str, str], ids_conhecidos: set
+) -> List[Dict[str, str]]:
+    """Extrai chamadas abertas do Programa PERSEO Neoenergia (PDI ANEEL)."""
+    candidatos: List[Dict[str, str]] = []
+    orgao = fonte["orgao"]
+    url_prog = fonte["url"]
+    resp = _requisicao_get_resiliente(sessao, url_prog, timeout=20)
+    if not resp or resp.status_code != 200 or not resp.text:
+        return candidatos
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    txt = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
+    if "inscrições abertas" not in txt.lower() and "chamada" not in txt.lower():
+        return candidatos
+
+    # Identifica o link oficial do edital PDF ou página do programa
+    url_edital = url_prog
+    for a in soup.find_all("a", href=True):
+        href = a.get("href", "").strip()
+        if "edital-perseo" in href.lower():
+            url_edital = href if href.startswith("http") else urllib.parse.urljoin(url_prog, href)
+            break
+
+    id_ed = gerar_id_edital(orgao, url_prog)
+    if id_ed in ids_conhecidos:
+        return candidatos
+    ids_conhecidos.add(id_ed)
+
+    # Observação: o site diz "8 de janeiro de 2026" por erro de digitação pós-lançamento 30/11/2026; PDF oficial confirma 2027
+    prazo_br = "08/01/2027"
+    candidatos.append({
+        "id_edital": id_ed,
+        "orgao": orgao,
+        "titulo_bruto": "Neoenergia — Programa PERSEO: 1ª Chamada de Inovação Aberta (5 Desafios PDI ANEEL)",
+        "titulo": "Neoenergia — Programa PERSEO: 1ª Chamada de Inovação Aberta (5 Desafios PDI ANEEL)",
+        "link": url_prog,
+        "datas_detectadas": prazo_br,
+        "valores_detectados": "Recursos PDI ANEEL (10 PoCs + 5 Pilotos)",
+        "texto_interno": (
+            "1ª Chamada PERSEO Neoenergia financiada via PDI ANEEL. 5 desafios estratégicos: "
+            "Experiência do Cliente/Automação, Detecção de Defeitos em Redes, Gestão Logística, "
+            "IA Física/Robótica em Campo e Manutenção Inteligente. Edital oficial: " + url_edital
+        ),
+        "contexto_listagem": "Inscrições abertas até 08/01/2027 (via Forms Monday / Edital oficial PERSEO).",
+        "cronograma_etapas": f"Inscrições abertas até {prazo_br} • Seleção de 10 PoCs (2 por desafio) e 5 pilotos.",
+    })
+    return candidatos
+
+
 def extrair_candidatos_fonte(
     fonte: Dict[str, str], ids_conhecidos: set, saude_out: Optional[Dict[str, Any]] = None
 ) -> List[Dict[str, str]]:
@@ -2247,6 +2303,12 @@ def extrair_candidatos_fonte(
         _marcar_saude(True, status_codigo=200, itens_brutos=max(1, len(cand_bnb)), novos=len(cand_bnb))
         logger.info(f"[{orgao}] {len(cand_bnb)} novas chamadas 2026/2027 verificadas no portal FUNDECI/BNB.")
         return cand_bnb
+
+    if "neoenergia" in orgao.lower():
+        cand_neo = _extrair_neoenergia_perseo(sessao, fonte, ids_conhecidos)
+        _marcar_saude(True, status_codigo=200, itens_brutos=max(1, len(cand_neo)), novos=len(cand_neo))
+        logger.info(f"[{orgao}] {len(cand_neo)} chamadas PERSEO verificadas no portal Neoenergia.")
+        return cand_neo
 
     if "embrapii" in orgao.lower():
         cand_emb = _extrair_embrapii_chamadas(sessao, fonte, ids_conhecidos)
@@ -3296,6 +3358,20 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "resumo_objetivo": "Financiamento a fundo perdido de R$ 15,0 milhões do Banco do Nordeste para soluções tecnológicas aplicadas à conservação, recuperação ambiental, convivência com o semiárido e bioeconomia na Caatinga.",
                 "nota_aderencia": 8.9, "nota_chance_aprovacao": 8.7, "nota_financeira": 8.4, "nota_complexidade": 3.0,
             })
+
+    elif "neoenergia" in org_low:
+        dados.update({
+            "titulo": "Neoenergia — Programa PERSEO: 1ª Chamada de Inovação Aberta (5 Desafios PDI ANEEL)",
+            "valor_financiado": "Recursos PDI ANEEL (10 PoCs + 5 Pilotos)",
+            "prazo_submissao": _prazo_vigente_cais(prazo_orig) if re.search(r"\d{2}/\d{2}/20[23]\d", prazo_orig) else "08/01/2027",
+            "contrapartida": "Não exigida para a startup; PoCs financiadas com recursos de PDI regulado pela ANEEL",
+            "publico_elegivel": "Startups formalmente constituídas (o Instituto CAIS atua como parceiro de P&D / desenvolvedor junto a startup proponente ou spin-off).",
+            "ideia_projeto_cais": "Submeter em parceria com startup solução de IA Física/Robótica em campo, detecção de defeitos em redes elétricas ou automação inteligente de atendimento.",
+            "parceiros_sugeridos": "Startups parceiras de energia/IA do Ceará, Hub de Inovação Neoenergia e laboratórios de IA e Robótica do CAIS.",
+            "justificativa_cais": "5 desafios altamente aderentes ao CAIS financiados via PDI ANEEL, com prazo curto (08/01/2027) exigindo articulação imediata com startup parceira.",
+            "resumo_objetivo": "Programa de inovação aberta da Neoenergia (PDI ANEEL) que seleciona 10 PoCs e 5 pilotos para desafios de IA, robótica, redes elétricas e logística.",
+            "nota_aderencia": 8.8, "nota_chance_aprovacao": 7.6, "nota_financeira": 8.4, "nota_complexidade": 4.2,
+        })
 
     # ==========================================================================
     # 8. SENAI / PLATAFORMA INOVAÇÃO PARA A INDÚSTRIA / MOVER

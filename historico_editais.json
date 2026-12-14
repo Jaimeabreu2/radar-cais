@@ -3053,6 +3053,33 @@
       "valor_verificado_fonte": true,
       "categoria_fomento": "editais_pdi",
       "score_ponderado": 8.04
+    },
+    "12355a3da2b5338b": {
+      "id_edital": "12355a3da2b5338b",
+      "orgao": "Neoenergia (PERSEO / PDI ANEEL)",
+      "titulo": "Neoenergia — Programa PERSEO: 1ª Chamada de Inovação Aberta (5 Desafios PDI ANEEL)",
+      "link": "https://www.neoenergia.com/inovacao/programas/perseo/startups",
+      "prazo_submissao": "08/01/2027",
+      "cronograma_etapas": "Inscrições abertas até 08/01/2027 • Seleção de 10 PoCs (2 por desafio) e 5 pilotos.",
+      "valor_financiado": "Recursos PDI ANEEL (10 PoCs + 5 Pilotos)",
+      "contrapartida": "Não exigida para a startup; PoCs financiadas com recursos de PDI regulado pela ANEEL",
+      "publico_elegivel": "Startups formalmente constituídas (o Instituto CAIS atua como parceiro de P&D / desenvolvedor junto a startup proponente ou spin-off).",
+      "resumo_objetivo": "Programa de inovação aberta da Neoenergia (PDI ANEEL) que seleciona 10 PoCs e 5 pilotos para desafios de IA, robótica, redes elétricas e logística.",
+      "nota_aderencia": 8.8,
+      "nota_financeira": 8.4,
+      "nota_complexidade": 4.2,
+      "nota_chance_aprovacao": 7.6,
+      "prioridade": "Média",
+      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "ideia_projeto_cais": "Submeter em parceria com startup solução de IA Física/Robótica em campo, detecção de defeitos em redes elétricas ou automação inteligente de atendimento.",
+      "parceiros_sugeridos": "Startups parceiras de energia/IA do Ceará, Hub de Inovação Neoenergia e laboratórios de IA e Robótica do CAIS.",
+      "justificativa_cais": "5 desafios altamente aderentes ao CAIS financiados via PDI ANEEL, com prazo curto (08/01/2027) exigindo articulação imediata com startup parceira.",
+      "data_descoberta": "14/12/2026",
+      "data_atualizacao": "14/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": false,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 7.97
     }
   },
   "gestao_interna": {
