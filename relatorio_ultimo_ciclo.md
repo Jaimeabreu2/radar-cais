@@ -1,15 +1,48 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (13/12/2026)
-**Ciclos executados:** Diaria | **Novos editais:** 1 | **Retificações:** 0 | **Alertas (<= 7 dias):** 3
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (14/12/2026)
+**Ciclos executados:** Diaria, Semanal | **Novos editais:** 8 | **Retificações:** 0 | **Alertas (<= 7 dias):** 3
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (138 ms)
-- **Base JSON Pública:** OK (94 editais publicados | 45 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (117 ms)
+- **Base JSON Pública:** OK (94 editais publicados | 48 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
+
+## 🏆 Mapa Top 5 da Semana — Maiores Aderências CAIS
+
+1. **ANP — ANP — Credenciamento Permanente de Instituições de Pesquisa (Cláusula de PD&I Petróleo, Gás e Energia)** (Nota **8.99/10**)
+   - Recurso: Acesso à Verba Obrigatória Cláusula PD&I O&G (> R$ 3,5 bilhões/ano) | Prazo: Fluxo Contínuo
+   - Ideia CAIS: Credenciar formalmente os laboratórios de IA, Sistemas Embarcados, Nuvem e Transição Energética do CAIS/UECE perante a ANP (Resolução nº 918/2023) para receber contratações diretas de PD&I de petroleiras sem licitação.
+   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=3fb7ba11eacaf438) | [Página Oficial](https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/pesquisa-desenvolvimento-inovacao/credenciamento-de-instituicoes)
+2. **FUNCAP — FUNCAP — Edital nº 01/2026: Programa de Bolsas de Formação Acadêmica (Mestrado e Doutorado)** (Nota **8.95/10**)
+   - Recurso: Cotas Anuais PPG • Bolsas Mestrado (R$ 2.100/mês) e Doutorado (R$ 3.100/mês) | Prazo: Fluxo Contínuo
+   - Ideia CAIS: Alocar mestrandos e doutorandos bolsistas da FUNCAP em dissertações e teses aplicadas aos desafios de IA, Visão Computacional, Redes e Sistemas Embarcados do Instituto CAIS.
+   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=1abf064182b2745f) | [Página Oficial](https://montenegro.funcap.ce.gov.br/sugba/edital/772.pdf)
+3. **EMBRAPII — EMBRAPII — Financiamento em Fluxo Contínuo para Projetos de PD&I Industrial (Modelo ICT-Empresa)** (Nota **8.93/10**)
+   - Recurso: Cooperação EMBRAPII Não Reembolsável (consultar unidade/edital) | Prazo: Fluxo Contínuo
+   - Ideia CAIS: Co-desenvolver com indústrias parceiras soluções de IoT Industrial (IIoT), visão computacional para inspeção em linha de montagem e agentes de IA para automação fabril.
+   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=0626104f6cf85cb2) | [Página Oficial](https://embrapii.org.br/chamadas-publicas/)
+4. **ETICE — ETICE — Pré-Qualificação Permanente: Soluções e Serviços em Nuvem Pública** (Nota **8.9/10**)
+   - Recurso: Credenciamento / Demanda Estadual (ver termo oficial) | Prazo: Fluxo Contínuo
+   - Ideia CAIS: Arquitetar e operar esteira FinOps, migração de sistemas legados para microsserviços e agentes de IA Generativa em nuvem soberana para secretarias do Governo do Ceará.
+   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=b5fc23464b19ccbd) | [Página Oficial](https://www.ce.gov.br/etice/chamadas-de-oportunidades-de-servicos-de-nuvem-publica-2025/)
+5. **Petrobras — Petrobras — Conexões para Inovação: Parcerias Tecnológicas e Cooperações com ICTs (Cláusula de PD&I ANP)** (Nota **8.88/10**)
+   - Recurso: Recursos da Cláusula de PD&I da ANP (Projetos Cooperativos ICT-Petrobras) | Prazo: Fluxo Contínuo
+   - Ideia CAIS: Apresentar carteira de projetos de P&D cooperativo com o CENPES em Inteligência Artificial aplicada, Computação de Alto Desempenho, Sensores Embarcados, Hidrogênio de Baixo Carbono e Descarbonização.
+   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=petrobras_icts_anp_01) | [Página Oficial](https://conexoes-inovacao.petrobras.com.br/s/?language=pt_BR)
+
+## 🩺 Alerta de Saúde & Degradação Silenciosa dos Scrapers
+- **PNCP — Compras Públicas** (https://pncp.gov.br/api/search/) — `ZERO_BRUTO_COM_HTTP_200`: ZERO_BRUTO_COM_HTTP_200: 0 itens hoje (média 7 ciclos: 0.5, HTTP 200, 2277 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
 
 | Órgão | Oportunidade | Prazo | Valor | Score Final | Decisão Recomendada |
 | :--- | :--- | :--- | :--- | :---: | :--- |
+| **Banco do Nordeste / FUNDECI** | [Banco do Nordeste (BNB) — Edital Fundo Sustentabilidade 01/2025: ...](https://www.bnb.gov.br/web/guest/fundeci/editais/-/asset_publisher/L4rFxMc5NhCW/content/edital-fundeci-01-2026-bioeconomia-e-recursos-naturais/45887?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId=10820407&_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_redirect=https%3A%2F%2Fwww.bnb.gov.br%2Fweb%2Fguest%2Ffundeci%2Feditais%3Fp_p_id%3Dcom_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW%26p_p_lifecycle%3D0%26p_p_state%3Dnormal%26p_p_mode%3Dview%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_cur%3D0%26p_r_p_resetCur%3Dfalse%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId%3D10820407) | 04/07/2025 | R$ 15,0 milhões (Dotação Global BNB) | **8.47/10** | NO-GO (Prazo Encerrado) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Smart Factory (SENAI) Desenvolvimento e aplicação de tecnologias ...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory/) | Fluxo Contínuo | R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI) | **8.45/10** | GO (Submeter Proposta) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Smart Factory- FINEP (SENAI) Desenvolvimento de soluções da Indús...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory-finep-senai/) | Fluxo Contínuo | R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI) | **8.45/10** | GO (Submeter Proposta) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Smart Factory- BNDES (SENAI) Desenvolvimento de soluções da Indús...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory-bndes-senai/) | Fluxo Contínuo | R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI) | **8.45/10** | GO (Submeter Proposta) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Saúde Conectada (SESI) Apoiar e financiar o desenvolvimento de so...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/saude-conectada-sesi/) | 27/07/2026 | R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto | **8.43/10** | NO-GO (Prazo Encerrado) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Ecossistemas de Inovação em Saúde – Hubs Regionais (SESI) Fortale...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/ecossistemas-de-inovacao-em-saude-hubs-regionais-s/) | 27/07/2026 | R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto | **8.43/10** | NO-GO (Prazo Encerrado) |
+| **SENAI / Plataforma Inovação para a Indústria** | [Estudos e Pesquisas em Saúde e Segurança na Indústria (SESI) Impu...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/estudos-e-pesquisas-em-saude-e-seguranca-na-indust/) | 27/07/2026 | R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto | **8.43/10** | NO-GO (Prazo Encerrado) |
 | **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
@@ -29,7 +62,84 @@
 - **Score Ponderado:** 7.88/10 | **Decisão:** AVALIAR COM PARCEIRO
 
 ## 🎯 Análise Detalhada (Framework CAIS de 5 Etapas)
-### 1. [CNPq] CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científicos, Tecnológicos e de Inovação (ARC)
+### 1. [Banco do Nordeste / FUNDECI] Banco do Nordeste (BNB) — Edital Fundo Sustentabilidade 01/2025: Tecnologias para o Bioma Caatinga
+- **Link Oficial:** https://www.bnb.gov.br/web/guest/fundeci/editais/-/asset_publisher/L4rFxMc5NhCW/content/edital-fundeci-01-2026-bioeconomia-e-recursos-naturais/45887?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId=10820407&_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_redirect=https%3A%2F%2Fwww.bnb.gov.br%2Fweb%2Fguest%2Ffundeci%2Feditais%3Fp_p_id%3Dcom_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW%26p_p_lifecycle%3D0%26p_p_state%3Dnormal%26p_p_mode%3Dview%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_cur%3D0%26p_r_p_resetCur%3Dfalse%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId%3D10820407
+- **Prazo de Submissão:** 04/07/2025 | **Valor Financiado:** R$ 15,0 milhões (Dotação Global BNB)
+- **Contrapartida:** Econômica não financeira (equipe técnica e laboratórios da ICT) | **Público Elegível:** ICTs públicas ou privadas sem fins lucrativos e universidades sediadas na área de atuação do BNB/Semiárido (CAIS e UECE podem submeter diretamente como proponentes).
+- **Matriz de Scoring:** Score Final **8.47/10** (Aderência: 8.9/10 | Chance: 8.7/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
+- **Decisão:** **NO-GO (Prazo Encerrado)**
+- **Resumo Executivo:** Financiamento a fundo perdido de R$ 15,0 milhões do Banco do Nordeste para soluções tecnológicas aplicadas à conservação, recuperação ambiental, convivência com o semiárido e bioeconomia na Caatinga.
+- **Ideia de Projeto (CAIS):** Implantar rede de sensores ambientais IoT de longo alcance (LoRaWAN) combinada com IA sobre imagens de satélite para monitoramento hídrico, prevenção de incêndios e quantificação de carbono na Caatinga.
+- **Parceiros Estratégicos:** FUNCEME, IBAMA/ICMBio, Associações Rurais do Sertão Central e Laboratórios de Geoprocessamento e IA da UECE.
+- **Justificativa Estratégica:** Forte vocação regional no Ceará/Nordeste (R$ 15 milhões) e financiamento não reembolsável direto para ICTs sem fins lucrativos como o CAIS.
+
+### 2. [SENAI / Plataforma Inovação para a Indústria] Smart Factory (SENAI) Desenvolvimento e aplicação de tecnologias 4.0
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory/
+- **Prazo de Submissão:** Fluxo Contínuo | **Valor Financiado:** R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI)
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.45/10** (Aderência: 9.1/10 | Chance: 8.3/10 | Financeiro: 8.8/10 | Viabilidade: 6.5/10)
+- **Decisão:** **GO (Submeter Proposta)**
+- **Resumo Executivo:** Categoria Aliança Industrial da Plataforma Inovação para a Indústria (SENAI) para P&D cooperativo de médio e grande porte entre consórcios de empresas e ICTs parceiras.
+- **Ideia de Projeto (CAIS):** Estruturar projeto cooperativo de Visão Computacional, Sistemas Embarcados e IA Generativa Industrial conectando empresas do setor produtivo, SENAI-CE e laboratórios do CAIS/UECE.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 3. [SENAI / Plataforma Inovação para a Indústria] Smart Factory- FINEP (SENAI) Desenvolvimento de soluções da Indústria 4.0 voltadas à produtividade e o aumento da eficiência dos processos produtivos de MPMES
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory-finep-senai/
+- **Prazo de Submissão:** Fluxo Contínuo | **Valor Financiado:** R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI)
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.45/10** (Aderência: 9.1/10 | Chance: 8.3/10 | Financeiro: 8.8/10 | Viabilidade: 6.5/10)
+- **Decisão:** **GO (Submeter Proposta)**
+- **Resumo Executivo:** Categoria Aliança Industrial da Plataforma Inovação para a Indústria (SENAI) para P&D cooperativo de médio e grande porte entre consórcios de empresas e ICTs parceiras.
+- **Ideia de Projeto (CAIS):** Estruturar projeto cooperativo de Visão Computacional, Sistemas Embarcados e IA Generativa Industrial conectando empresas do setor produtivo, SENAI-CE e laboratórios do CAIS/UECE.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 4. [SENAI / Plataforma Inovação para a Indústria] Smart Factory- BNDES (SENAI) Desenvolvimento de soluções da Indústria 4.0 voltadas à produtividade e o aumento da eficiência dos processos produtivos de MPMES
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory-bndes-senai/
+- **Prazo de Submissão:** Fluxo Contínuo | **Valor Financiado:** R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI)
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.45/10** (Aderência: 9.1/10 | Chance: 8.3/10 | Financeiro: 8.8/10 | Viabilidade: 6.5/10)
+- **Decisão:** **GO (Submeter Proposta)**
+- **Resumo Executivo:** Categoria Aliança Industrial da Plataforma Inovação para a Indústria (SENAI) para P&D cooperativo de médio e grande porte entre consórcios de empresas e ICTs parceiras.
+- **Ideia de Projeto (CAIS):** Estruturar projeto cooperativo de Visão Computacional, Sistemas Embarcados e IA Generativa Industrial conectando empresas do setor produtivo, SENAI-CE e laboratórios do CAIS/UECE.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 5. [SENAI / Plataforma Inovação para a Indústria] Saúde Conectada (SESI) Apoiar e financiar o desenvolvimento de soluções inovadoras para operacionalização das linhas de cuidados coordenadas.
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/saude-conectada-sesi/
+- **Prazo de Submissão:** 27/07/2026 | **Valor Financiado:** R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.43/10** (Aderência: 9.0/10 | Chance: 8.4/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
+- **Decisão:** **NO-GO (Prazo Encerrado)**
+- **Resumo Executivo:** Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.
+- **Ideia de Projeto (CAIS):** Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 6. [SENAI / Plataforma Inovação para a Indústria] Ecossistemas de Inovação em Saúde – Hubs Regionais (SESI) Fortalecer o posicionamento do SESI em ecossistemas inovadores por meio de Hubs Regionais de Inovação em Saúde
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/ecossistemas-de-inovacao-em-saude-hubs-regionais-s/
+- **Prazo de Submissão:** 27/07/2026 | **Valor Financiado:** R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.43/10** (Aderência: 9.0/10 | Chance: 8.4/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
+- **Decisão:** **NO-GO (Prazo Encerrado)**
+- **Resumo Executivo:** Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.
+- **Ideia de Projeto (CAIS):** Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 7. [SENAI / Plataforma Inovação para a Indústria] Estudos e Pesquisas em Saúde e Segurança na Indústria (SESI) Impulsionar e financiar o desenvolvimento de estudos e pesquisas em Saúde Ocupacional Conectada
+- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/estudos-e-pesquisas-em-saude-e-seguranca-na-indust/
+- **Prazo de Submissão:** 27/07/2026 | **Valor Financiado:** R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto
+- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
+- **Matriz de Scoring:** Score Final **8.43/10** (Aderência: 9.0/10 | Chance: 8.4/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
+- **Decisão:** **NO-GO (Prazo Encerrado)**
+- **Resumo Executivo:** Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.
+- **Ideia de Projeto (CAIS):** Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.
+- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
+- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
+
+### 8. [CNPq] CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científicos, Tecnológicos e de Inovação (ARC)
 - **Link Oficial:** https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026
 - **Prazo de Submissão:** 01/02/2027 | **Valor Financiado:** Custeio Não Reembolsável para Eventos (ver PDF do edital)
 - **Contrapartida:** Não exigida | **Público Elegível:** Pesquisadores doutores vinculados a ICTs sem fins lucrativos (CAIS/UECE) ou associações científicas que atuem como coordenadores do evento.
