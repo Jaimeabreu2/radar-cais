@@ -225,7 +225,7 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
             "orgao": "EMBRAPII",
             "esfera": "Nacional / Industrial",
             "foco": "Modelos de cooperação tecnológica empresa-ICT e novos credenciamentos",
-            "url": "https://embrapii.org.br/chamadas-publicas/",
+            "url": "https://embrapii.org.br/transparencia/#chamadas",
         },
         {
             "orgao": "CAPES",
@@ -869,7 +869,7 @@ def obter_mock_realista_cais() -> Dict[str, Any]:
                 "id_edital": "embrapii_coop_05",
                 "orgao": "EMBRAPII",
                 "titulo": "Chamada de Projetos de Inovação Industrial em Sistemas Embarcados e IoT",
-                "link": "https://embrapii.org.br/chamadas-publicas/",
+                "link": "https://embrapii.org.br/transparencia/#chamadas",
                 "prazo_submissao": "Fluxo Contínuo 2026",
                 "valor_financiado": "Até 1/3 não reembolsável do custo do projeto",
                 "contrapartida": "1/3 empresa contratante e 1/3 ICT executora",
