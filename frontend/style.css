@@ -8080,3 +8080,100 @@ body {
 .rodape-didatico strong {
   color: #f8fafc;
 }
+
+/* ==============================================================================
+   RESPONSIVIDADE MOBILE REFINADA PARA O MODAL ABERTO (<= 768px)
+   Libera espaço real de leitura no celular sem alterar o layout desktop.
+   ============================================================================== */
+@media (max-width: 768px) {
+  .fundo-modal {
+    padding: 6px;
+  }
+
+  .painel-modal {
+    max-height: 96dvh;
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .topo-modal {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .topo-modal-acoes {
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+  }
+
+  .tags-modal {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .titulo-modal {
+    font-size: 14.5px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta-modal {
+    font-size: 10px;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .abas-navegacao-modal {
+    padding: 4px 10px 0 10px;
+  }
+
+  .aba-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .corpo-modal {
+    padding: 12px;
+  }
+
+  .faixa-sintese-decisao,
+  .submissao-cabecalho-exec,
+  .resumo-cabecalho-exec {
+    padding: 12px;
+  }
+
+  .balao-elegibilidade,
+  .balao-ideia,
+  .balao-parceiros {
+    padding: 12px !important;
+  }
+
+  .rodape-modal {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  .rodape-modal-esquerda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .rodape-modal-direita {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 6px;
+  }
+
+  .rodape-modal .botao {
+    padding: 7px 9px;
+    font-size: 11.5px;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+}
