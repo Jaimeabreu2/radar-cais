@@ -45,7 +45,7 @@ jobs:
           SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+          EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
         run: |
           CICLO="${{ github.event.inputs.ciclo || 'auto' }}"
           python agente_editais_cais.py --ciclo "$CICLO"
@@ -81,7 +81,7 @@ jobs:
           SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+          EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python agente_editais_cais.py --alerta-falha
