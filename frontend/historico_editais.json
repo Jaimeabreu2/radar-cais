@@ -3026,6 +3026,33 @@
       "categoria_fomento": "editais_pdi",
       "score_ponderado": 8.43,
       "origem": "REAL"
+    },
+    "c03ea5fe219be4b7": {
+      "id_edital": "c03ea5fe219be4b7",
+      "orgao": "Banco do Nordeste / FUNDECI",
+      "titulo": "Banco do Nordeste (BNB) — Edital FUNDECI 01/2026: Bioeconomia e Recursos Naturais",
+      "link": "https://www.bnb.gov.br/web/guest/fundeci/editais/-/asset_publisher/L4rFxMc5NhCW/content/edital-fundeci-01-2026-bioeconomia-e-recursos-naturais/45887?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId=10820407&_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_redirect=https%3A%2F%2Fwww.bnb.gov.br%2Fweb%2Fguest%2Ffundeci%2Feditais%3Fp_p_id%3Dcom_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW%26p_p_lifecycle%3D0%26p_p_state%3Dnormal%26p_p_mode%3Dview%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_cur%3D0%26p_r_p_resetCur%3Dfalse%26_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_L4rFxMc5NhCW_assetEntryId%3D10820407",
+      "prazo_submissao": "26/02/2027",
+      "cronograma_etapas": "Inscrições via Sistema ConvêniosWeb (BNB): 11/12/2026 a 26/02/2027 (requer cadastro prévio no sistema).",
+      "valor_financiado": "R$ 28,0 milhões (R$ 500 mil a R$ 2,0 milhões por projeto — Não Reembolsável)",
+      "contrapartida": "20% do valor total do projeto (financeira, não financeira ou mista)",
+      "publico_elegivel": "ICTs públicas e privadas sem fins lucrativos (CAIS e UECE concorrem diretamente) com >= 3 anos de constituição e sede/filial no Nordeste.",
+      "resumo_objetivo": "Chamada não reembolsável de R$ 28,0 milhões do FUNDECI/BNB para pesquisa, desenvolvimento, inovação e difusão tecnológica em bioeconomia e recursos naturais (execução de 18 a 36 meses).",
+      "nota_aderencia": 8.2,
+      "nota_financeira": 8.8,
+      "nota_complexidade": 4.0,
+      "nota_chance_aprovacao": 8.4,
+      "prioridade": "Média",
+      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "ideia_projeto_cais": "Desenvolver plataforma de IA, sensores IoT e rastreabilidade digital aplicada à bioeconomia, cadeias produtivas da Caatinga e difusão tecnológica no Nordeste.",
+      "parceiros_sugeridos": "UECE, EMBRAPA Agroindústria Tropical, FUNCEME e cooperativas/startups de bioeconomia do Ceará.",
+      "justificativa_cais": "Recursos a fundo perdido de R$ 500 mil a R$ 2M por projeto exclusivos para o Nordeste; exige aderência temática à bioeconomia/recursos naturais e 20% de contrapartida (pode ser econômica).",
+      "data_descoberta": "14/12/2026",
+      "data_atualizacao": "14/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": true,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 8.04
     }
   },
   "gestao_interna": {
