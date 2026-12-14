@@ -869,7 +869,7 @@ def obter_mock_realista_cais() -> Dict[str, Any]:
                 "id_edital": "embrapii_coop_05",
                 "orgao": "EMBRAPII",
                 "titulo": "Chamada de Projetos de Inovação Industrial em Sistemas Embarcados e IoT",
-                "link": "https://embrapii.org.br/transparencia/#chamadas",
+                "link": "https://embrapii.org.br/unidades/",
                 "prazo_submissao": "Fluxo Contínuo 2026",
                 "valor_financiado": "Até 1/3 não reembolsável do custo do projeto",
                 "contrapartida": "1/3 empresa contratante e 1/3 ICT executora",
