@@ -8385,12 +8385,29 @@ body {
 }
 
 .painel-copiloto-ml .corpo-copiloto-ml {
-  background: #EFF6FC !important;
+  background: linear-gradient(180deg, rgba(220, 235, 250, 0.94) 0%, rgba(208, 227, 246, 0.94) 100%) !important;
 }
 
 .painel-copiloto-ml .coluna-rag-box {
-  background: #F7FBFF !important;
-  border-color: #CBD5E1 !important;
+  background: rgba(255, 255, 255, 0.58) !important;
+  border: 1px solid rgba(148, 163, 184, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.painel-copiloto-ml .melhor-opcao-rag,
+.painel-copiloto-ml .destaque-melhor-rag {
+  background: #FFFFFF !important;
+  border: 1px solid #93C5FD !important;
+  border-left: 4px solid #0284C7 !important;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.10) !important;
+}
+
+.painel-copiloto-ml .card-rag-edital,
+.painel-copiloto-ml .card-resultado-rag {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-top: 3px solid #0284C7 !important;
+  box-shadow: 0 6px 16px rgba(11, 37, 69, 0.12) !important;
 }
 
 .painel-copiloto-ml .aba-assistente-btn {
