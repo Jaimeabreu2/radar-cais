@@ -8373,6 +8373,16 @@ body {
 }
 
 /* Alto contraste e legibilidade no Assistente IA (#painelCopilotoRagMl) */
+.painel-copiloto-ml {
+  background: transparent !important;
+}
+
+.painel-copiloto-ml .cabecalho-copiloto-ml {
+  background: rgba(11, 37, 69, 0.86) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .painel-copiloto-ml .corpo-copiloto-ml {
   background: #EFF6FC !important;
 }
