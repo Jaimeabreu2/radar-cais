@@ -8373,6 +8373,15 @@ body {
 }
 
 /* Alto contraste e legibilidade no Assistente IA (#painelCopilotoRagMl) */
+.painel-copiloto-ml .corpo-copiloto-ml {
+  background: #EFF6FC !important;
+}
+
+.painel-copiloto-ml .coluna-rag-box {
+  background: #F7FBFF !important;
+  border-color: #CBD5E1 !important;
+}
+
 .painel-copiloto-ml .aba-assistente-btn {
   background: #FFFFFF !important;
   border-color: #94A3B8 !important;
