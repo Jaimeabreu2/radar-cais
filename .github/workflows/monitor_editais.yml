@@ -38,6 +38,7 @@ jobs:
 
       - name: Executar Varredura e Qualificação CAIS
         env:
+          TZ: America/Fortaleza
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}

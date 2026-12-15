@@ -1188,8 +1188,8 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const dtExec = new Date(dados.ultima_execucao);
         if (!isNaN(dtExec.getTime())) {
-          const dataFmt = dtExec.toLocaleDateString('pt-BR');
-          const horaFmt = dtExec.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          const dataFmt = dtExec.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+          const horaFmt = dtExec.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
           textoStatus.textContent = `Última varredura: ${dataFmt} às ${horaFmt}`;
           pontoStatus.className = 'ponto-status verde';
           return;

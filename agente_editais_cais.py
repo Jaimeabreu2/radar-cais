@@ -169,6 +169,14 @@ REGEX_VALOR_MOEDA = re.compile(
     re.IGNORECASE,
 )
 
+# Fuso horário oficial de Brasília / Fortaleza (UTC-3) para exibição consistente no GitHub Actions (UTC) e local
+TZ_BRASILIA = datetime.timezone(datetime.timedelta(hours=-3))
+
+
+def agora_brasilia() -> datetime.datetime:
+    return datetime.datetime.now(TZ_BRASILIA)
+
+
 # Estado global da thread de varredura e trava de persistência
 STATUS_VARREDURA = {
     "em_progresso": False,
@@ -551,11 +559,11 @@ def carregar_memoria() -> Dict[str, Any]:
                     editais_limpos[id_ed] = ed_calibrado
                 bruto["editais"] = editais_limpos
                 if not bruto.get("ultima_execucao"):
-                    bruto["ultima_execucao"] = datetime.datetime.now().isoformat()
+                    bruto["ultima_execucao"] = agora_brasilia().isoformat()
                 return bruto
             except json.JSONDecodeError:
                 logger.warning("Arquivo JSON corrompido ou vazio. Inicializando estrutura limpa.")
-    return {"ultima_execucao": datetime.datetime.now().isoformat(), "editais": {}}
+    return {"ultima_execucao": agora_brasilia().isoformat(), "editais": {}}
 
 
 def _sanitizar_celula_csv(valor: Any) -> Any:
@@ -570,7 +578,7 @@ def _sanitizar_celula_csv(valor: Any) -> Any:
 def salvar_memoria_e_exportar(memoria: Dict[str, Any], atualizar_execucao: bool = True) -> None:
     with LOCK_PERSISTENCIA:
         if atualizar_execucao or not memoria.get("ultima_execucao"):
-            memoria["ultima_execucao"] = datetime.datetime.now().isoformat()
+            memoria["ultima_execucao"] = agora_brasilia().isoformat()
 
         # Escrita atômica para evitar corrupção em leituras concorrentes da API
         arquivo_tmp = ARQUIVO_MEMORIA.with_suffix(".json.tmp")
@@ -781,7 +789,7 @@ def obter_mock_realista_cais() -> Dict[str, Any]:
     prazo_2027 = "25/03/2027"
 
     dados_mock = {
-        "ultima_execucao": datetime.datetime.now().isoformat(),
+        "ultima_execucao": agora_brasilia().isoformat(),
         "editais": {
             "finep_ia_01": {
                 "id_edital": "finep_ia_01",
@@ -4951,7 +4959,7 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
             "novos_editais": novos_count if novos_count > 0 else len(novos_qualificados),
             "total_banco": len(historico_editais),
             "alertas_urgencia": len(alertas_urgencia),
-            "ultima_execucao": datetime.datetime.now().isoformat(),
+            "ultima_execucao": agora_brasilia().isoformat(),
         }
 
         STATUS_VARREDURA.update(
