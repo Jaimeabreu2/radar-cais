@@ -2579,34 +2579,6 @@
       "score_ponderado": 8.45,
       "origem": "REAL"
     },
-    "b68bc3554a543ae6": {
-      "id_edital": "b68bc3554a543ae6",
-      "orgao": "PNCP — Compras Públicas",
-      "titulo": "PNCP (Dispensa) — MUNICIPIO DE PALMITAL (PR): Aviso de Contratação Direta nº 45/2026 (CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA O FORNECIMENTO, ATIVAÇÃO E SUPORTE DE 5 (CINCO) LICENÇAS OFICIAIS, INDIVI…)",
-      "link": "https://pncp.gov.br/app/editais/75680025000182/2026/89",
-      "prazo_submissao": "17/12/2026",
-      "cronograma_etapas": "Recebimento de propostas aberto no PNCP até 17/12/2026 • Modalidade: Dispensa • Órgão: MUNICIPIO DE PALMITAL (PR).",
-      "valor_financiado": "R$ 6.685,00",
-      "contrapartida": "Não exigida (Remuneração direta por contrato público de prestação/P&D)",
-      "publico_elegivel": "Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).",
-      "resumo_objetivo": "Órgão Comprador: MUNICIPIO DE PALMITAL (PR). Modalidade: Dispensa. Objeto: CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA O FORNECIMENTO, ATIVAÇÃO E SUPORTE DE 5 (CINCO) LICENÇAS OFICIAIS, INDIVIDUAIS E NOMINATIVAS, DE USO DA PLATAFORMA DE INTELIGÊNCIA ARTIFICIAL GENERATIVA CLAUDE, DESENVOLVIDA PELA ANTH",
-      "nota_aderencia": 8.4,
-      "nota_financeira": 8.2,
-      "nota_complexidade": 3.8,
-      "nota_chance_aprovacao": 7.8,
-      "prioridade": "Média",
-      "decisao_recomendada": "AVALIAR COM PARCEIRO",
-      "ideia_projeto_cais": "Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.",
-      "parceiros_sugeridos": "Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.",
-      "justificativa_cais": "Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.",
-      "data_descoberta": "11/12/2026",
-      "data_atualizacao": "15/12/2026",
-      "prazo_verificado_fonte": true,
-      "valor_verificado_fonte": true,
-      "categoria_fomento": "compras_publicas",
-      "score_ponderado": 7.88,
-      "origem": "REAL"
-    },
     "a261835e20110ea4": {
       "id_edital": "a261835e20110ea4",
       "orgao": "CELESC (PDI ANEEL)",
@@ -3067,7 +3039,8 @@
       "etapa": "triagem",
       "responsavel": "",
       "notas": "",
-      "checks": {}
+      "checks": {},
+      "favorito": false
     },
     "b3ec5fee4caee418": {
       "etapa": "triagem",

@@ -1672,6 +1672,8 @@ def _extrair_pncp_api_compras_inovacao(
                 vistos_links.add(link_pncp)
 
                 val_num = it.get("valor_total_estimado") or it.get("valor_global")
+                if isinstance(val_num, (int, float)) and 0 < val_num < 80000:
+                    continue
                 if isinstance(val_num, (int, float)) and val_num > 0:
                     val_str = f"R$ {val_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
                 else:

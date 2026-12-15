@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#091D36">
   <meta name="description"
-    content="Radar CAIS — Plataforma de inteligência e monitoramento diário de 20 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
+    content="Radar CAIS — Plataforma de inteligência e monitoramento diário de ~30 portais oficiais de editais e fomento em PD&amp;I do Instituto CAIS.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Radar CAIS — Inteligência de Editais e Fomento em PD&amp;I">
   <meta property="og:description"
-    content="Monitoramento diário de 20 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
+    content="Monitoramento diário de ~30 portais oficiais (FINEP, Petrobras, CNPq, FUNCAP, EMBRAPII, Horizon Europe) com Nota CAIS, Assistente IA e Mapa Top 5.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215_fuso_brt_v74">
+  <link rel="stylesheet" href="style.css?v=20261215_po_ux_v75">
 </head>
 
 <body>
@@ -159,7 +159,7 @@
         <div class="titulo-passos">
           <div class="titulo-passos-esquerda">
             <span class="indicador-secao">COMO FUNCIONA</span>
-            <span class="resumo-guia-encolhido">Triagem em 20 Portais Oficiais • Semáforo e Critérios da Nota
+            <span class="resumo-guia-encolhido">Triagem em ~30 Portais Oficiais • Semáforo e Critérios da Nota
               CAIS</span>
           </div>
           <div class="legenda-semaforo-topo">
@@ -172,7 +172,7 @@
 
         <div class="conteudo-guia-expandido" id="conteudoGuiaExpandido" style="display:none;">
           <div class="linha-legenda-expandida">
-            <strong>Triagem Inteligente em 20 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
+            <strong>Triagem Inteligente em ~30 Portais Oficiais • Decisão Rápida (Go / Avaliar)</strong>
             <div class="badges-semaforo-expandidos">
               <span class="semaforo-mini verde" title="Alta aderência técnica e financeira: priorizar submissão">● GO:
                 Priorizar</span>
@@ -184,7 +184,7 @@
           <div class="grid-passos" id="gridPassos" style="display:none;">
             <div class="card-passo">
               <div class="numero-passo">01. Coleta Oficial Verificada</div>
-              <p>Monitoramento direto em <strong>20 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
+              <p>Monitoramento direto em <strong>~30 portais oficiais</strong> (FINEP, Petrobras, CNPq, FUNCAP, ETICE,
                 EMBRAPII, CONFAP, MDIC, BNDES e Horizon Europe) com link original auditado.</p>
             </div>
             <div class="card-passo">
@@ -503,51 +503,6 @@
             Limpar filtros
           </button>
 
-          <!-- Alternar Cards vs Tabela vs Cronograma vs Pipeline -->
-          <div class="bloco-modo-visualizacao">
-            <span class="label-modo-visao">Formato de Exibição</span>
-            <div class="modo-visualizacao">
-              <button class="btn-modo ativo" id="btnModoCards" title="Visualizar em cartões executivos">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7" />
-                  <rect x="14" y="3" width="7" height="7" />
-                  <rect x="14" y="14" width="7" height="7" />
-                  <rect x="3" y="14" width="7" height="7" />
-                </svg>
-                <span>Cartões</span>
-              </button>
-              <button class="btn-modo" id="btnModoTabela" title="Visualizar em formato de planilha compacta">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="8" y1="6" x2="21" y2="6" />
-                  <line x1="8" y1="12" x2="21" y2="12" />
-                  <line x1="8" y1="18" x2="21" y2="18" />
-                  <line x1="3" y1="6" x2="3.01" y2="6" />
-                  <line x1="3" y1="12" x2="3.01" y2="12" />
-                  <line x1="3" y1="18" x2="3.01" y2="18" />
-                </svg>
-                <span>Tabela</span>
-              </button>
-              <button class="btn-modo" id="btnModoCronograma"
-                title="Linha do tempo de prazos e exportação para Agenda (.ics)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                <span>Cronograma</span>
-              </button>
-              <button class="btn-modo" id="btnModoPipeline"
-                title="Funil de gestão interna de submissões do Instituto CAIS">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="5" height="18" rx="1" />
-                  <rect x="10" y="3" width="5" height="12" rx="1" />
-                  <rect x="17" y="3" width="5" height="15" rx="1" />
-                </svg>
-                <span>Funil CAIS</span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -570,6 +525,47 @@
       <div class="cabecalho-resultados">
         <div class="contador-editais" id="contadorResultados">Carregando oportunidades...</div>
         <div class="controles-resultados-direita">
+          <div class="modo-visualizacao modo-visualizacao-barra" role="group" aria-label="Formato de exibição">
+            <button class="btn-modo ativo" id="btnModoCards" title="Visualizar em cartões executivos">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              <span>Cartões</span>
+            </button>
+            <button class="btn-modo" id="btnModoTabela" title="Visualizar em formato de planilha compacta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+              </svg>
+              <span>Tabela</span>
+            </button>
+            <button class="btn-modo" id="btnModoCronograma"
+              title="Linha do tempo de prazos e exportação para Agenda (.ics)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Cronograma</span>
+            </button>
+            <button class="btn-modo" id="btnModoPipeline"
+              title="Funil de gestão interna de submissões do Instituto CAIS">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="5" height="18" rx="1" />
+                <rect x="10" y="3" width="5" height="12" rx="1" />
+                <rect x="17" y="3" width="5" height="15" rx="1" />
+              </svg>
+              <span>Funil CAIS</span>
+            </button>
+          </div>
           <label class="toggle-ocultar-encerrados"
             title="Ocultar chamadas cujo prazo de submissão já encerrou (desmarque para ver o histórico completo)">
             <input type="checkbox" id="chkOcultarEncerrados" checked>
@@ -1050,7 +1046,7 @@
         </div>
 
         <p class="rodape-auditoria-met">
-          Cálculo determinístico sobre dados extraídos dos 20 portais oficiais. Para auditar a pontuação exata de um
+          Cálculo determinístico sobre dados extraídos dos ~30 portais oficiais. Para auditar a pontuação exata de um
           edital específico, abra o cartão e acesse a aba <strong>Scorecard &amp; Nota</strong>.
         </p>
       </div>
@@ -1115,7 +1111,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215_fuso_brt_v74"></script>
+  <script src="app.js?v=20261215_po_ux_v75"></script>
 </body>
 
 </html>

@@ -1354,6 +1354,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (encA !== encB) return encA - encB;
 
       if (ordenacao === 'score_desc') {
+        const decA = String(a.decisao_recomendada || '').toUpperCase();
+        const decB = String(b.decisao_recomendada || '').toUpperCase();
+        const goA = (decA.includes('GO') && !decA.includes('NO-GO')) ? 1 : 0;
+        const goB = (decB.includes('GO') && !decB.includes('NO-GO')) ? 1 : 0;
+        if (goA !== goB) return goB - goA;
+
         const scA = Number(a.score_ponderado) || 0;
         const scB = Number(b.score_ponderado) || 0;
         const urgA = (diasA !== null && diasA >= 0 && diasA <= 15 && scA >= 7.0) ? 1 : 0;
