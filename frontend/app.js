@@ -4727,15 +4727,22 @@ ${ed.parceiros_sugeridos}
 
   function vincularBotaoVoltarHome(janelaFilha) {
     if (!janelaFilha || !janelaFilha.document) return;
-    const voltarParaHome = () => {
+    const urlHome = window.location.protocol.startsWith('http')
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://jaimeabreu2.github.io/radar-cais/';
+    const voltarParaHome = (ev) => {
+      if (ev) ev.preventDefault();
       try {
         if (janelaFilha.opener && !janelaFilha.opener.closed) {
           janelaFilha.opener.focus();
           janelaFilha.close();
-          return;
         }
       } catch (_) { }
-      janelaFilha.location.href = `${window.location.origin}${window.location.pathname}`;
+      setTimeout(() => {
+        try {
+          if (!janelaFilha.closed) janelaFilha.location.href = urlHome;
+        } catch (_) { }
+      }, 80);
     };
     const btnVoltar = janelaFilha.document.querySelector('#btnVoltarHomeSecundaria');
     if (btnVoltar) btnVoltar.addEventListener('click', voltarParaHome);
@@ -4744,8 +4751,7 @@ ${ed.parceiros_sugeridos}
       logoHomeSec.addEventListener('click', voltarParaHome);
       logoHomeSec.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          voltarParaHome();
+          voltarParaHome(e);
         }
       });
     }
@@ -5176,7 +5182,7 @@ ${ed.parceiros_sugeridos}
             </div>
             <div class="header-acoes-sec">
               <span class="pill-status-sec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>${noticiasFomento.length} comunicado${noticiasFomento.length === 1 ? '' : 's'} ${noticiasFomento.length === 1 ? 'oficial' : 'oficiais'}</span></span>
-              <button type="button" class="btn-voltar-home" id="btnVoltarHomeSecundaria" title="Voltar para a tela principal de Editais do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></button>
+              <a class="btn-voltar-home" id="btnVoltarHomeSecundaria" href="${escapeHtml(window.location.protocol.startsWith('http') ? window.location.origin + window.location.pathname : 'https://jaimeabreu2.github.io/radar-cais/')}" style="text-decoration:none;" title="Voltar para a tela principal de Editais do Radar CAIS"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Voltar ao Radar CAIS</span></a>
             </div>
           </div>
         </header>
@@ -5189,12 +5195,30 @@ ${ed.parceiros_sugeridos}
               <p class="sub">Publicações informativas captadas nos portais oficiais (${noticiasFomento.length} registro${noticiasFomento.length === 1 ? '' : 's'}) — separadas da lista principal de editais.</p>
             </div>
           </section>
+          <div style="margin-bottom:14px;">
+            <input type="search" id="filtroNoticiasTela" placeholder="Filtrar notícias por órgão ou palavra-chave..." style="width:100%;padding:10px 14px;border-radius:9px;border:1px solid rgba(186,230,253,0.45);background:rgba(255,255,255,0.92);color:#0F172A;font-size:13.5px;font-family:inherit;outline:none;">
+          </div>
           <div class="aviso-separacao">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             <div>Esta tela reúne exclusivamente <strong>notícias, resultados divulgados e eventos</strong> de órgãos financiadores. Para oportunidades abertas de submissão, clique no logo <strong>Radar CAIS</strong> ou em <strong>Voltar ao Radar CAIS</strong> no topo.</div>
           </div>
           ${itensHtml}
         </main>
+        <script>
+          (function(){
+            var inp = document.querySelector('input[type="search"]');
+            if (inp) {
+              inp.addEventListener('input', function(){
+                var q = (inp.value || '').toLowerCase().trim();
+                var cards = document.querySelectorAll('.card-noticia');
+                for (var i = 0; i < cards.length; i++) {
+                  var txt = (cards[i].innerText || '').toLowerCase();
+                  cards[i].style.display = (!q || txt.indexOf(q) !== -1) ? '' : 'none';
+                }
+              });
+            }
+          })();
+        </script>
       </body>
       </html>
     `);
