@@ -8371,3 +8371,60 @@ body {
     z-index: 950 !important;
   }
 }
+
+/* Alto contraste e legibilidade no Assistente IA (#painelCopilotoRagMl) */
+.painel-copiloto-ml .aba-assistente-btn {
+  background: #FFFFFF !important;
+  border-color: #94A3B8 !important;
+  color: #0F172A !important;
+}
+
+.painel-copiloto-ml .aba-assistente-btn:hover {
+  background: #EEF5FC !important;
+}
+
+.painel-copiloto-ml .aba-assistente-btn.ativa {
+  background: #0B2545 !important;
+  border-color: #0B2545 !important;
+  color: #FFFFFF !important;
+}
+
+.painel-copiloto-ml .btn-config-gemini {
+  background: #E2E8F0 !important;
+  border-color: #94A3B8 !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+
+.painel-copiloto-ml .caixa-input-rag input {
+  border: 1.5px solid #64748B !important;
+  color: #090D16 !important;
+  background: #FFFFFF !important;
+}
+
+.painel-copiloto-ml .chip-prompt-ia {
+  background: #EEF5FC !important;
+  border-color: #94A3B8 !important;
+  color: #0B2545 !important;
+}
+
+.painel-copiloto-ml .chip-prompt-ia:hover,
+.painel-copiloto-ml .chip-prompt-ia.ativo {
+  background: #0B2545 !important;
+  border-color: #0B2545 !important;
+  color: #FFFFFF !important;
+}
+
+.painel-copiloto-ml .titulo-card-rag {
+  color: #090D16 !important;
+}
+
+.painel-copiloto-ml .resumo-card-rag {
+  color: #334155 !important;
+}
+
+.painel-copiloto-ml .rodape-card-rag {
+  color: #0F172A !important;
+  font-weight: 600;
+  border-top-color: #CBD5E1 !important;
+}
