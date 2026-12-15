@@ -8378,7 +8378,8 @@ body {
 }
 
 .painel-copiloto-ml .cabecalho-copiloto-ml {
-  background: rgba(11, 37, 69, 0.86) !important;
+  background: linear-gradient(115deg, rgba(24, 92, 154, 0.86) 0%, rgba(36, 120, 190, 0.86) 55%, rgba(48, 146, 214, 0.86) 100%) !important;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.42);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
