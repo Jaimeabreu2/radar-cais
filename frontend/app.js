@@ -153,6 +153,63 @@ document.addEventListener('DOMContentLoaded', () => {
   const CHAVE_STORAGE_GEMINI = 'radar_cais_gemini_api_key_v1';
   let indiceVetorialRag = null;
   let noticiasFomento = [];
+  let abaAtivaNotificacoes = 'alertas';
+  const CHAVE_NOTIF_LIDAS = 'radar_cais_alertas_lidos_v1';
+
+  function obterAlertasLidosSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CHAVE_NOTIF_LIDAS) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function gerarAlertasRadar() {
+    const alertas = [];
+    const vistos = new Set();
+    const vigentes = (editais || []).filter(ed => {
+      const d = calcularDiasRestantes(ed.prazo_submissao);
+      return d === null || d >= 0;
+    });
+
+    vigentes.forEach(ed => {
+      const dias = calcularDiasRestantes(ed.prazo_submissao);
+      const isUrg = dias !== null && dias >= 0 && dias <= 7;
+      const isNovo = ehDescobertoUltimos7Dias(ed);
+      if (!isUrg && !isNovo) return;
+      const idKey = ed.id_edital || ed.titulo;
+      if (vistos.has(idKey)) return;
+      vistos.add(idKey);
+      alertas.push({
+        chave: `${idKey}::${isUrg ? 'urg' : 'novo'}`,
+        edital: ed,
+        isUrgente: isUrg,
+        isNovo: isNovo,
+        diasRestantes: dias,
+        score: Number(ed.score_ponderado) || 0,
+      });
+    });
+
+    alertas.sort((a, b) => {
+      if (a.isUrgente !== b.isUrgente) return a.isUrgente ? -1 : 1;
+      if (a.isUrgente && b.isUrgente && a.diasRestantes !== b.diasRestantes) {
+        return a.diasRestantes - b.diasRestantes;
+      }
+      return b.score - a.score;
+    });
+    return alertas.slice(0, 14);
+  }
+
+  function atualizarContadorSinoAlertas() {
+    const contadorSino = document.getElementById('contadorNoticiasSino');
+    if (!contadorSino) return;
+    const alertas = gerarAlertasRadar();
+    const lidos = obterAlertasLidosSet();
+    const naoLidos = alertas.filter(a => !lidos.has(a.chave)).length;
+    contadorSino.textContent = String(naoLidos);
+    contadorSino.style.display = naoLidos > 0 ? 'inline-flex' : 'none';
+  }
 
   // Inicialização
   inicializar();
@@ -1020,11 +1077,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function processarDados(dados) {
     noticiasFomento = Array.isArray(dados && dados.noticias) ? dados.noticias : [];
-    const contadorSino = document.getElementById('contadorNoticiasSino');
-    if (contadorSino) {
-      contadorSino.textContent = String(noticiasFomento.length);
-      contadorSino.style.display = noticiasFomento.length > 0 ? 'inline-flex' : 'none';
-    }
     if (dados && dados.gestao_interna && typeof dados.gestao_interna === 'object') {
       gestaoInterna = { ...dados.gestao_interna, ...gestaoInterna };
       salvarGestaoLocal(false);
@@ -1077,6 +1129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       false
     );
     aplicarFiltros();
+    atualizarContadorSinoAlertas();
     abrirEditalPorHashUrl();
   }
 
@@ -4702,7 +4755,87 @@ ${ed.parceiros_sugeridos}
     const listaEl = document.getElementById('listaPopoverNoticias');
     const popoverEl = document.getElementById('popoverNoticias');
     const btnSino = document.getElementById('btnAbrirNoticias');
+    const btnAbaAlertas = document.getElementById('btnAbaNotifAlertas');
+    const btnAbaNoticias = document.getElementById('btnAbaNotifNoticias');
+    const btnMarcar = document.getElementById('btnMarcarAlertasLidos');
     if (!listaEl) return;
+
+    const alertas = gerarAlertasRadar();
+    const lidos = obterAlertasLidosSet();
+
+    if (btnAbaAlertas) {
+      btnAbaAlertas.textContent = `Alertas & Novos (${alertas.length})`;
+      btnAbaAlertas.classList.toggle('ativa', abaAtivaNotificacoes === 'alertas');
+      btnAbaAlertas.setAttribute('aria-selected', abaAtivaNotificacoes === 'alertas' ? 'true' : 'false');
+      btnAbaAlertas.onclick = () => {
+        abaAtivaNotificacoes = 'alertas';
+        renderizarPopoverNoticias();
+      };
+    }
+    if (btnAbaNoticias) {
+      btnAbaNoticias.textContent = `Notícias (${noticiasFomento.length})`;
+      btnAbaNoticias.classList.toggle('ativa', abaAtivaNotificacoes === 'noticias');
+      btnAbaNoticias.setAttribute('aria-selected', abaAtivaNotificacoes === 'noticias' ? 'true' : 'false');
+      btnAbaNoticias.onclick = () => {
+        abaAtivaNotificacoes = 'noticias';
+        renderizarPopoverNoticias();
+      };
+    }
+    if (btnMarcar) {
+      btnMarcar.style.display = abaAtivaNotificacoes === 'alertas' ? 'inline-flex' : 'none';
+      btnMarcar.onclick = () => {
+        try {
+          const chaves = alertas.map(a => a.chave);
+          localStorage.setItem(CHAVE_NOTIF_LIDAS, JSON.stringify(chaves));
+        } catch (_) {}
+        atualizarContadorSinoAlertas();
+        renderizarPopoverNoticias();
+      };
+    }
+
+    if (abaAtivaNotificacoes === 'alertas') {
+      if (alertas.length === 0) {
+        listaEl.innerHTML = '<div style="padding:16px;text-align:center;font-size:12.5px;color:#475569;">Nenhum edital novo ou com prazo crítico nos últimos 7 dias.</div>';
+        return;
+      }
+      listaEl.innerHTML = alertas.map((item, idx) => {
+        const ed = item.edital;
+        const badgeTipo = item.isUrgente
+          ? `<span class="badge-notif-tipo badge-notif-urgente">⏰ ${item.diasRestantes === 0 ? 'Vence hoje' : `Prazo ${item.diasRestantes}d`}</span>`
+          : `<span class="badge-notif-tipo badge-notif-novo">🆕 Novo (7d)</span>`;
+        const tagNovo = item.isUrgente && item.isNovo
+          ? '<span class="badge-notif-tipo badge-notif-novo">🆕 Novo</span>'
+          : '';
+        const naoLidoMarca = !lidos.has(item.chave) ? ' •' : '';
+        return `
+          <button type="button" class="item-popover-noticia item-popover-alerta" data-alerta-idx="${idx}">
+            <div class="meta-item-popover">
+              <span>${badgeTipo}${tagNovo}<span class="orgao-item-popover">${escapeHtml(ed.orgao || 'Fomento')}</span>${naoLidoMarca}</span>
+              <span>Nota ${Number(ed.score_ponderado || 0).toFixed(1)}</span>
+            </div>
+            <div class="titulo-item-popover">${escapeHtml(ed.titulo || '')}</div>
+          </button>
+        `;
+      }).join('');
+
+      listaEl.querySelectorAll('.item-popover-alerta').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-alerta-idx') || '-1', 10);
+          const item = alertas[idx];
+          if (!item) return;
+          try {
+            lidos.add(item.chave);
+            localStorage.setItem(CHAVE_NOTIF_LIDAS, JSON.stringify(Array.from(lidos)));
+          } catch (_) {}
+          atualizarContadorSinoAlertas();
+          if (popoverEl) popoverEl.style.display = 'none';
+          if (btnSino) btnSino.setAttribute('aria-expanded', 'false');
+          abrirModal(item.edital);
+        });
+      });
+      return;
+    }
+
     if (!noticiasFomento || noticiasFomento.length === 0) {
       listaEl.innerHTML = '<div style="padding:16px;text-align:center;font-size:12.5px;color:#475569;">Nenhuma notícia recente registrada.</div>';
       return;
@@ -4710,13 +4843,14 @@ ${ed.parceiros_sugeridos}
     listaEl.innerHTML = noticiasFomento.map((n, idx) => `
       <button type="button" class="item-popover-noticia" data-idx="${idx}">
         <div class="meta-item-popover">
+          <span class="badge-notif-tipo badge-notif-noticia">📰 Notícia</span>
           <span class="orgao-item-popover">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
           <span>${escapeHtml(n.data || '')}</span>
         </div>
         <div class="titulo-item-popover">${escapeHtml(n.titulo || '')}</div>
       </button>
     `).join('');
-    listaEl.querySelectorAll('.item-popover-noticia').forEach(btn => {
+    listaEl.querySelectorAll('.item-popover-noticia[data-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-idx') || '-1', 10);
         if (popoverEl) popoverEl.style.display = 'none';
