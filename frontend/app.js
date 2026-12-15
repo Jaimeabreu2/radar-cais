@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return b.score - a.score;
     });
-    return alertas.slice(0, 14);
+    return alertas.slice(0, 7);
   }
 
   function atualizarContadorSinoAlertas() {
@@ -4801,16 +4801,13 @@ ${ed.parceiros_sugeridos}
       listaEl.innerHTML = alertas.map((item, idx) => {
         const ed = item.edital;
         const badgeTipo = item.isUrgente
-          ? `<span class="badge-notif-tipo badge-notif-urgente">⏰ ${item.diasRestantes === 0 ? 'Vence hoje' : `Prazo ${item.diasRestantes}d`}</span>`
-          : `<span class="badge-notif-tipo badge-notif-novo">🆕 Novo (7d)</span>`;
-        const tagNovo = item.isUrgente && item.isNovo
-          ? '<span class="badge-notif-tipo badge-notif-novo">🆕 Novo</span>'
-          : '';
+          ? `<span class="badge-notif-tipo badge-notif-urgente">${item.diasRestantes === 0 ? 'Vence hoje' : `Prazo ${item.diasRestantes}d`}</span>`
+          : `<span class="badge-notif-tipo badge-notif-novo">Novo</span>`;
         const naoLidoMarca = !lidos.has(item.chave) ? ' •' : '';
         return `
           <button type="button" class="item-popover-noticia item-popover-alerta" data-alerta-idx="${idx}">
             <div class="meta-item-popover">
-              <span>${badgeTipo}${tagNovo}<span class="orgao-item-popover">${escapeHtml(ed.orgao || 'Fomento')}</span>${naoLidoMarca}</span>
+              <span>${badgeTipo}<span class="orgao-item-popover">${escapeHtml(ed.orgao || 'Fomento')}</span>${naoLidoMarca}</span>
               <span>Nota ${Number(ed.score_ponderado || 0).toFixed(1)}</span>
             </div>
             <div class="titulo-item-popover">${escapeHtml(ed.titulo || '')}</div>
