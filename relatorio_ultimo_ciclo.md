@@ -1,13 +1,13 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (15/12/2026)
-**Ciclos executados:** Diaria, Quinzenal | **Novos editais:** 3 | **Retificações:** 0 | **Alertas (<= 7 dias):** 2
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (16/12/2026)
+**Ciclos executados:** Diaria | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (163 ms)
-- **Base JSON Pública:** OK (104 editais publicados | 51 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (162 ms)
+- **Base JSON Pública:** OK (103 editais publicados | 50 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 🩺 Alerta de Saúde & Degradação Silenciosa dos Scrapers
-- **Programa Mover (MDIC/FUNDEP)** (https://mover.fundep.ufmg.br/) — `QUEDA_ABRUPTA_VOLUME`: QUEDA_ABRUPTA_VOLUME: 1 itens hoje (média 7 ciclos: 5.33, HTTP 200, 3998 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
+- **Programa Mover (MDIC/FUNDEP)** (https://mover.fundep.ufmg.br/) — `QUEDA_ABRUPTA_VOLUME`: QUEDA_ABRUPTA_VOLUME: 1 itens hoje (média 7 ciclos: 4.25, HTTP 200, 2932 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
 
@@ -15,18 +15,14 @@
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **EMBRAPII** | [EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital) | **8.59/10** | GO (Submeter Proposta) |
 | **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
+| **PNCP — Compras Públicas** | [PNCP (Pregão - Eletrônico) — SANTA CATARINA TRIBUNAL DE JUSTICA (...](https://pncp.gov.br/app/editais/83845701000159/2026/81) | 20/01/2027 | R$ 359.374.956,63 | **7.88/10** | AVALIAR COM PARCEIRO |
 | **EMBRAPII** | [EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)](https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/) | Consultar cronograma no edital | Recursos PPI/MCTI para Centros de Competência (ver PDF do edital) | **7.36/10** | AVALIAR COM PARCEIRO |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
-### [PNCP — Compras Públicas] PNCP (Pregão - Eletrônico) — AGENCIA NACIONAL DE SAUDE SUPLEMENTAR (RJ): Edital nº 116/2026 (Contratação de empresa especializada no serviço de desenvolvimento de software e atendimento de demandas pontuais r…)
-- **Link Oficial:** https://pncp.gov.br/app/editais/03589068000146/2026/92
-- **Prazo Fatal:** 15/12/2026 | **Valor:** R$ 19.727.220,60
-- **Score Ponderado:** 7.88/10 | **Decisão:** AVALIAR COM PARCEIRO
-
-### [PNCP — Compras Públicas] PNCP (Dispensa) — MUNICIPIO DE PALMITAL (PR): Aviso de Contratação Direta nº 45/2026 (CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA O FORNECIMENTO, ATIVAÇÃO E SUPORTE DE 5 (CINCO) LICENÇAS OFICIAIS, INDIVI…)
-- **Link Oficial:** https://pncp.gov.br/app/editais/75680025000182/2026/89
-- **Prazo Fatal:** 17/12/2026 | **Valor:** R$ 6.685,00
-- **Score Ponderado:** 7.88/10 | **Decisão:** AVALIAR COM PARCEIRO
+### [PNCP — Compras Públicas] CPSI (Marco Legal da Inovação) — SECRETARIA DA FAZENDA DO ESTADO DO PIAUI (PI): Edital nº 19/2026 (Licitação especial para celebração de Contrato(s) Público(s) de Solução Inovadora – CPSI para contratação de pe
+- **Link Oficial:** https://pncp.gov.br/app/editais/06553556000191/2026/23
+- **Prazo Fatal:** 23/12/2026 | **Valor:** R$ 200.000,00
+- **Score Ponderado:** 8.67/10 | **Decisão:** GO (Submeter Proposta)
 
 ## 🎯 Análise Detalhada (Framework CAIS de 5 Etapas)
 ### 1. [EMBRAPII] EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades EMBRAPII (nº 03/2025)
@@ -51,7 +47,18 @@
 - **Parceiros Estratégicos:** UECE, Sociedade Brasileira de Computação (SBC), ETICE, FUNCAP e FIEC.
 - **Justificativa Estratégica:** Baixa complexidade de submissão e excelente retorno institucional para posicionar a marca do Instituto CAIS nacionalmente.
 
-### 3. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
+### 3. [PNCP — Compras Públicas] PNCP (Pregão - Eletrônico) — SANTA CATARINA TRIBUNAL DE JUSTICA (SC): Edital nº 22/2026 (Contratação de serviços contínuos com regime de dedicação exclusiva de mão de obra de apoio na área de desenvolvime…)
+- **Link Oficial:** https://pncp.gov.br/app/editais/83845701000159/2026/81
+- **Prazo de Submissão:** 20/01/2027 | **Valor Financiado:** R$ 359.374.956,63
+- **Contrapartida:** Não exigida (Remuneração direta por contrato público de prestação/P&D) | **Público Elegível:** Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).
+- **Matriz de Scoring:** Score Final **7.88/10** (Aderência: 8.4/10 | Chance: 7.8/10 | Financeiro: 8.2/10 | Viabilidade: 6.2/10)
+- **Decisão:** **AVALIAR COM PARCEIRO**
+- **Resumo Executivo:** Órgão Comprador: SANTA CATARINA TRIBUNAL DE JUSTICA (SC). Modalidade: Pregão - Eletrônico. Objeto: Contratação de serviços contínuos com regime de dedicação exclusiva de mão de obra de apoio na área de desenvolvimento, manutenção, sustentação, integração, automação, segurança da informação, infraest
+- **Ideia de Projeto (CAIS):** Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.
+- **Parceiros Estratégicos:** Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.
+- **Justificativa Estratégica:** Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.
+
+### 4. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
 - **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/
 - **Prazo de Submissão:** Consultar cronograma no edital | **Valor Financiado:** Recursos PPI/MCTI para Centros de Competência (ver PDF do edital)
 - **Contrapartida:** Exige Associação Tecnológica privada (mínimo 10%) + contrapartida econômica da ICT | **Público Elegível:** Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS e UECE) com grupo fisicamente concentrado e histórico industrial.
