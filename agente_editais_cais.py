@@ -1745,6 +1745,15 @@ def _extrair_anp_mme_petroleo_gas(
                 "cronograma_etapas": "Editais e adesão institucional via Gestão PRH-ANP para instituições de ensino e pesquisa em energia, computação aplicada e petróleo e gás.",
                 "texto_interno": "Programa oficial da ANP para concessão de bolsas e apoio financeiro a programas acadêmicos e tecnológicos voltados ao setor de petróleo, gás natural, biocombustíveis, transição energética e transformação digital.",
             },
+            {
+                "orgao": "ANP",
+                "titulo_bruto": "ANP — NAVE-ANP 2ª Edição (Programa ANP de Empreendedorismo: 20 Desafios Tecnológicos)",
+                "link": "https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/nave-anp",
+                "datas_detectadas": "29/01/2027",
+                "valores_detectados": "Recursos da Cláusula de PD&I da ANP (24 meses, prorrogáveis por até 6 meses)",
+                "cronograma_etapas": "Webinar de lançamento em 11/12/2026 (16h). Inscrições abertas até 29/01/2027 (22h) pela plataforma do IBP. 4 macrotemas e 20 desafios tecnológicos com prioridade de classificação para até 2 startups do Nordeste.",
+                "texto_interno": "2ª edição do NAVE-ANP (Programa ANP de Empreendedorismo), voltado a conectar startups, ICTs e empresas de energia em 4 macrotemas e 20 desafios tecnológicos financiáveis via Cláusula de PD&I da ANP, com duração de 24 meses e recorte regional para Nordeste.",
+            },
         ]
     else:
         catalogo = [
@@ -3705,6 +3714,21 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "justificativa_cais": "Financia bolsas de alto valor e taxa de bancada para formar pesquisadores de IA e computação focados nas demandas da cadeia de Petróleo, Gás e Energia.",
                 "resumo_objetivo": "Programa permanente da ANP para concessão de bolsas de estudo e pesquisa e taxa de bancada visando a formação de especialistas para o setor de petróleo, gás natural, biocombustíveis e transformação digital.",
                 "nota_aderencia": 8.9, "nota_chance_aprovacao": 8.4, "nota_financeira": 8.6, "nota_complexidade": 3.2,
+            })
+        elif "nave" in t_low:
+            dados.update({
+                "titulo": "ANP — NAVE-ANP 2ª Edição (Programa ANP de Empreendedorismo: 20 Desafios)",
+                "categoria": "Energia & Transição",
+                "tipo_fomento": "Cláusula de PD&I ANP (Via Empresa / ICT-Startup)",
+                "via_submissao": "Via Empresa / ICT",
+                "recurso_financeiro": "Recursos Obrigatórios da Cláusula de PD&I da ANP (Execução 24m + 6m)",
+                "prazo_submissao": "29/01/2027",
+                "contrapartida": "Financiamento integral com recursos obrigatórios da Cláusula de PD&I da ANP em parceria com empresas reguladas; sem contrapartida financeira do CAIS.",
+                "lab_cais": "Lab IA, Transição Energética & Engenharia de Software",
+                "proximos_passos": "1) Mapear quais dos 20 desafios tecnológicos (4 macrotemas) têm aderência direta com o CAIS; 2) Articular startups do Nordeste (há prioridade para até 2 na classificação) e empresas de energia obrigadas à Cláusula de PD&I; 3) Submeter na plataforma do IBP até 29/01/2027 (22h).",
+                "justificativa": "Programa oficial da ANP (webinar de lançamento em 11/12/2026) que conecta startups, ICTs e empresas de energia em 4 macrotemas e 20 desafios tecnológicos, com execução ampliada para 24 meses e prioridade na classificação para até 2 startups sediadas no Nordeste.",
+                "resumo_objetivo": "2ª edição do NAVE-ANP: 4 macrotemas e 20 desafios tecnológicos para desenvolvimento de soluções em O&G, gás natural, descarbonização e confiabilidade operacional via Cláusula de PD&I da ANP (inscrições até 29/01/2027 às 22h no IBP).",
+                "nota_aderencia": 9.1, "nota_chance_aprovacao": 8.4, "nota_financeira": 9.0, "nota_complexidade": 4.4,
             })
         else:
             dados.update({
