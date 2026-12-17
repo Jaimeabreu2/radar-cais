@@ -1,13 +1,13 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (16/12/2026)
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (17/12/2026)
 **Ciclos executados:** Diaria | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (162 ms)
-- **Base JSON Pública:** OK (103 editais publicados | 50 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (333 ms)
+- **Base JSON Pública:** OK (104 editais publicados | 51 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 🩺 Alerta de Saúde & Degradação Silenciosa dos Scrapers
-- **Programa Mover (MDIC/FUNDEP)** (https://mover.fundep.ufmg.br/) — `QUEDA_ABRUPTA_VOLUME`: QUEDA_ABRUPTA_VOLUME: 1 itens hoje (média 7 ciclos: 4.25, HTTP 200, 2932 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
+- **Programa Mover (MDIC/FUNDEP)** (https://mover.fundep.ufmg.br/) — `QUEDA_ABRUPTA_VOLUME`: QUEDA_ABRUPTA_VOLUME: 1 itens hoje (média 7 ciclos: 3.6, HTTP 200, 4041 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
 
