@@ -1,13 +1,10 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (17/12/2026)
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (18/12/2026)
 **Ciclos executados:** Diaria | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (333 ms)
-- **Base JSON Pública:** OK (104 editais publicados | 51 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (318 ms)
+- **Base JSON Pública:** OK (105 editais publicados | 52 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
-
-## 🩺 Alerta de Saúde & Degradação Silenciosa dos Scrapers
-- **Programa Mover (MDIC/FUNDEP)** (https://mover.fundep.ufmg.br/) — `QUEDA_ABRUPTA_VOLUME`: QUEDA_ABRUPTA_VOLUME: 1 itens hoje (média 7 ciclos: 3.6, HTTP 200, 4041 ms) | *Ação sugerida:* conferir o portal oficial para validar seletores HTML/API.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
 
@@ -15,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **EMBRAPII** | [EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital) | **8.59/10** | GO (Submeter Proposta) |
 | **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
-| **PNCP — Compras Públicas** | [PNCP (Pregão - Eletrônico) — SANTA CATARINA TRIBUNAL DE JUSTICA (...](https://pncp.gov.br/app/editais/83845701000159/2026/81) | 20/01/2027 | R$ 359.374.956,63 | **7.88/10** | AVALIAR COM PARCEIRO |
+| **PNCP — Compras Públicas** | [PNCP (Concorrência - Eletrônica) — SECRETARIA DE ESTADO DA ADMINI...](https://pncp.gov.br/app/editais/82951351000142/2026/832) | 23/02/2027 | R$ 88.908.950,00 | **7.88/10** | AVALIAR COM PARCEIRO |
 | **EMBRAPII** | [EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)](https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/) | Consultar cronograma no edital | Recursos PPI/MCTI para Centros de Competência (ver PDF do edital) | **7.36/10** | AVALIAR COM PARCEIRO |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
@@ -47,13 +44,13 @@
 - **Parceiros Estratégicos:** UECE, Sociedade Brasileira de Computação (SBC), ETICE, FUNCAP e FIEC.
 - **Justificativa Estratégica:** Baixa complexidade de submissão e excelente retorno institucional para posicionar a marca do Instituto CAIS nacionalmente.
 
-### 3. [PNCP — Compras Públicas] PNCP (Pregão - Eletrônico) — SANTA CATARINA TRIBUNAL DE JUSTICA (SC): Edital nº 22/2026 (Contratação de serviços contínuos com regime de dedicação exclusiva de mão de obra de apoio na área de desenvolvime…)
-- **Link Oficial:** https://pncp.gov.br/app/editais/83845701000159/2026/81
-- **Prazo de Submissão:** 20/01/2027 | **Valor Financiado:** R$ 359.374.956,63
+### 3. [PNCP — Compras Públicas] PNCP (Concorrência - Eletrônica) — SECRETARIA DE ESTADO DA ADMINISTRACAO (SC): Edital nº 861/2026 (Contratação de serviços de manutenção corretiva, evolutiva e preventiva do Sistema Integrado de Planejamento e
+- **Link Oficial:** https://pncp.gov.br/app/editais/82951351000142/2026/832
+- **Prazo de Submissão:** 23/02/2027 | **Valor Financiado:** R$ 88.908.950,00
 - **Contrapartida:** Não exigida (Remuneração direta por contrato público de prestação/P&D) | **Público Elegível:** Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).
 - **Matriz de Scoring:** Score Final **7.88/10** (Aderência: 8.4/10 | Chance: 7.8/10 | Financeiro: 8.2/10 | Viabilidade: 6.2/10)
 - **Decisão:** **AVALIAR COM PARCEIRO**
-- **Resumo Executivo:** Órgão Comprador: SANTA CATARINA TRIBUNAL DE JUSTICA (SC). Modalidade: Pregão - Eletrônico. Objeto: Contratação de serviços contínuos com regime de dedicação exclusiva de mão de obra de apoio na área de desenvolvimento, manutenção, sustentação, integração, automação, segurança da informação, infraest
+- **Resumo Executivo:** Órgão Comprador: SECRETARIA DE ESTADO DA ADMINISTRACAO (SC). Modalidade: Concorrência - Eletrônica. Objeto: Contratação de serviços de manutenção corretiva, evolutiva e preventiva do Sistema Integrado de Planejamento e Gestão Fiscal do Estado de Santa Catarina – SIGEF/SC (Item 1); o projeto estrutur
 - **Ideia de Projeto (CAIS):** Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.
 - **Parceiros Estratégicos:** Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.
 - **Justificativa Estratégica:** Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.
