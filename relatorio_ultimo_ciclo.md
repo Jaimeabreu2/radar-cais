@@ -1,9 +1,9 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (18/12/2026)
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (19/12/2026)
 **Ciclos executados:** Diaria | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (318 ms)
-- **Base JSON Pública:** OK (105 editais publicados | 52 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (372 ms)
+- **Base JSON Pública:** OK (106 editais publicados | 53 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **EMBRAPII** | [EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital) | **8.59/10** | GO (Submeter Proposta) |
 | **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
-| **PNCP — Compras Públicas** | [PNCP (Concorrência - Eletrônica) — SECRETARIA DE ESTADO DA ADMINI...](https://pncp.gov.br/app/editais/82951351000142/2026/832) | 23/02/2027 | R$ 88.908.950,00 | **7.88/10** | AVALIAR COM PARCEIRO |
+| **FINEP** | [– Tecnologias para Cooperativas de Reciclagem](https://www.finep.gov.br/e/chamada-publica/222684/1336861) | 25/03/2027 | Consultar no edital/PDF oficial | **8.22/10** | GO (Submeter Proposta) |
 | **EMBRAPII** | [EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)](https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/) | Consultar cronograma no edital | Recursos PPI/MCTI para Centros de Competência (ver PDF do edital) | **7.36/10** | AVALIAR COM PARCEIRO |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
@@ -44,16 +44,16 @@
 - **Parceiros Estratégicos:** UECE, Sociedade Brasileira de Computação (SBC), ETICE, FUNCAP e FIEC.
 - **Justificativa Estratégica:** Baixa complexidade de submissão e excelente retorno institucional para posicionar a marca do Instituto CAIS nacionalmente.
 
-### 3. [PNCP — Compras Públicas] PNCP (Concorrência - Eletrônica) — SECRETARIA DE ESTADO DA ADMINISTRACAO (SC): Edital nº 861/2026 (Contratação de serviços de manutenção corretiva, evolutiva e preventiva do Sistema Integrado de Planejamento e
-- **Link Oficial:** https://pncp.gov.br/app/editais/82951351000142/2026/832
-- **Prazo de Submissão:** 23/02/2027 | **Valor Financiado:** R$ 88.908.950,00
-- **Contrapartida:** Não exigida (Remuneração direta por contrato público de prestação/P&D) | **Público Elegível:** Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).
-- **Matriz de Scoring:** Score Final **7.88/10** (Aderência: 8.4/10 | Chance: 7.8/10 | Financeiro: 8.2/10 | Viabilidade: 6.2/10)
-- **Decisão:** **AVALIAR COM PARCEIRO**
-- **Resumo Executivo:** Órgão Comprador: SECRETARIA DE ESTADO DA ADMINISTRACAO (SC). Modalidade: Concorrência - Eletrônica. Objeto: Contratação de serviços de manutenção corretiva, evolutiva e preventiva do Sistema Integrado de Planejamento e Gestão Fiscal do Estado de Santa Catarina – SIGEF/SC (Item 1); o projeto estrutur
-- **Ideia de Projeto (CAIS):** Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.
-- **Parceiros Estratégicos:** Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.
-- **Justificativa Estratégica:** Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.
+### 3. [FINEP] – Tecnologias para Cooperativas de Reciclagem
+- **Link Oficial:** https://www.finep.gov.br/e/chamada-publica/222684/1336861
+- **Prazo de Submissão:** 25/03/2027 | **Valor Financiado:** Consultar no edital/PDF oficial
+- **Contrapartida:** Conforme porte empresarial no consórcio (10% a 25%) | **Público Elegível:** Consultar edital oficial — Abrangência: Todo Brasil
+- **Matriz de Scoring:** Score Final **8.22/10** (Aderência: 9.0/10 | Chance: 8.0/10 | Financeiro: 9.0/10 | Viabilidade: 5.5/10)
+- **Decisão:** **GO (Submeter Proposta)**
+- **Resumo Executivo:** SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT Subvenção Econômica à Inovação Mais Inovação Brasil – Tecnologias para Cooperativas de Reciclagem Esta Seleção Pública objetiva conceder recursos de subvenção econômica para o desenvolvimento de produtos, processos e/ou serviços inovadores dentro do escopo das linhas
+- **Ideia de Projeto (CAIS):** Plataforma de Inteligência Artificial e Agentes Autônomos Aplicados à Produtividade Industrial, Cadeias Sustentáveis e Manufatura Avançada.
+- **Parceiros Estratégicos:** UECE, Consórcio de Indústrias Parceiras do CAIS e Polo Industrial de Fortaleza.
+- **Justificativa Estratégica:** Alinhamento com competências de IA e software do CAIS com subvenção econômica do FNDCT.
 
 ### 4. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
 - **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/
