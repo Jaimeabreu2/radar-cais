@@ -1,9 +1,9 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (19/12/2026)
-**Ciclos executados:** Diaria | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (20/12/2026)
+**Ciclos executados:** Diaria | **Novos editais:** 3 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (372 ms)
-- **Base JSON Pública:** OK (106 editais publicados | 53 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (120 ms)
+- **Base JSON Pública:** OK (107 editais publicados | 53 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
@@ -12,7 +12,6 @@
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **EMBRAPII** | [EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital) | **8.59/10** | GO (Submeter Proposta) |
 | **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
-| **FINEP** | [– Tecnologias para Cooperativas de Reciclagem](https://www.finep.gov.br/e/chamada-publica/222684/1336861) | 25/03/2027 | Consultar no edital/PDF oficial | **8.22/10** | GO (Submeter Proposta) |
 | **EMBRAPII** | [EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)](https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/) | Consultar cronograma no edital | Recursos PPI/MCTI para Centros de Competência (ver PDF do edital) | **7.36/10** | AVALIAR COM PARCEIRO |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
@@ -44,18 +43,7 @@
 - **Parceiros Estratégicos:** UECE, Sociedade Brasileira de Computação (SBC), ETICE, FUNCAP e FIEC.
 - **Justificativa Estratégica:** Baixa complexidade de submissão e excelente retorno institucional para posicionar a marca do Instituto CAIS nacionalmente.
 
-### 3. [FINEP] – Tecnologias para Cooperativas de Reciclagem
-- **Link Oficial:** https://www.finep.gov.br/e/chamada-publica/222684/1336861
-- **Prazo de Submissão:** 25/03/2027 | **Valor Financiado:** Consultar no edital/PDF oficial
-- **Contrapartida:** Conforme porte empresarial no consórcio (10% a 25%) | **Público Elegível:** Consultar edital oficial — Abrangência: Todo Brasil
-- **Matriz de Scoring:** Score Final **8.22/10** (Aderência: 9.0/10 | Chance: 8.0/10 | Financeiro: 9.0/10 | Viabilidade: 5.5/10)
-- **Decisão:** **GO (Submeter Proposta)**
-- **Resumo Executivo:** SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT Subvenção Econômica à Inovação Mais Inovação Brasil – Tecnologias para Cooperativas de Reciclagem Esta Seleção Pública objetiva conceder recursos de subvenção econômica para o desenvolvimento de produtos, processos e/ou serviços inovadores dentro do escopo das linhas
-- **Ideia de Projeto (CAIS):** Plataforma de Inteligência Artificial e Agentes Autônomos Aplicados à Produtividade Industrial, Cadeias Sustentáveis e Manufatura Avançada.
-- **Parceiros Estratégicos:** UECE, Consórcio de Indústrias Parceiras do CAIS e Polo Industrial de Fortaleza.
-- **Justificativa Estratégica:** Alinhamento com competências de IA e software do CAIS com subvenção econômica do FNDCT.
-
-### 4. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
+### 3. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
 - **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/
 - **Prazo de Submissão:** Consultar cronograma no edital | **Valor Financiado:** Recursos PPI/MCTI para Centros de Competência (ver PDF do edital)
 - **Contrapartida:** Exige Associação Tecnológica privada (mínimo 10%) + contrapartida econômica da ICT | **Público Elegível:** Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS e UECE) com grupo fisicamente concentrado e histórico industrial.
