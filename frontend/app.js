@@ -14,6 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let filtrarApenasFavoritos = false;
   let filtrarApenasNovos7d = false;
   let filtroTrilhaFomento = '';
+  let limiteCardsVisiveis = 24;
+  let idsComparacao = [];
+  const paginacaoCards = document.getElementById('paginacaoCards');
+  const barraComparador = document.getElementById('barraComparador');
+  const fundoModalComparador = document.getElementById('fundoModalComparador');
+  const conteudoComparadorModal = document.getElementById('conteudoComparadorModal');
+  const btnFecharComparador = document.getElementById('btnFecharComparador');
+  const tituloModalComparador = document.getElementById('tituloModalComparador');
+  const subtituloModalComparador = document.getElementById('subtituloModalComparador');
   const isServidorLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   let gestaoInterna = carregarGestaoLocal();
@@ -132,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnAbrirCopilotoTopo = document.getElementById('btnAbrirCopilotoTopo');
   const painelCopilotoRagMl = document.getElementById('painelCopilotoRagMl');
   const btnToggleCorpoCopiloto = document.getElementById('btnToggleCorpoCopiloto');
+  const btnMinimizarCopiloto = document.getElementById('btnMinimizarCopiloto');
   const textoToggleCopiloto = document.getElementById('textoToggleCopiloto');
   const corpoCopilotoRagMl = document.getElementById('corpoCopilotoRagMl');
   const btnConfigGeminiKey = document.getElementById('btnConfigGeminiKey');
@@ -820,6 +830,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btnIniciarVarreduraCentral.addEventListener('click', executarVarreduraAoVivo);
     }
 
+    if (btnFecharComparador && fundoModalComparador) {
+      btnFecharComparador.addEventListener('click', () => fundoModalComparador.classList.remove('aberto'));
+      fundoModalComparador.addEventListener('click', (e) => {
+        if (e.target === fundoModalComparador) fundoModalComparador.classList.remove('aberto');
+      });
+    }
+
     // Exportação CSV (respeita filtros ativos na tela; sem filtros, usa API local ou gera CSV client-side)
     btnExportarCsv.addEventListener('click', async () => {
       if (editais.length === 0) {
@@ -1450,6 +1467,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const encB = diasB !== null && diasB < 0 ? 1 : 0;
       if (encA !== encB) return encA - encB;
 
+      if (ordenacao === 'prioridade_pratica') {
+        const decA = String(a.decisao_recomendada || '').toUpperCase();
+        const decB = String(b.decisao_recomendada || '').toUpperCase();
+        const goA = (decA.includes('GO') && !decA.includes('NO-GO')) ? 1 : 0;
+        const goB = (decB.includes('GO') && !decB.includes('NO-GO')) ? 1 : 0;
+        if (goA !== goB) return goB - goA;
+
+        const temPrazoA = (diasA !== null && diasA >= 0) ? 1 : 0;
+        const temPrazoB = (diasB !== null && diasB >= 0) ? 1 : 0;
+        if (temPrazoA !== temPrazoB) return temPrazoB - temPrazoA;
+
+        return (Number(b.score_ponderado) || 0) - (Number(a.score_ponderado) || 0);
+      }
       if (ordenacao === 'score_desc') {
         const decA = String(a.decisao_recomendada || '').toUpperCase();
         const decB = String(b.decisao_recomendada || '').toUpperCase();
@@ -1475,20 +1505,21 @@ document.addEventListener('DOMContentLoaded', () => {
       return 0;
     });
 
-    const temFiltroAtivo = Boolean(termo || decisao || orgao || prazo || laboratorio || filtrarApenasFavoritos || filtrarApenasNovos7d || (chkOcultarEncerrados && !chkOcultarEncerrados.checked));
+    const temFiltroAtivo = Boolean(termo || decisao || orgao || prazo || laboratorio || protagonismo || filtrarApenasFavoritos || filtrarApenasNovos7d || (chkOcultarEncerrados && !chkOcultarEncerrados.checked));
     if (btnLimparFiltrosTopo) {
       btnLimparFiltrosTopo.style.display = temFiltroAtivo ? 'inline-flex' : 'none';
     }
     const badgeFiltroAtivoEl = document.getElementById('badgeFiltroAtivoTopo');
     if (badgeFiltroAtivoEl) {
       if (temFiltroAtivo) {
-        const qtdAtivos = [termo, decisao, orgao, prazo, laboratorio, filtrarApenasFavoritos, filtrarApenasNovos7d, (chkOcultarEncerrados && !chkOcultarEncerrados.checked)].filter(Boolean).length;
+        const qtdAtivos = [termo, decisao, orgao, prazo, laboratorio, protagonismo, filtrarApenasFavoritos, filtrarApenasNovos7d, (chkOcultarEncerrados && !chkOcultarEncerrados.checked)].filter(Boolean).length;
         badgeFiltroAtivoEl.textContent = `${qtdAtivos} filtro${qtdAtivos > 1 ? 's' : ''} ativo${qtdAtivos > 1 ? 's' : ''} • Limpar ✕`;
         badgeFiltroAtivoEl.style.display = 'inline-flex';
       } else {
         badgeFiltroAtivoEl.style.display = 'none';
       }
     }
+    limiteCardsVisiveis = 24;
     sincronizarChipsComSelects();
     renderizarResultados();
   }
@@ -1579,9 +1610,71 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Direto ICT';
   }
 
+  function atualizarBarraComparador() {
+    if (!barraComparador) return;
+    if (idsComparacao.length === 0) {
+      barraComparador.style.display = 'none';
+      barraComparador.innerHTML = '';
+      return;
+    }
+    barraComparador.style.display = 'flex';
+    barraComparador.innerHTML = `
+      <span>⚖️ <strong>${idsComparacao.length}/3</strong> selecionado${idsComparacao.length > 1 ? 's' : ''}</span>
+      <button type="button" class="botao botao-primario btn-abrir-comparador" ${idsComparacao.length < 2 ? 'disabled' : ''}>Comparar</button>
+      <button type="button" class="botao botao-secundario btn-limpar-comparador">Limpar</button>
+    `;
+    const btnAbrir = barraComparador.querySelector('.btn-abrir-comparador');
+    const btnLimpar = barraComparador.querySelector('.btn-limpar-comparador');
+    if (btnAbrir) btnAbrir.addEventListener('click', abrirModalComparador);
+    if (btnLimpar) btnLimpar.addEventListener('click', () => {
+      idsComparacao = [];
+      atualizarBarraComparador();
+      renderizarCartoes();
+    });
+  }
+
+  function abrirModalComparador() {
+    if (!fundoModalComparador || !conteudoComparadorModal) return;
+    const itens = idsComparacao.map(id => editais.find(e => e.id_edital === id)).filter(Boolean);
+    if (itens.length < 2) {
+      exibirToast('Selecione pelo menos 2 editais para comparar.', 'info');
+      return;
+    }
+    if (tituloModalComparador) tituloModalComparador.textContent = '⚖️ Comparador de Editais CAIS';
+    if (subtituloModalComparador) subtituloModalComparador.textContent = `${itens.length} oportunidades lado a lado`;
+    const linhas = [
+      ['Órgão', ed => escapeHtml(ed.orgao || '—')],
+      ['Nota CAIS', ed => `<strong>${Number(ed.score_ponderado || 0).toFixed(1)}/10</strong>`],
+      ['Decisão', ed => escapeHtml(ed.decisao_recomendada || '—')],
+      ['Recurso / Valor', ed => escapeHtml(ed.valor_financiado || '—')],
+      ['Prazo Final', ed => escapeHtml(ed.prazo_submissao || '—')],
+      ['Contrapartida', ed => escapeHtml(ed.contrapartida || 'Não exigida')],
+      ['Protagonismo', ed => escapeHtml(obterEnquadramentoCurto(ed))],
+      ['Elegibilidade', ed => escapeHtml(ed.publico_elegivel || '—')],
+      ['Ideia CAIS', ed => escapeHtml(ed.ideia_projeto_cais || '—')]
+    ];
+    conteudoComparadorModal.innerHTML = `
+      <div class="wrapper-tabela-comparador">
+        <table class="tabela-comparador">
+          <thead>
+            <tr>
+              <th>Critério</th>
+              ${itens.map(ed => `<th>${escapeHtml(ed.titulo || '')}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${linhas.map(([rotulo, fn]) => `<tr><th>${rotulo}</th>${itens.map(ed => `<td>${fn(ed)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    fundoModalComparador.classList.add('aberto');
+  }
+
   function renderizarCartoes() {
     gridCartoes.innerHTML = '';
-    editaisFiltrados.forEach(ed => {
+    const visiveis = editaisFiltrados.slice(0, limiteCardsVisiveis);
+    visiveis.forEach(ed => {
       const card = document.createElement('article');
       card.className = 'cartao-edital';
 
@@ -1648,11 +1741,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const pctNota = Math.min(100, Math.round(scoreNum * 10));
       let vistoHoje = false;
       try {
-        const vistosArr = JSON.parse(sessionStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
+        const vistosArr = JSON.parse(localStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
         vistoHoje = Array.isArray(vistosArr) && vistosArr.includes(ed.id_edital);
       } catch (_) { }
       const badgeVisto = vistoHoje
-        ? '<span class="badge-tag badge-visto-hoje" title="Edital já aberto nesta sessão">✓ Visto</span>'
+        ? '<span class="meta-visto-discreto" title="Edital já visualizado anteriormente">✓ Visto</span>'
         : '';
       if (vistoHoje) card.classList.add('card-visto-hoje');
 
@@ -1662,12 +1755,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="grupo-badges">
               <button type="button" class="btn-favorito-card ${isFavorito ? 'ativo' : ''}" title="${isFavorito ? 'Remover dos Favoritos da equipe CAIS' : 'Marcar como Favorito / Priorizado pela equipe CAIS'}">${isFavorito ? '★' : '☆'}</button>
               <span class="badge-tag badge-orgao">${escapeHtml(ed.orgao)}</span>
-              <span class="badge-tag badge-enquadramento" title="Enquadramento rápido para o Instituto CAIS">${escapeHtml(enquadramentoCurto)}</span>
               ${badgeSemaforo}
               ${badgeUrgente}
               ${badgeRetificacao}
               ${badgeEtapaInterna}
-              ${badgeVisto}
             </div>
             <div class="nota-circulo nota-circulo-didatica" role="button" tabindex="0" aria-haspopup="dialog" title="Passe o mouse para ver o cálculo ou clique para expandir os critérios">
               <span>Nota ${scoreNum.toFixed(1)}/10</span>
@@ -1676,6 +1767,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <h3 class="titulo-edital" title="${escapeHtml(ed.titulo)}">${tituloFormatado}</h3>
+          <div class="meta-enquadramento-card">
+            <span>${escapeHtml(enquadramentoCurto)}</span>
+            ${badgeVisto}
+          </div>
           <p class="resumo-curto-card" title="${escapeHtml(sinteseCurta)}"><span class="prefixo-didatico-card">Foco CAIS:</span> ${sinteseFormatada}</p>
 
           <div class="pilares-card">
@@ -1693,6 +1788,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="rodape-acao-card">
           <span class="badge-lab-cais" title="Laboratório / Núcleo CAIS com maior aderência técnica">${escapeHtml(labCais)}</span>
           <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-comparar-card ${idsComparacao.includes(ed.id_edital) ? 'ativo' : ''}" title="Selecionar para comparar lado a lado (até 3)">⚖️</button>
             <a href="${escapeHtml(sanitizarUrlSegura(ed.link))}" target="_blank" rel="noopener noreferrer" class="btn-link-direto-card" title="Abrir página oficial do órgão em nova aba">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
@@ -1764,9 +1860,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      const btnCompararCard = card.querySelector('.btn-comparar-card');
+      if (btnCompararCard) {
+        btnCompararCard.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = idsComparacao.indexOf(ed.id_edital);
+          if (idx >= 0) {
+            idsComparacao.splice(idx, 1);
+          } else {
+            if (idsComparacao.length >= 3) {
+              exibirToast('Limite de 3 editais no comparador.', 'info');
+              return;
+            }
+            idsComparacao.push(ed.id_edital);
+          }
+          btnCompararCard.classList.toggle('ativo', idsComparacao.includes(ed.id_edital));
+          atualizarBarraComparador();
+        });
+      }
+
       card.addEventListener('click', () => abrirModal(ed));
       gridCartoes.appendChild(card);
     });
+
+    if (paginacaoCards) {
+      const restantes = editaisFiltrados.length - visiveis.length;
+      if (restantes > 0) {
+        paginacaoCards.style.display = 'flex';
+        paginacaoCards.innerHTML = `<button type="button" class="botao botao-secundario btn-mostrar-mais-cards">Mostrar mais editais (${restantes} restantes)</button>`;
+        const btnMais = paginacaoCards.querySelector('.btn-mostrar-mais-cards');
+        if (btnMais) {
+          btnMais.addEventListener('click', () => {
+            limiteCardsVisiveis += 24;
+            renderizarCartoes();
+          });
+        }
+      } else {
+        paginacaoCards.style.display = 'none';
+        paginacaoCards.innerHTML = '';
+      }
+    }
   }
 
   /**
@@ -1856,6 +1989,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function alternarModo(modo) {
     modoVisualizacao = modo;
+    if (paginacaoCards && modo !== 'cards') {
+      paginacaoCards.style.display = 'none';
+    }
     [
       { btn: btnModoCards, id: 'cards' },
       { btn: btnModoTabela, id: 'tabela' },
@@ -2113,12 +2249,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function abrirModal(ed, preservarAba = false, abaInicial = 'estrategia') {
     if (window._fecharPopoverNota) window._fecharPopoverNota();
     editalSelecionado = ed;
-    // Marca silenciosamente o edital como "Visto" nesta sessão (evita abrir 2x na triagem)
+    // Marca silenciosamente o edital como "Visto" no navegador (persiste entre sessões)
     try {
-      const vistosArr = JSON.parse(sessionStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
+      const vistosArr = JSON.parse(localStorage.getItem('radar_cais_vistos_sessao_v1') || '[]');
       if (Array.isArray(vistosArr) && !vistosArr.includes(ed.id_edital)) {
         vistosArr.push(ed.id_edital);
-        sessionStorage.setItem('radar_cais_vistos_sessao_v1', JSON.stringify(vistosArr.slice(-120)));
+        localStorage.setItem('radar_cais_vistos_sessao_v1', JSON.stringify(vistosArr.slice(-120)));
         if (modoAtual === 'cards') renderizarCards();
       }
     } catch (_) { }
@@ -3799,7 +3935,15 @@ ${ed.parceiros_sugeridos}
 
     const janelaMapa = window.open('', '_blank');
     if (!janelaMapa) {
-      exibirToast('Permita pop-ups no navegador para abrir a tela do Mapa Top 5.', 'error');
+      if (fundoModalComparador && conteudoComparadorModal) {
+        if (tituloModalComparador) tituloModalComparador.textContent = '🗺️ Mapa Top 5 da Semana — CAIS';
+        if (subtituloModalComparador) subtituloModalComparador.textContent = `${vigentes.length} oportunidades vigentes avaliadas em ${hojeBR}`;
+        conteudoComparadorModal.innerHTML = `${cardsTop5Html}${blocoPrazoDefinidoHtml}`;
+        fundoModalComparador.classList.add('aberto');
+        exibirToast('Pop-up bloqueado: exibindo Mapa Top 5 diretamente na tela!', 'info');
+      } else {
+        exibirToast('Permita pop-ups no navegador para abrir a tela do Mapa Top 5.', 'error');
+      }
       return;
     }
 
@@ -6155,7 +6299,11 @@ ${ed.parceiros_sugeridos}
           painelCopilotoRagMl.style.display = estavaOculto ? 'block' : 'none';
           corpoCopilotoRagMl.style.display = estavaOculto ? 'block' : 'none';
           if (textoToggleCopiloto) {
-            textoToggleCopiloto.textContent = estavaOculto ? 'Fechar Assistente' : 'Abrir Assistente Inteligente';
+            textoToggleCopiloto.textContent = estavaOculto ? '✕' : '✕';
+          }
+          if (estavaOculto) {
+            painelCopilotoRagMl.classList.remove('minimizado');
+            if (btnMinimizarCopiloto) btnMinimizarCopiloto.textContent = '—';
           }
           if (btnToggleCorpoCopiloto) {
             btnToggleCorpoCopiloto.setAttribute('aria-expanded', estavaOculto ? 'true' : 'false');
@@ -6241,6 +6389,46 @@ ${ed.parceiros_sugeridos}
         if (inputPerguntaRag) inputPerguntaRag.value = promptTxt;
         executarConsultaRag(promptTxt, true);
       });
+    }
+
+    if (btnMinimizarCopiloto && painelCopilotoRagMl) {
+      btnMinimizarCopiloto.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const min = painelCopilotoRagMl.classList.toggle('minimizado');
+        btnMinimizarCopiloto.textContent = min ? '▢' : '—';
+        btnMinimizarCopiloto.title = min ? 'Restaurar Assistente' : 'Minimizar Assistente';
+      });
+    }
+
+    // Tornar o widget do Assistente IA arrastável pelo cabeçalho (Pointer Events: mouse + touch)
+    const cabecalhoCopiloto = painelCopilotoRagMl ? painelCopilotoRagMl.querySelector('.cabecalho-copiloto-ml') : null;
+    if (cabecalhoCopiloto && painelCopilotoRagMl) {
+      let arrastando = false;
+      let offsetX = 0;
+      let offsetY = 0;
+      cabecalhoCopiloto.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || window.innerWidth <= 768) return;
+        arrastando = true;
+        const rect = painelCopilotoRagMl.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        painelCopilotoRagMl.style.right = 'auto';
+        painelCopilotoRagMl.style.left = `${rect.left}px`;
+        painelCopilotoRagMl.style.top = `${rect.top}px`;
+        cabecalhoCopiloto.setPointerCapture(e.pointerId);
+      });
+      cabecalhoCopiloto.addEventListener('pointermove', (e) => {
+        if (!arrastando) return;
+        const maxLeft = Math.max(8, window.innerWidth - painelCopilotoRagMl.offsetWidth - 8);
+        const maxTop = Math.max(8, window.innerHeight - 64);
+        const novoLeft = Math.min(maxLeft, Math.max(8, e.clientX - offsetX));
+        const novoTop = Math.min(maxTop, Math.max(8, e.clientY - offsetY));
+        painelCopilotoRagMl.style.left = `${novoLeft}px`;
+        painelCopilotoRagMl.style.top = `${novoTop}px`;
+      });
+      const encerrarArraste = () => { arrastando = false; };
+      cabecalhoCopiloto.addEventListener('pointerup', encerrarArraste);
+      cabecalhoCopiloto.addEventListener('pointercancel', encerrarArraste);
     }
   }
 });

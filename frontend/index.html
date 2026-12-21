@@ -330,8 +330,9 @@
           </div>
         </div>
         <div class="cabecalho-copiloto-acoes">
-          <button type="button" class="btn-toggle-copiloto" id="btnToggleCorpoCopiloto" aria-expanded="false">
-            <span id="textoToggleCopiloto">Abrir Assistente Inteligente</span>
+          <button type="button" class="btn-janela-copiloto" id="btnMinimizarCopiloto" title="Minimizar / Restaurar Assistente" aria-label="Minimizar Assistente">—</button>
+          <button type="button" class="btn-toggle-copiloto" id="btnToggleCorpoCopiloto" aria-expanded="false" title="Fechar Assistente">
+            <span id="textoToggleCopiloto">✕</span>
           </button>
         </div>
       </div>
@@ -600,6 +601,7 @@
             <label for="selectOrdenacao">Ordenação:</label>
             <select id="selectOrdenacao">
               <option value="score_desc">Maior Score Ponderado</option>
+              <option value="prioridade_pratica">Prioridade Prática (Com Prazo + Nota)</option>
               <option value="prazo_asc">Prazo de Submissão Mais Próximo</option>
               <option value="orgao_asc">Órgão Fomentador (A–Z)</option>
             </select>
@@ -609,6 +611,7 @@
 
       <!-- MODO CARTÕES -->
       <div class="grid-cartoes" id="gridCartoes"></div>
+      <div class="paginacao-cards" id="paginacaoCards" style="display:none;"></div>
 
       <!-- MODO TABELA -->
       <div class="wrapper-tabela" id="wrapperTabela" style="display:none;">
@@ -723,11 +726,14 @@
             </div>
           </div>
 
-          <!-- CRONOGRAMA OFICIAL EXTRAÍDO DO EDITAL / PDF -->
-          <div class="faixa-cronograma-modal" id="boxCronogramaModal">
-            <span class="label-cronograma-modal">📅 Cronograma Oficial do Edital:</span>
-            <span class="texto-cronograma-modal" id="modalCronogramaEtapas">—</span>
-          </div>
+          <!-- CRONOGRAMA OFICIAL EXTRAÍDO DO EDITAL / PDF (COLAPSÁVEL) -->
+          <details class="bloco-colapsavel-modal">
+            <summary class="resumo-colapsavel-modal">📅 Ver cronograma oficial do edital</summary>
+            <div class="faixa-cronograma-modal" id="boxCronogramaModal" style="margin-top:8px;">
+              <span class="label-cronograma-modal">📅 Cronograma Oficial do Edital:</span>
+              <span class="texto-cronograma-modal" id="modalCronogramaEtapas">—</span>
+            </div>
+          </details>
 
           <!-- GRADE DUPLA NO TOPO: RESUMO OBJETIVO + POR QUE VALE A PENA -->
           <div class="grid-resumo-justificativa">
@@ -842,8 +848,11 @@
             <div class="veredito-badge-grande" id="modalDecisaoFinal">AVALIAR COM PARCEIROS</div>
           </div>
 
-          <!-- DIAGNÓSTICO PREDITIVO DE MACHINE LEARNING + CLUSTER DE REAPROVEITAMENTO -->
-          <div class="box-predicao-ml-modal" id="boxPredicaoMlModal"></div>
+          <!-- DIAGNÓSTICO PREDITIVO DE MACHINE LEARNING + CLUSTER DE REAPROVEITAMENTO (COLAPSÁVEL) -->
+          <details class="bloco-colapsavel-modal">
+            <summary class="resumo-colapsavel-modal">🤖 Ver diagnóstico preditivo (ML) e reaproveitamento</summary>
+            <div class="box-predicao-ml-modal" id="boxPredicaoMlModal" style="margin-top:8px;"></div>
+          </details>
         </div>
 
         <!-- ABA 3: CHECKLIST DE DOCUMENTOS & GESTÃO INTERNA CAIS -->
@@ -1119,6 +1128,22 @@
           <span class="badge-tag badge-encerrado">● NO-GO &lt; 5.5 / vencido</span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="barra-comparador" id="barraComparador" style="display:none;"></div>
+
+  <!-- MODAL COMPARADOR LADO A LADO / MAPA NATIVO -->
+  <div class="fundo-modal" id="fundoModalComparador" role="dialog" aria-modal="true" aria-labelledby="tituloModalComparador">
+    <div class="conteudo-modal" style="max-width:1040px;">
+      <div class="topo-modal">
+        <div>
+          <h2 class="titulo-modal" id="tituloModalComparador">⚖️ Comparador de Editais CAIS</h2>
+          <div class="meta-modal" id="subtituloModalComparador">Análise lado a lado para decisão Go / No-Go</div>
+        </div>
+        <button class="btn-fechar-modal" id="btnFecharComparador" type="button" title="Fechar (ESC)">&times;</button>
+      </div>
+      <div class="corpo-modal" id="conteudoComparadorModal"></div>
     </div>
   </div>
 

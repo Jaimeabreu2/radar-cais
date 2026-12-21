@@ -8491,3 +8491,389 @@ body {
     display: none;
   }
 }
+
+.meta-enquadramento-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.meta-visto-discreto {
+  color: #059669;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* Etapa 2: Blocos secundários colapsáveis no Modal */
+.bloco-colapsavel-modal {
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  margin-bottom: 12px;
+}
+
+.resumo-colapsavel-modal {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0B2545;
+  user-select: none;
+}
+
+/* Etapa 2: Assistente IA como Drawer lateral deslizante */
+#painelCopilotoRagMl.painel-copiloto-ml {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  width: min(410px, calc(100vw - 24px));
+  min-width: 320px;
+  max-width: 92vw;
+  min-height: 220px;
+  max-height: calc(100dvh - 32px);
+  height: 460px;
+  margin: 0;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #1E293B 0%, #263449 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  overflow: auto;
+  resize: both;
+  z-index: 1250;
+  box-shadow: 0 22px 54px rgba(9, 17, 30, 0.42), 0 4px 16px rgba(9, 17, 30, 0.22);
+  color: #E2E8F0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+#painelCopilotoRagMl.painel-copiloto-ml.minimizado {
+  width: 270px !important;
+  min-width: 240px !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  resize: none !important;
+  overflow: hidden !important;
+}
+
+#painelCopilotoRagMl.painel-copiloto-ml.minimizado .corpo-copiloto-ml {
+  display: none !important;
+}
+
+#painelCopilotoRagMl .cabecalho-copiloto-acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#painelCopilotoRagMl .btn-janela-copiloto,
+#painelCopilotoRagMl .btn-toggle-copiloto {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#painelCopilotoRagMl .btn-janela-copiloto:hover,
+#painelCopilotoRagMl .btn-toggle-copiloto:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+#painelCopilotoRagMl .cabecalho-copiloto-ml {
+  background: linear-gradient(135deg, #172133 0%, #1E2B42 100%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+  padding: 12px 18px;
+  gap: 10px;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+#painelCopilotoRagMl .cabecalho-copiloto-ml:active {
+  cursor: grabbing;
+}
+
+#painelCopilotoRagMl .badge-ia-novo {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #93C5FD !important;
+  border: 1px solid rgba(147, 197, 253, 0.30) !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+}
+
+#painelCopilotoRagMl .cabecalho-copiloto-esquerda {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+#painelCopilotoRagMl .titulo-copiloto-ml {
+  display: none;
+}
+
+#painelCopilotoRagMl .parecer-rag-pills {
+  display: none;
+}
+
+#painelCopilotoRagMl .corpo-copiloto-ml {
+  background: transparent !important;
+  padding: 16px 18px 20px !important;
+}
+
+#painelCopilotoRagMl .abas-assistente-didatico {
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+#painelCopilotoRagMl .aba-assistente-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #CBD5E1 !important;
+}
+
+#painelCopilotoRagMl .aba-assistente-btn.ativa {
+  background: rgba(59, 130, 246, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  color: #EFF6FF !important;
+}
+
+#painelCopilotoRagMl .caixa-input-rag .botao-primario {
+  background: rgba(37, 99, 235, 0.85) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#painelCopilotoRagMl .btn-config-gemini {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #CBD5E1 !important;
+}
+
+#painelCopilotoRagMl .caixa-input-rag input {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border: 1px solid rgba(148, 163, 184, 0.30) !important;
+  color: #F1F5F9 !important;
+}
+
+#painelCopilotoRagMl .caixa-input-rag input::placeholder {
+  color: #94A3B8 !important;
+}
+
+#painelCopilotoRagMl .coluna-rag-box,
+#painelCopilotoRagMl .coluna-ml-box {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+#painelCopilotoRagMl .chips-prompts-rag {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 2px;
+  margin-top: 10px;
+  scrollbar-width: none;
+}
+
+#painelCopilotoRagMl .chips-prompts-rag::-webkit-scrollbar {
+  display: none;
+}
+
+#painelCopilotoRagMl .chip-prompt-ia {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #CBD5E1 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  padding: 6px 11px;
+}
+
+#painelCopilotoRagMl .chip-prompt-ia.ativo,
+#painelCopilotoRagMl .chip-prompt-ia:hover {
+  background: rgba(59, 130, 246, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  color: #EFF6FF !important;
+}
+
+#painelCopilotoRagMl .parecer-rag-box {
+  background: rgba(51, 65, 85, 0.50) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-left: 3px solid #60A5FA !important;
+  color: #E2E8F0 !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+#painelCopilotoRagMl .pill-rag-meta,
+#painelCopilotoRagMl .badge-match-rag,
+#painelCopilotoRagMl .card-recuperado-rag .badge-tag,
+#painelCopilotoRagMl .card-recuperado-rag .nota-circulo {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+
+#painelCopilotoRagMl .badge-match-rag {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #86EFAC !important;
+  border-color: rgba(74, 222, 128, 0.30) !important;
+}
+
+#painelCopilotoRagMl .grade-recuperados-rag {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  margin-top: 12px;
+}
+
+#painelCopilotoRagMl .card-recuperado-rag {
+  background: rgba(51, 65, 85, 0.45) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-left: 3px solid #60A5FA !important;
+  border-radius: 12px !important;
+  padding: 13px 15px !important;
+  box-shadow: 0 4px 12px rgba(9, 17, 30, 0.18) !important;
+}
+
+#painelCopilotoRagMl .card-recuperado-rag:hover {
+  background: rgba(51, 65, 85, 0.68) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#painelCopilotoRagMl .titulo-card-rag {
+  color: #F1F5F9 !important;
+}
+
+#painelCopilotoRagMl .resumo-card-rag {
+  color: #CBD5E1 !important;
+}
+
+#painelCopilotoRagMl .rodape-card-rag {
+  color: #93C5FD !important;
+  border-top-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+@media (max-width: 768px) {
+  #painelCopilotoRagMl.painel-copiloto-ml {
+    top: 64px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100vw - 16px) !important;
+    min-width: 0;
+    max-height: calc(100dvh - 80px);
+    resize: none;
+  }
+}
+
+#painelCopilotoRagMl .card-recuperado-rag:hover {
+  border-color: #0284C7 !important;
+  border-left-color: #0284C7 !important;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16) !important;
+  transform: translateY(-1px);
+}
+
+/* Etapa 3: Paginação, Comparador e Responsividade */
+.paginacao-cards {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0 8px;
+}
+
+.btn-comparar-card {
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-comparar-card.ativo {
+  background: #0B2545;
+  border-color: #0B2545;
+  color: #FFFFFF;
+}
+
+.barra-comparador {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1150;
+  background: #0B2545;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(9, 29, 54, 0.35);
+  max-width: 94vw;
+}
+
+.tabela-comparador {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-comparador th,
+.tabela-comparador td {
+  border: 1px solid #E2E8F0;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela-comparador th {
+  background: #F1F5F9;
+  color: #0B2545;
+  width: 150px;
+}
+
+.wrapper-tabela-comparador {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .barra-comparador {
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .tabela-comparador th {
+    width: 110px;
+    font-size: 12px;
+  }
+}
+
+/* Evita quebra de linha no botão principal do rodapé do card */
+.rodape-acao-card .btn-ver-detalhes-card {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rodape-acao-card .badge-lab-cais {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
