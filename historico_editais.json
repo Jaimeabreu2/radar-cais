@@ -1,5 +1,5 @@
 {
-  "ultima_execucao": "2026-12-21T08:04:50.141528-03:00",
+  "ultima_execucao": "2026-12-21T12:11:35.577588-03:00",
   "editais": {
     "97cdc23387068d1a": {
       "id_edital": "97cdc23387068d1a",
@@ -3042,12 +3042,12 @@
       "contrapartida": "Não exigida (Remuneração direta por contrato público de prestação/P&D)",
       "publico_elegivel": "Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).",
       "resumo_objetivo": "Órgão Comprador: SANTA CATARINA TRIBUNAL DE JUSTICA (SC). Modalidade: Pregão - Eletrônico. Objeto: Contratação de serviços contínuos com regime de dedicação exclusiva de mão de obra de apoio na área de desenvolvimento, manutenção, sustentação, integração, automação, segurança da informação, infraest",
-      "nota_aderencia": 8.4,
-      "nota_financeira": 8.2,
-      "nota_complexidade": 3.8,
-      "nota_chance_aprovacao": 7.8,
-      "prioridade": "Média",
-      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "nota_aderencia": 6.4,
+      "nota_financeira": 7.2,
+      "nota_complexidade": 5.5,
+      "nota_chance_aprovacao": 6.0,
+      "prioridade": "Baixa",
+      "decisao_recomendada": "NO-GO (Monitorar)",
       "ideia_projeto_cais": "Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.",
       "parceiros_sugeridos": "Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.",
       "justificativa_cais": "Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.",
@@ -3056,7 +3056,7 @@
       "prazo_verificado_fonte": true,
       "valor_verificado_fonte": true,
       "categoria_fomento": "compras_publicas",
-      "score_ponderado": 7.88,
+      "score_ponderado": 6.18,
       "origem": "REAL"
     },
     "cf8f144cd0c3e235": {
@@ -3070,12 +3070,12 @@
       "contrapartida": "Não exigida (Remuneração direta por contrato público de prestação/P&D)",
       "publico_elegivel": "Empresas de TIC e Consórcios Tecnológicos com ICTs (CAIS pode atuar como ICT parceira de P&D ou via Art. 75, XV da Lei 14.133).",
       "resumo_objetivo": "Órgão Comprador: SECRETARIA DE ESTADO DA ADMINISTRACAO (SC). Modalidade: Concorrência - Eletrônica. Objeto: Contratação de serviços de manutenção corretiva, evolutiva e preventiva do Sistema Integrado de Planejamento e Gestão Fiscal do Estado de Santa Catarina – SIGEF/SC (Item 1); o projeto estrutur",
-      "nota_aderencia": 8.4,
-      "nota_financeira": 8.2,
-      "nota_complexidade": 3.8,
-      "nota_chance_aprovacao": 7.8,
-      "prioridade": "Média",
-      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "nota_aderencia": 6.4,
+      "nota_financeira": 7.2,
+      "nota_complexidade": 5.5,
+      "nota_chance_aprovacao": 6.0,
+      "prioridade": "Baixa",
+      "decisao_recomendada": "NO-GO (Monitorar)",
       "ideia_projeto_cais": "Articular participação técnica do Instituto CAIS (isoladamente quando elegível como ICT sem fins lucrativos ou como subcontratado/consórcio de P&D em IA e Software) para entrega da solução digital demandada.",
       "parceiros_sugeridos": "Equipes de Engenharia de Software, IA e Nuvem do Instituto CAIS, startups/empresas de TIC parceiras e laboratórios da UECE.",
       "justificativa_cais": "Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial.",
@@ -3084,7 +3084,7 @@
       "prazo_verificado_fonte": true,
       "valor_verificado_fonte": true,
       "categoria_fomento": "compras_publicas",
-      "score_ponderado": 7.88,
+      "score_ponderado": 6.18,
       "origem": "REAL"
     },
     "60fe02d698c15524": {
@@ -3121,18 +3121,18 @@
       "titulo": "Linhas de Cuidado na Saúde Suplementar SESI e ANS (SESI) Apoiar e financiar projetos no contexto da operacionalização de linhas de cuidados na saúde suplementar.",
       "link": "https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/linhas-de-cuidado-na-saude-suplementar-sesi-e-ans-/",
       "prazo_submissao": "27/07/2026",
-      "cronograma_etapas": "Submissão na Plataforma Inovação para a Indústria até 27/07/2026 • Seleção técnica SESI/SENAI",
+      "cronograma_etapas": "Prazo de submissão na Plataforma SENAI: 27/07/2026",
       "valor_financiado": "R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto",
       "contrapartida": "Conforme regras da chamada industrial parceira (econômica/financeira)",
       "publico_elegivel": "Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).",
-      "resumo_objetivo": "Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.",
-      "nota_aderencia": 9.0,
-      "nota_financeira": 8.4,
-      "nota_complexidade": 3.0,
-      "nota_chance_aprovacao": 8.4,
+      "resumo_objetivo": "Chamada SESI e ANS para apoiar e financiar projetos no contexto da operacionalização de linhas de cuidado na saúde suplementar.",
+      "nota_aderencia": 8.7,
+      "nota_financeira": 8.3,
+      "nota_complexidade": 3.2,
+      "nota_chance_aprovacao": 8.1,
       "prioridade": "Baixa",
       "decisao_recomendada": "NO-GO (Prazo Encerrado)",
-      "ideia_projeto_cais": "Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.",
+      "ideia_projeto_cais": "Desenvolver plataforma de inteligência de dados e IA para coordenação de linhas de cuidado, predição de risco assistencial e interoperabilidade na saúde suplementar.",
       "parceiros_sugeridos": "FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.",
       "justificativa_cais": "Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.",
       "data_descoberta": "21/12/2026",
@@ -3140,7 +3140,7 @@
       "prazo_verificado_fonte": true,
       "valor_verificado_fonte": true,
       "categoria_fomento": "editais_pdi",
-      "score_ponderado": 8.43,
+      "score_ponderado": 8.19,
       "origem": "REAL"
     },
     "2bbf674d5a9f9b94": {
@@ -3149,18 +3149,18 @@
       "titulo": "INOVA MES (SESI) Apoiar e financiar projetos que potencialize o atendimento à missão, à proposta de valor, aos objetivos e aos eixos de atuação do MES.",
       "link": "https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/inova-mes/",
       "prazo_submissao": "Fluxo Contínuo",
-      "cronograma_etapas": "Submissão na Plataforma Inovação para a Indústria até 27/07/2026 • Seleção técnica SESI/SENAI",
+      "cronograma_etapas": "Prazo de submissão na Plataforma SENAI: Fluxo Contínuo",
       "valor_financiado": "R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto",
       "contrapartida": "Conforme regras da chamada industrial parceira (econômica/financeira)",
       "publico_elegivel": "Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).",
-      "resumo_objetivo": "Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.",
-      "nota_aderencia": 9.0,
-      "nota_financeira": 8.4,
+      "resumo_objetivo": "Chamada INOVA MES (SESI) para apoiar e financiar projetos que potencializem o atendimento à missão, à proposta de valor e aos eixos de atuação do MES.",
+      "nota_aderencia": 8.4,
+      "nota_financeira": 8.2,
       "nota_complexidade": 3.0,
-      "nota_chance_aprovacao": 8.4,
-      "prioridade": "Alta",
-      "decisao_recomendada": "GO (Submeter Proposta)",
-      "ideia_projeto_cais": "Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.",
+      "nota_chance_aprovacao": 8.0,
+      "prioridade": "Média",
+      "decisao_recomendada": "AVALIAR COM PARCEIRO",
+      "ideia_projeto_cais": "Desenvolver soluções digitais, agentes de IA e painéis analíticos para potencializar serviços educacionais, culturais e de inovação social no ecossistema SESI/MES.",
       "parceiros_sugeridos": "FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.",
       "justificativa_cais": "Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.",
       "data_descoberta": "21/12/2026",
@@ -3168,7 +3168,63 @@
       "prazo_verificado_fonte": true,
       "valor_verificado_fonte": true,
       "categoria_fomento": "editais_pdi",
-      "score_ponderado": 8.43,
+      "score_ponderado": 8.05,
+      "origem": "REAL"
+    },
+    "e6ea5ba7281e8ae7": {
+      "id_edital": "e6ea5ba7281e8ae7",
+      "orgao": "CNPq",
+      "titulo": "CNPq / MCTI / FNDCT (CT-HIDRO) — Chamada nº 27/2026: Vulnerabilidades em Eventos Climáticos Extremos",
+      "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026",
+      "prazo_submissao": "01/02/2027",
+      "cronograma_etapas": "Prazo limite de submissão verificado na fonte oficial: 01/02/2027",
+      "valor_financiado": "R$ 150,9 milhões globais (R$ 2,0M a R$ 5,0M por projeto)",
+      "contrapartida": "Parceria obrigatória com prefeituras ou consórcios municipais (Termo de Anuência Prévia); sem contrapartida financeira da ICT",
+      "publico_elegivel": "Pesquisadores doutores vinculados a ICTs (CAIS/UECE) em rede interinstitucional obrigatória e parceria com gestores públicos municipais.",
+      "resumo_objetivo": "Apoio a projetos de PD&I (Programa SOS Clima Brasil / FNDCT) voltados à identificação de vulnerabilidades locais e soluções tecnológicas para eventos climáticos extremos.",
+      "nota_aderencia": 9.1,
+      "nota_financeira": 9.2,
+      "nota_complexidade": 4.2,
+      "nota_chance_aprovacao": 8.0,
+      "prioridade": "Alta",
+      "decisao_recomendada": "GO (Submeter Proposta)",
+      "ideia_projeto_cais": "Desenvolver plataforma de IA, Gêmeos Digitais e sensores IoT para mapeamento de vulnerabilidades, alerta precoce e resiliência a eventos climáticos extremos em municípios do Ceará.",
+      "parceiros_sugeridos": "FUNCEME, Defesa Civil, Prefeituras e Consórcios Municipais do Ceará, UECE e Laboratórios de IA e IoT do CAIS.",
+      "justificativa_cais": "Alto volume por projeto (R$ 2M a R$ 5M) e diretriz de destinação mínima de 30% dos recursos para Norte, Nordeste e Centro-Oeste.",
+      "data_descoberta": "21/12/2026",
+      "data_atualizacao": "21/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": true,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 8.35,
+      "origem": "REAL"
+    },
+    "60c857c0f7fee6f4": {
+      "id_edital": "60c857c0f7fee6f4",
+      "orgao": "CNPq",
+      "titulo": "Chamada Pública MCTI/CNPq/ICISTE N° 40/2026",
+      "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-40-2026/chamada-publica-cnpq-N-40-2026",
+      "prazo_submissao": "15/02/2027",
+      "cronograma_etapas": "Datas do Cronograma Oficial: 21/12/2026 • 04/01/2027 • 15/02/2027 • 23/03/2027 • 05/04/2027 (Prazo limite: 15/02/2027)",
+      "valor_financiado": "R$ 4.200.000,00",
+      "contrapartida": "Não exigida",
+      "publico_elegivel": "Pesquisadores com título de doutor vinculados a ICTs e centros de pesquisa nacionais",
+      "resumo_objetivo": "Chamada Pública MCTI/CNPq/ICISTE N° 40/2026 Publicado em 21/12/2026 10h07 Atualizado em 21/12/2026 10h10 Apoiar até 3 (três) projetos conjuntos de pesquisa entre grupos brasileiros e russos, que visem contribuir para o desenvolvimento científico, tecnológico e a inovação dos dois países, nas seguint",
+      "nota_aderencia": 8.8,
+      "nota_financeira": 8.0,
+      "nota_complexidade": 3.5,
+      "nota_chance_aprovacao": 8.5,
+      "prioridade": "Alta",
+      "decisao_recomendada": "GO (Submeter Proposta)",
+      "ideia_projeto_cais": "Inovação Cooperativa ICT-Empresa com atração e inserção de Mestres e Doutores em Linhas de Pesquisa Aplicada em IA e Semicondutores.",
+      "parceiros_sugeridos": "UECE, Grupos de Pesquisa do LDI e Empresas Conveniadas ao CAIS.",
+      "justificativa_cais": "Fomento direto a capital humano qualificado, bolsas de pesquisa aplicada e desenvolvimento científico de base.",
+      "data_descoberta": "21/12/2026",
+      "data_atualizacao": "21/12/2026",
+      "prazo_verificado_fonte": true,
+      "valor_verificado_fonte": true,
+      "categoria_fomento": "editais_pdi",
+      "score_ponderado": 8.22,
       "origem": "REAL"
     }
   },
@@ -3298,9 +3354,9 @@
       "ultimo_erro": "",
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 5,
-      "novos_extraidos": 1,
+      "novos_extraidos": 2,
       "media_7_ciclos": 5.0,
-      "latencia_ms": 1073,
+      "latencia_ms": 2100,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3315,7 +3371,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.14,
-      "latencia_ms": 702,
+      "latencia_ms": 720,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3330,7 +3386,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 831,
+      "latencia_ms": 1296,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3345,7 +3401,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 913,
+      "latencia_ms": 1277,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3390,7 +3446,7 @@
       "itens_brutos_portal": 1,
       "novos_extraidos": 0,
       "media_7_ciclos": 1.0,
-      "latencia_ms": 2861,
+      "latencia_ms": 3805,
       "status_codigo": 200,
       "estado": "OK",
       "tipo_anomalia": "QUEDA_ABRUPTA_VOLUME"
@@ -3406,7 +3462,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.43,
-      "latencia_ms": 2535,
+      "latencia_ms": 2335,
       "status_codigo": 200,
       "estado": "OK",
       "tipo_anomalia": "ZERO_BRUTO_COM_HTTP_200"
@@ -3422,7 +3478,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 318,
+      "latencia_ms": 376,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3452,7 +3508,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 5958,
+      "latencia_ms": 5671,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3467,7 +3523,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 8440,
+      "latencia_ms": 8545,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3482,7 +3538,7 @@
       "itens_brutos_portal": 2,
       "novos_extraidos": 0,
       "media_7_ciclos": 2.0,
-      "latencia_ms": 8419,
+      "latencia_ms": 8384,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3497,7 +3553,7 @@
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 310,
+      "latencia_ms": 613,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3510,9 +3566,9 @@
       "ultimo_erro": "",
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 28,
-      "novos_extraidos": 11,
-      "media_7_ciclos": 25.5,
-      "latencia_ms": 35936,
+      "novos_extraidos": 0,
+      "media_7_ciclos": 26.33,
+      "latencia_ms": 990,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3525,24 +3581,24 @@
       "ultimo_erro": "",
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 3,
-      "novos_extraidos": 3,
+      "novos_extraidos": 0,
       "media_7_ciclos": 3.0,
-      "latencia_ms": 12987,
+      "latencia_ms": 3375,
       "status_codigo": 200,
       "estado": "OK"
     },
     "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-funtec": {
       "orgao": "BNDES Funtec",
       "url": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-funtec",
-      "falhas_consecutivas": 1,
+      "falhas_consecutivas": 0,
       "ultima_verificacao": "21/12/2026",
-      "ultimo_sucesso": "14/12/2026",
-      "ultimo_erro": "HTTPSConnectionPool(host='www.bndes.gov.br', port=443): Max retries exceeded with url: /wps/portal/site/home/financiamento/produto/bndes-funtec (Caused by NewConnectionError(\"HTTPS",
+      "ultimo_sucesso": "21/12/2026",
+      "ultimo_erro": "",
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 1,
-      "novos_extraidos": 1,
+      "novos_extraidos": 0,
       "media_7_ciclos": 1.0,
-      "latencia_ms": 3324,
+      "latencia_ms": 1027,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3571,8 +3627,8 @@
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 1,
       "novos_extraidos": 0,
-      "media_7_ciclos": 3.0,
-      "latencia_ms": 1687,
+      "media_7_ciclos": 2.33,
+      "latencia_ms": 1853,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3692,14 +3748,14 @@
       "orgao": "CEMIG (PDI / PEE ANEEL)",
       "url": "https://www.cemig.com.br/chamada-publica/",
       "falhas_consecutivas": 0,
-      "ultima_verificacao": "20/12/2026",
-      "ultimo_sucesso": "20/12/2026",
+      "ultima_verificacao": "21/12/2026",
+      "ultimo_sucesso": "21/12/2026",
       "ultimo_erro": "",
       "zeros_consecutivos": 0,
       "itens_brutos_portal": 0,
       "novos_extraidos": 0,
       "media_7_ciclos": 0.0,
-      "latencia_ms": 2087,
+      "latencia_ms": 2200,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3714,7 +3770,7 @@
       "itens_brutos_portal": 2,
       "novos_extraidos": 2,
       "media_7_ciclos": 2.0,
-      "latencia_ms": 2335,
+      "latencia_ms": 2131,
       "status_codigo": 200,
       "estado": "OK"
     },
@@ -3729,7 +3785,7 @@
       "itens_brutos_portal": 1,
       "novos_extraidos": 0,
       "media_7_ciclos": 1.0,
-      "latencia_ms": 1352,
+      "latencia_ms": 961,
       "status_codigo": 200,
       "estado": "OK"
     }
@@ -3805,6 +3861,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 8440
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 8545
       }
     ],
     "https://www.ce.gov.br/etice/pre-qualificacao-permanente/": [
@@ -3877,6 +3940,13 @@
         "itens_brutos_portal": 2,
         "novos_extraidos": 0,
         "latencia_ms": 8419
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 2,
+        "novos_extraidos": 0,
+        "latencia_ms": 8384
       }
     ],
     "https://petrobras.com.br/inovacao-e-tecnologia": [
@@ -3949,6 +4019,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 831
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 1296
       }
     ],
     "https://www.finep.gov.br/chamadas-publicas": [
@@ -4021,6 +4098,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 702
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 720
       }
     ],
     "https://www.gov.br/capes/pt-br/centrais-de-conteudo/editais": [
@@ -4093,6 +4177,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 913
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 1277
       }
     ],
     "https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/pesquisa-desenvolvimento-inovacao": [
@@ -4165,6 +4256,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 0
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 0
       }
     ],
     "https://www.gov.br/mme/pt-br/composicao/secretaria-nacional-de-transicao-energetica-e-planejamento-sntep": [
@@ -4226,6 +4324,13 @@
       },
       {
         "data": "20/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 0
+      },
+      {
+        "data": "21/12/2026",
         "estado": "OK",
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
@@ -4325,6 +4430,13 @@
         "itens_brutos_portal": 5,
         "novos_extraidos": 1,
         "latencia_ms": 1073
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 5,
+        "novos_extraidos": 2,
+        "latencia_ms": 2100
       }
     ],
     "https://www.gov.br/transferegov/pt-br/comunicados/cronogramas-de-emendas-parlamentares": [
@@ -4397,6 +4509,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 318
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 376
       }
     ],
     "https://pncp.gov.br/api/search/": [
@@ -4469,6 +4588,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 2535
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 2335
       }
     ],
     "https://www.cemig.com.br/chamada-publica/": [
@@ -4534,6 +4660,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 2087
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 2200
       }
     ],
     "https://montenegro.funcap.ce.gov.br/sugba/script/id_solicitacao.php?cnpj=00078007000126": [
@@ -4606,6 +4739,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 5958
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 5671
       }
     ],
     "https://ped.celesc.com.br/chamadas-publicas/": [
@@ -4694,6 +4834,13 @@
         "itens_brutos_portal": 1,
         "novos_extraidos": 0,
         "latencia_ms": 2861
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 1,
+        "novos_extraidos": 0,
+        "latencia_ms": 3805
       }
     ],
     "https://sebrae.com.br/subsites/catalisa-ict": [
@@ -4717,6 +4864,13 @@
         "itens_brutos_portal": 0,
         "novos_extraidos": 0,
         "latencia_ms": 310
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 0,
+        "novos_extraidos": 0,
+        "latencia_ms": 613
       }
     ],
     "https://www.gov.br/mcti/pt-br": [
@@ -4756,6 +4910,13 @@
         "itens_brutos_portal": 1,
         "novos_extraidos": 0,
         "latencia_ms": 1687
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 1,
+        "novos_extraidos": 0,
+        "latencia_ms": 1853
       }
     ],
     "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/bndes-funtec": [
@@ -4772,6 +4933,13 @@
         "itens_brutos_portal": 1,
         "novos_extraidos": 1,
         "latencia_ms": 3324
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 1,
+        "novos_extraidos": 0,
+        "latencia_ms": 1027
       }
     ],
     "https://bidlab.org/": [
@@ -4831,6 +4999,13 @@
         "itens_brutos_portal": 3,
         "novos_extraidos": 3,
         "latencia_ms": 12987
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 3,
+        "novos_extraidos": 0,
+        "latencia_ms": 3375
       }
     ],
     "https://confap.org.br/": [
@@ -4879,6 +5054,13 @@
         "itens_brutos_portal": 28,
         "novos_extraidos": 11,
         "latencia_ms": 35936
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 28,
+        "novos_extraidos": 0,
+        "latencia_ms": 990
       }
     ],
     "https://embrapii.org.br/transparencia/#chamadas": [
@@ -4937,6 +5119,13 @@
         "itens_brutos_portal": 2,
         "novos_extraidos": 2,
         "latencia_ms": 2335
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 2,
+        "novos_extraidos": 2,
+        "latencia_ms": 2131
       }
     ],
     "https://www.neoenergia.com/inovacao/programas/perseo/startups": [
@@ -4988,6 +5177,13 @@
         "itens_brutos_portal": 1,
         "novos_extraidos": 0,
         "latencia_ms": 1352
+      },
+      {
+        "data": "21/12/2026",
+        "estado": "OK",
+        "itens_brutos_portal": 1,
+        "novos_extraidos": 0,
+        "latencia_ms": 961
       }
     ]
   }

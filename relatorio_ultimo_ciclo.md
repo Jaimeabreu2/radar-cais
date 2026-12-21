@@ -1,9 +1,9 @@
 # Radar de Inteligência de Editais e Fomento — Instituto CAIS (21/12/2026)
-**Ciclos executados:** Diaria, Semanal | **Novos editais:** 5 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
+**Ciclos executados:** Diaria, Semanal | **Novos editais:** 4 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (134 ms)
-- **Base JSON Pública:** OK (107 editais publicados | 54 vigentes)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (267 ms)
+- **Base JSON Pública:** OK (109 editais publicados | 56 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
 
 ## 🏆 Mapa Top 5 da Semana — Maiores Aderências CAIS
@@ -33,11 +33,10 @@
 
 | Órgão | Oportunidade | Prazo | Valor | Score Final | Decisão Recomendada |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **EMBRAPII** | [EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital) | **8.59/10** | GO (Submeter Proposta) |
-| **SENAI / Plataforma Inovação para a Indústria** | [Linhas de Cuidado na Saúde Suplementar SESI e ANS (SESI) Apoiar e...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/linhas-de-cuidado-na-saude-suplementar-sesi-e-ans-/) | 27/07/2026 | R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto | **8.43/10** | NO-GO (Prazo Encerrado) |
-| **SENAI / Plataforma Inovação para a Indústria** | [INOVA MES (SESI) Apoiar e financiar projetos que potencialize o a...](https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/inova-mes/) | Fluxo Contínuo | R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto | **8.43/10** | GO (Submeter Proposta) |
-| **CNPq** | [CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científi...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | Custeio Não Reembolsável para Eventos (ver PDF do edital) | **8.24/10** | GO (Submeter Proposta) |
+| **CNPq** | [CNPq / MCTI / FNDCT (CT-HIDRO) — Chamada nº 27/2026: Vulnerabilid...](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026) | 01/02/2027 | R$ 150,9 milhões globais (R$ 2,0M a R$ 5,0M por projeto) | **8.35/10** | GO (Submeter Proposta) |
+| **CNPq** | [Chamada Pública MCTI/CNPq/ICISTE N° 40/2026](https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-40-2026/chamada-publica-cnpq-N-40-2026) | 15/02/2027 | R$ 4.200.000,00 | **8.22/10** | GO (Submeter Proposta) |
 | **EMBRAPII** | [EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)](https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/) | Consultar cronograma no edital | Recursos PPI/MCTI para Centros de Competência (ver PDF do edital) | **7.36/10** | AVALIAR COM PARCEIRO |
+| **EMBRAPII** | [EMBRAPII / MEC — Chamada Pública de Unidades EMBRAPII nº 01/2026 ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | R$ 9,0 milhões globais (até R$ 3,0 milhões por Unidade IF) | **3.55/10** | NO-GO (Monitorar) |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
 ### [PNCP — Compras Públicas] CPSI (Marco Legal da Inovação) — SECRETARIA DA FAZENDA DO ESTADO DO PIAUI (PI): Edital nº 19/2026 (Licitação especial para celebração de Contrato(s) Público(s) de Solução Inovadora – CPSI para contratação de pe
@@ -46,51 +45,29 @@
 - **Score Ponderado:** 8.67/10 | **Decisão:** GO (Submeter Proposta)
 
 ## 🎯 Análise Detalhada (Framework CAIS de 5 Etapas)
-### 1. [EMBRAPII] EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades EMBRAPII (nº 03/2025)
-- **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/
-- **Prazo de Submissão:** Consultar cronograma no edital | **Valor Financiado:** Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital)
-- **Contrapartida:** 1/3 EMBRAPII + 1/3 Empresas Industriais contratantes + 1/3 econômico da ICT | **Público Elegível:** Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS/UECE) que comprovem histórico de contratos de P&D executados com empresas nos últimos 3 anos.
-- **Matriz de Scoring:** Score Final **8.59/10** (Aderência: 9.5/10 | Chance: 8.2/10 | Financeiro: 9.6/10 | Viabilidade: 5.5/10)
-- **Decisão:** **GO (Submeter Proposta)**
-- **Resumo Executivo:** Credenciamento de instituições científicas e tecnológicas para integrarem a rede de Unidades EMBRAPII de apoio à inovação empresarial.
-- **Ideia de Projeto (CAIS):** Credenciar o Instituto CAIS/UECE como Unidade EMBRAPII em Software Crítico e Transformação Digital, habilitando o instituto a oferecer subvenção automática de até 50% para empresas clientes.
-- **Parceiros Estratégicos:** Reitoria da UECE, FIEC e carteira de empresas industriais parceiras do Instituto CAIS.
-- **Justificativa Estratégica:** Multiplica o poder comercial do CAIS: qualquer empresa que contratar P&D conosco passa a ter metade do projeto paga pela EMBRAPII.
-
-### 2. [SENAI / Plataforma Inovação para a Indústria] Linhas de Cuidado na Saúde Suplementar SESI e ANS (SESI) Apoiar e financiar projetos no contexto da operacionalização de linhas de cuidados na saúde suplementar.
-- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/linhas-de-cuidado-na-saude-suplementar-sesi-e-ans-/
-- **Prazo de Submissão:** 27/07/2026 | **Valor Financiado:** R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto
-- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
-- **Matriz de Scoring:** Score Final **8.43/10** (Aderência: 9.0/10 | Chance: 8.4/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
-- **Decisão:** **NO-GO (Prazo Encerrado)**
-- **Resumo Executivo:** Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.
-- **Ideia de Projeto (CAIS):** Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.
-- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
-- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
-
-### 3. [SENAI / Plataforma Inovação para a Indústria] INOVA MES (SESI) Apoiar e financiar projetos que potencialize o atendimento à missão, à proposta de valor, aos objetivos e aos eixos de atuação do MES.
-- **Link Oficial:** https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/inova-mes/
-- **Prazo de Submissão:** Fluxo Contínuo | **Valor Financiado:** R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto
-- **Contrapartida:** Conforme regras da chamada industrial parceira (econômica/financeira) | **Público Elegível:** Indústrias, startups de base tecnológica, Unidades SENAI e ICTs coexecutoras (como o Instituto CAIS/UECE).
-- **Matriz de Scoring:** Score Final **8.43/10** (Aderência: 9.0/10 | Chance: 8.4/10 | Financeiro: 8.4/10 | Viabilidade: 7.0/10)
-- **Decisão:** **GO (Submeter Proposta)**
-- **Resumo Executivo:** Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial.
-- **Ideia de Projeto (CAIS):** Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial.
-- **Parceiros Estratégicos:** FIEC / SENAI Ceará, indústrias parceiras do Nordeste e Laboratórios de IA e Sistemas Embarcados do CAIS/UECE.
-- **Justificativa Estratégica:** Forte sinergia com a carteira industrial e competências de engenharia de software, IA e hardware do Instituto CAIS.
-
-### 4. [CNPq] CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científicos, Tecnológicos e de Inovação (ARC)
+### 1. [CNPq] CNPq / MCTI / FNDCT (CT-HIDRO) — Chamada nº 27/2026: Vulnerabilidades em Eventos Climáticos Extremos
 - **Link Oficial:** https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026
-- **Prazo de Submissão:** 01/02/2027 | **Valor Financiado:** Custeio Não Reembolsável para Eventos (ver PDF do edital)
-- **Contrapartida:** Não exigida | **Público Elegível:** Pesquisadores doutores vinculados a ICTs sem fins lucrativos (CAIS/UECE) ou associações científicas que atuem como coordenadores do evento.
-- **Matriz de Scoring:** Score Final **8.24/10** (Aderência: 8.6/10 | Chance: 8.8/10 | Financeiro: 7.0/10 | Viabilidade: 8.0/10)
+- **Prazo de Submissão:** 01/02/2027 | **Valor Financiado:** R$ 150,9 milhões globais (R$ 2,0M a R$ 5,0M por projeto)
+- **Contrapartida:** Parceria obrigatória com prefeituras ou consórcios municipais (Termo de Anuência Prévia); sem contrapartida financeira da ICT | **Público Elegível:** Pesquisadores doutores vinculados a ICTs (CAIS/UECE) em rede interinstitucional obrigatória e parceria com gestores públicos municipais.
+- **Matriz de Scoring:** Score Final **8.35/10** (Aderência: 9.1/10 | Chance: 8.0/10 | Financeiro: 9.2/10 | Viabilidade: 5.8/10)
 - **Decisão:** **GO (Submeter Proposta)**
-- **Resumo Executivo:** Apoio financeiro à realização no Brasil de congressos, simpósios, workshops e encontros científicos, tecnológicos e de inovação.
-- **Ideia de Projeto (CAIS):** Captar recursos para realizar em Fortaleza o Congresso CAIS de Inteligência Artificial Aplicada, Semicondutores e Transformação Digital Governamental, atraindo empresas e investidores.
-- **Parceiros Estratégicos:** UECE, Sociedade Brasileira de Computação (SBC), ETICE, FUNCAP e FIEC.
-- **Justificativa Estratégica:** Baixa complexidade de submissão e excelente retorno institucional para posicionar a marca do Instituto CAIS nacionalmente.
+- **Resumo Executivo:** Apoio a projetos de PD&I (Programa SOS Clima Brasil / FNDCT) voltados à identificação de vulnerabilidades locais e soluções tecnológicas para eventos climáticos extremos.
+- **Ideia de Projeto (CAIS):** Desenvolver plataforma de IA, Gêmeos Digitais e sensores IoT para mapeamento de vulnerabilidades, alerta precoce e resiliência a eventos climáticos extremos em municípios do Ceará.
+- **Parceiros Estratégicos:** FUNCEME, Defesa Civil, Prefeituras e Consórcios Municipais do Ceará, UECE e Laboratórios de IA e IoT do CAIS.
+- **Justificativa Estratégica:** Alto volume por projeto (R$ 2M a R$ 5M) e diretriz de destinação mínima de 30% dos recursos para Norte, Nordeste e Centro-Oeste.
 
-### 5. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
+### 2. [CNPq] Chamada Pública MCTI/CNPq/ICISTE N° 40/2026
+- **Link Oficial:** https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-40-2026/chamada-publica-cnpq-N-40-2026
+- **Prazo de Submissão:** 15/02/2027 | **Valor Financiado:** R$ 4.200.000,00
+- **Contrapartida:** Não exigida | **Público Elegível:** Pesquisadores com título de doutor vinculados a ICTs e centros de pesquisa nacionais
+- **Matriz de Scoring:** Score Final **8.22/10** (Aderência: 8.8/10 | Chance: 8.5/10 | Financeiro: 8.0/10 | Viabilidade: 6.5/10)
+- **Decisão:** **GO (Submeter Proposta)**
+- **Resumo Executivo:** Chamada Pública MCTI/CNPq/ICISTE N° 40/2026 Publicado em 21/12/2026 10h07 Atualizado em 21/12/2026 10h10 Apoiar até 3 (três) projetos conjuntos de pesquisa entre grupos brasileiros e russos, que visem contribuir para o desenvolvimento científico, tecnológico e a inovação dos dois países, nas seguint
+- **Ideia de Projeto (CAIS):** Inovação Cooperativa ICT-Empresa com atração e inserção de Mestres e Doutores em Linhas de Pesquisa Aplicada em IA e Semicondutores.
+- **Parceiros Estratégicos:** UECE, Grupos de Pesquisa do LDI e Empresas Conveniadas ao CAIS.
+- **Justificativa Estratégica:** Fomento direto a capital humano qualificado, bolsas de pesquisa aplicada e desenvolvimento científico de base.
+
+### 3. [EMBRAPII] EMBRAPII — Credenciamento de Centro de Competência (nº 01/2026)
 - **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-centro-de-competencia-embrapii-no-01-2026/
 - **Prazo de Submissão:** Consultar cronograma no edital | **Valor Financiado:** Recursos PPI/MCTI para Centros de Competência (ver PDF do edital)
 - **Contrapartida:** Exige Associação Tecnológica privada (mínimo 10%) + contrapartida econômica da ICT | **Público Elegível:** Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS e UECE) com grupo fisicamente concentrado e histórico industrial.
@@ -100,3 +77,14 @@
 - **Ideia de Projeto (CAIS):** Submeter proposta institucional para credenciar grupo CAIS/UECE como Centro de Competência EMBRAPII em tecnologias habilitadoras.
 - **Parceiros Estratégicos:** Universidade Estadual do Ceará (UECE), Associação Tecnológica de Empresas Parceiras e MCTI.
 - **Justificativa Estratégica:** Diferente da Unidade tradicional, o Centro de Competência financia pesquisa de fronteira (TRL 2 a 6), formação de talentos e inovação aberta.
+
+### 4. [EMBRAPII] EMBRAPII / MEC — Chamada Pública de Unidades EMBRAPII nº 01/2026 (Exclusiva para Institutos Federais)
+- **Link Oficial:** https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/
+- **Prazo de Submissão:** Consultar cronograma no edital | **Valor Financiado:** R$ 9,0 milhões globais (até R$ 3,0 milhões por Unidade IF)
+- **Contrapartida:** Modelo EMBRAPII (MEC + Empresas Industriais + contrapartida econômica da ICT) | **Público Elegível:** Exclusiva para Institutos Federais de Educação, Ciência e Tecnologia (IFs) e Colégio Pedro II (UECE/CAIS não são elegíveis como proponentes principais).
+- **Matriz de Scoring:** Score Final **3.55/10** (Aderência: 3.0/10 | Chance: 2.0/10 | Financeiro: 7.0/10 | Viabilidade: 3.0/10)
+- **Decisão:** **NO-GO (Monitorar)**
+- **Resumo Executivo:** Seleção e credenciamento de até 03 novos grupos de pesquisa de Institutos Federais (IFs) como Unidades EMBRAPII com aporte de R$ 9 milhões do MEC.
+- **Ideia de Projeto (CAIS):** Não elegível para submissão direta pelo CAIS/UECE (restrita a Institutos Federais); acompanhar apenas caso haja interesse em atuar como ICT parceira/coexecutora de algum IF cearense (ex.: IFCE).
+- **Parceiros Estratégicos:** IFCE (Instituto Federal do Ceará), caso demande apoio técnico complementar.
+- **Justificativa Estratégica:** Chamada restrita a Institutos Federais (Lei nº 11.892/2008). Para o CAIS/UECE, priorizar a Chamada de Centro de Competência nº 02/2026 ou chamadas abertas a ICTs estaduais.
