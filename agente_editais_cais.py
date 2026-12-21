@@ -1217,6 +1217,18 @@ def _limpar_ruido_portal(texto: str) -> str:
         limpo,
         flags=re.IGNORECASE,
     )
+    limpo = re.sub(
+        r"\s*E-mail:\s*Senha:\s*Lembrar\s+Senha\s+Novo\s+Solicitante\b.*",
+        "",
+        limpo,
+        flags=re.IGNORECASE,
+    )
+    limpo = re.sub(
+        r"\s*Compartilhe:\s*(?:Compartilhe\s+por\s+(?:Facebook|Twitter|LinkedIn|WhatsApp)\s*)+.*?(?:área\s+de\s+transferência|$)",
+        "",
+        limpo,
+        flags=re.IGNORECASE,
+    )
     return " ".join(limpo.split()).strip()
 
 
@@ -1679,7 +1691,18 @@ def _extrair_pncp_api_compras_inovacao(
                 else:
                     val_str = "Orçamento conforme Termo de Referência no PNCP"
 
-                is_cpsi = "cpsi" in comb_low or "solução inovadora" in comb_low or "soluções inovadoras" in comb_low
+                is_bens_fisicos = any(
+                    k in comb_low
+                    for k in ("postes metálicos", "postes metalicos", "mobiliário", "mobiliario", "material de consumo")
+                )
+                is_cpsi = (
+                    "cpsi" in comb_low
+                    or "contrato público de solução inovadora" in comb_low
+                    or "contrato público para solução inovadora" in comb_low
+                    or "marco legal" in comb_low
+                    or "lc 182" in comb_low
+                    or (("solução inovadora" in comb_low or "soluções inovadoras" in comb_low) and not is_bens_fisicos)
+                )
                 prefixo_mod = "CPSI (Marco Legal da Inovação)" if is_cpsi else f"PNCP ({modalidade})"
                 resumo_curto = desc[:115].rstrip(" .,;-") + ("…" if len(desc) > 115 else "")
                 titulo_composto = f"{prefixo_mod} — {org_comprador} ({uf}): {tit_orig} ({resumo_curto})"
@@ -2424,6 +2447,9 @@ def extrair_candidatos_fonte(
         if any(pos in combinado_lower for pos in PALAVRAS_POSITIVAS):
             links_vistos.add(url_completa)
             itens_brutos_portal += 1
+            if not eh_oportunidade_valida(titulo_final, url_completa):
+                continue
+
             id_ed = gerar_id_edital(orgao, url_completa)
             if id_ed in ids_conhecidos:
                 continue
@@ -2671,6 +2697,12 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
     resumo_limpo = _limpar_ruido_portal(
         ed.get("resumo_objetivo") or (ed.get("texto_interno") or ed.get("contexto_listagem") or titulo)[:360]
     )
+    if (
+        ("categoria aliança industrial da plataforma inovação" in resumo_limpo.lower() and "aliança industrial" not in t_low and "alianca industrial" not in t_low)
+        or ("estação saúde conectada" in resumo_limpo.lower() and "saúde conectada" not in t_low and "saude conectada" not in t_low)
+        or ("horizon-cl4-2027-04-digital-emerging-04" in resumo_limpo.lower() and "digital-emerging-04" not in t_low)
+    ):
+        resumo_limpo = ""
 
     dados = {
         "titulo": titulo,
@@ -3201,7 +3233,20 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "resumo_objetivo": "Concessão de bolsas de produtividade para pesquisadores de destaque no desenvolvimento tecnológico, extensão inovadora e pesquisa científica.",
                 "nota_aderencia": 9.1, "nota_chance_aprovacao": 8.3, "nota_financeira": 7.8, "nota_complexidade": 3.0,
             })
-        elif "eventos" in t_low or "arc" in t_low or "34/2026" in t_low or "34-2026" in t_low:
+        elif "27/2026" in t_low or "27-2026" in t_low or "eventos climáticos" in t_low or "eventos climaticos" in t_low:
+            dados.update({
+                "titulo": "CNPq / MCTI / FNDCT (CT-HIDRO) — Chamada nº 27/2026: Vulnerabilidades em Eventos Climáticos Extremos",
+                "valor_financiado": valor_orig if tem_valor_real else "R$ 150,9 milhões globais (R$ 2,0M a R$ 5,0M por projeto)",
+                "prazo_submissao": _prazo_vigente_cais(prazo_orig),
+                "contrapartida": "Parceria obrigatória com prefeituras ou consórcios municipais (Termo de Anuência Prévia); sem contrapartida financeira da ICT",
+                "publico_elegivel": "Pesquisadores doutores vinculados a ICTs (CAIS/UECE) em rede interinstitucional obrigatória e parceria com gestores públicos municipais.",
+                "ideia_projeto_cais": "Desenvolver plataforma de IA, Gêmeos Digitais e sensores IoT para mapeamento de vulnerabilidades, alerta precoce e resiliência a eventos climáticos extremos em municípios do Ceará.",
+                "parceiros_sugeridos": "FUNCEME, Defesa Civil, Prefeituras e Consórcios Municipais do Ceará, UECE e Laboratórios de IA e IoT do CAIS.",
+                "justificativa_cais": "Alto volume por projeto (R$ 2M a R$ 5M) e diretriz de destinação mínima de 30% dos recursos para Norte, Nordeste e Centro-Oeste.",
+                "resumo_objetivo": "Apoio a projetos de PD&I (Programa SOS Clima Brasil / FNDCT) voltados à identificação de vulnerabilidades locais e soluções tecnológicas para eventos climáticos extremos.",
+                "nota_aderencia": 9.1, "nota_chance_aprovacao": 8.0, "nota_financeira": 9.2, "nota_complexidade": 4.2,
+            })
+        elif "34/2026" in t_low or "34-2026" in t_low or "promoção de eventos" in t_low or "promocao de eventos" in t_low or re.search(r"\barc\b", t_low):
             dados.update({
                 "titulo": "CNPq — Chamada nº 34/2026: Auxílio à Promoção de Eventos Científicos, Tecnológicos e de Inovação (ARC)",
                 "valor_financiado": valor_orig if tem_valor_real else "Custeio Não Reembolsável para Eventos (ver PDF do edital)",
@@ -3288,19 +3333,34 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                     "nota_aderencia": 8.8, "nota_chance_aprovacao": 6.5, "nota_financeira": 9.2, "nota_complexidade": 7.5,
                 })
         elif "unidades embrapii" in t_low or "chamada-unidades" in t_low or "credenciamento" in t_low:
-            edicao_ue = "nº 02/2025" if ("02-2025" in t_low or "02/2025" in t_low) else "nº 03/2025"
-            dados.update({
-                "titulo": f"EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades EMBRAPII ({edicao_ue})",
-                "valor_financiado": valor_orig if tem_valor_real else "Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital)",
-                "prazo_submissao": _prazo_vigente_cais(prazo_orig),
-                "contrapartida": "1/3 EMBRAPII + 1/3 Empresas Industriais contratantes + 1/3 econômico da ICT",
-                "publico_elegivel": "Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS/UECE) que comprovem histórico de contratos de P&D executados com empresas nos últimos 3 anos.",
-                "ideia_projeto_cais": "Credenciar o Instituto CAIS/UECE como Unidade EMBRAPII em Software Crítico e Transformação Digital, habilitando o instituto a oferecer subvenção automática de até 50% para empresas clientes.",
-                "parceiros_sugeridos": "Reitoria da UECE, FIEC e carteira de empresas industriais parceiras do Instituto CAIS.",
-                "justificativa_cais": "Multiplica o poder comercial do CAIS: qualquer empresa que contratar P&D conosco passa a ter metade do projeto paga pela EMBRAPII.",
-                "resumo_objetivo": "Credenciamento de instituições científicas e tecnológicas para integrarem a rede de Unidades EMBRAPII de apoio à inovação empresarial.",
-                "nota_aderencia": 9.5, "nota_chance_aprovacao": 8.2, "nota_financeira": 9.6, "nota_complexidade": 4.5,
-            })
+            m_ue = re.search(r"(\d{2})[-/](\d{4})", t_low)
+            edicao_ue = f"nº {m_ue.group(1)}/{m_ue.group(2)}" if m_ue else "nº 03/2025"
+            if "01/2026" in edicao_ue:
+                dados.update({
+                    "titulo": "EMBRAPII / MEC — Chamada Pública de Unidades EMBRAPII nº 01/2026 (Exclusiva para Institutos Federais)",
+                    "valor_financiado": valor_orig if tem_valor_real else "R$ 9,0 milhões globais (até R$ 3,0 milhões por Unidade IF)",
+                    "prazo_submissao": _prazo_vigente_cais(prazo_orig),
+                    "contrapartida": "Modelo EMBRAPII (MEC + Empresas Industriais + contrapartida econômica da ICT)",
+                    "publico_elegivel": "Exclusiva para Institutos Federais de Educação, Ciência e Tecnologia (IFs) e Colégio Pedro II (UECE/CAIS não são elegíveis como proponentes principais).",
+                    "ideia_projeto_cais": "Não elegível para submissão direta pelo CAIS/UECE (restrita a Institutos Federais); acompanhar apenas caso haja interesse em atuar como ICT parceira/coexecutora de algum IF cearense (ex.: IFCE).",
+                    "parceiros_sugeridos": "IFCE (Instituto Federal do Ceará), caso demande apoio técnico complementar.",
+                    "justificativa_cais": "Chamada restrita a Institutos Federais (Lei nº 11.892/2008). Para o CAIS/UECE, priorizar a Chamada de Centro de Competência nº 02/2026 ou chamadas abertas a ICTs estaduais.",
+                    "resumo_objetivo": "Seleção e credenciamento de até 03 novos grupos de pesquisa de Institutos Federais (IFs) como Unidades EMBRAPII com aporte de R$ 9 milhões do MEC.",
+                    "nota_aderencia": 3.0, "nota_chance_aprovacao": 2.0, "nota_financeira": 7.0, "nota_complexidade": 7.0,
+                })
+            else:
+                dados.update({
+                    "titulo": f"EMBRAPII — Chamada Pública para Credenciamento de Novas Unidades EMBRAPII ({edicao_ue})",
+                    "valor_financiado": valor_orig if tem_valor_real else "Plano de Ação de PD&I Industrial EMBRAPII (ver PDF do edital)",
+                    "prazo_submissao": _prazo_vigente_cais(prazo_orig),
+                    "contrapartida": "1/3 EMBRAPII + 1/3 Empresas Industriais contratantes + 1/3 econômico da ICT",
+                    "publico_elegivel": "Exclusivamente ICTs públicas ou privadas sem fins lucrativos (CAIS/UECE) que comprovem histórico de contratos de P&D executados com empresas nos últimos 3 anos.",
+                    "ideia_projeto_cais": "Credenciar o Instituto CAIS/UECE como Unidade EMBRAPII em Software Crítico e Transformação Digital, habilitando o instituto a oferecer subvenção automática de até 50% para empresas clientes.",
+                    "parceiros_sugeridos": "Reitoria da UECE, FIEC e carteira de empresas industriais parceiras do Instituto CAIS.",
+                    "justificativa_cais": "Multiplica o poder comercial do CAIS: qualquer empresa que contratar P&D conosco passa a ter metade do projeto paga pela EMBRAPII.",
+                    "resumo_objetivo": "Credenciamento de instituições científicas e tecnológicas para integrarem a rede de Unidades EMBRAPII de apoio à inovação empresarial.",
+                    "nota_aderencia": 9.5, "nota_chance_aprovacao": 8.2, "nota_financeira": 9.6, "nota_complexidade": 4.5,
+                })
         else:
             dados.update({
                 "titulo": titulo or "EMBRAPII — Financiamento em Fluxo Contínuo para Projetos de PD&I Industrial (Modelo ICT-Empresa)",
@@ -3401,9 +3461,30 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
         })
 
     # ==========================================================================
-    # 8. SENAI / PLATAFORMA INOVAÇÃO PARA A INDÚSTRIA / MOVER
+    # 8. PROGRAMA MOVER (MDIC / FUNDEP)
     # ==========================================================================
-    elif "senai" in org_low or "mover" in org_low:
+    elif ("mover" in org_low or "fundep" in org_low or "conecta mais" in t_low) and "senai" not in org_low:
+        prazo_mover = _prazo_vigente_cais(prazo_orig)
+        if prazo_mover == "Consultar cronograma no edital":
+            prazo_mover = "Fluxo Contínuo"
+        dados.update({
+            "titulo": titulo or "Programa Mover (MDIC/FUNDEP) — Linha IV: Conecta Mais",
+            "valor_financiado": valor_orig if tem_valor_real else "Recursos Programa MOVER / FUNDEP (consultar edital oficial)",
+            "prazo_submissao": prazo_mover,
+            "cronograma_etapas": f"Submissão aberta no portal oficial (MDIC/FUNDEP): {prazo_mover}",
+            "contrapartida": "Conforme diretrizes do Programa MOVER / FUNDEP (ICT + Empresa)",
+            "publico_elegivel": "ICTs credenciadas (como CAIS/UECE), startups e empresas da cadeia automotiva e mobilidade participantes do Programa MOVER.",
+            "ideia_projeto_cais": "Desenvolver sistemas embarcados, IA aplicada à eficiência energética veicular, telemetria e manufatura inteligente no âmbito da Linha IV (Conecta Mais) do Programa MOVER.",
+            "parceiros_sugeridos": "FUNDEP, empresas da cadeia automotiva/mobilidade, UECE e Laboratórios de Sistemas Embarcados e IA do CAIS.",
+            "justificativa_cais": "Forte alinhamento com mobilidade sustentável, sistemas embarcados e PD&I cooperativo ICT-Empresa financiado via Programa MOVER.",
+            "resumo_objetivo": resumo_limpo or "Chamada do Programa MOVER (MDIC/FUNDEP) — Linha IV (Conecta Mais) voltada à conexão entre ICTs e empresas para PD&I em mobilidade e descarbonização.",
+            "nota_aderencia": 9.0, "nota_chance_aprovacao": 8.2, "nota_financeira": 8.8, "nota_complexidade": 3.5,
+        })
+
+    # ==========================================================================
+    # 8b. SENAI / PLATAFORMA INOVAÇÃO PARA A INDÚSTRIA
+    # ==========================================================================
+    elif "senai" in org_low:
         valor_senai = valor_orig if tem_valor_real else "Consultar edital oficial (SENAI / Programa MOVER)"
         if re.match(r"^r\$\s*[\d\.,]+\s*mil$", valor_senai.lower().strip()):
             valor_senai = "Consultar teto por categoria na Plataforma SENAI"
@@ -3420,7 +3501,7 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 prazo_senai = "Fluxo Contínuo"
             crono_senai = "Submissão contínua na Plataforma de Inscrições SENAI / MOVER • Qualificação conjunta Empresa Proponente + Instituto SENAI/ICT"
             ader_s, chan_s, fin_s, comp_s = 9.1, 8.2, 8.8, 3.5
-        elif "saúde conectada" in t_low or "saude conectada" in t_low or "sesi" in t_low:
+        elif "saúde conectada" in t_low or "saude conectada" in t_low:
             resumo_senai = "Chamada Técnica SESI/SENAI Estação Saúde Conectada para desenvolvimento de tecnologias digitais, sensores vestíveis e inteligência de dados voltados à saúde e segurança do trabalhador industrial."
             ideia_senai = "Desenvolver plataforma de telemetria ocupacional com IoT vestível e modelos preditivos de IA para prevenção de acidentes, ergonomia por visão computacional e monitoramento de saúde industrial."
             valor_senai = "R$ 1.000.000,00 (Global) • Até R$ 500.000,00 por projeto"
@@ -3428,6 +3509,18 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 prazo_senai = "27/07/2026"
             crono_senai = "Submissão na Plataforma Inovação para a Indústria até 27/07/2026 • Seleção técnica SESI/SENAI"
             ader_s, chan_s, fin_s, comp_s = 9.0, 8.4, 8.4, 3.0
+        elif "inova mes" in t_low:
+            resumo_senai = resumo_limpo or "Chamada INOVA MES (SESI) para apoiar e financiar projetos que potencializem o atendimento à missão, à proposta de valor e aos eixos de atuação do MES."
+            ideia_senai = "Desenvolver soluções digitais, agentes de IA e painéis analíticos para potencializar serviços educacionais, culturais e de inovação social no ecossistema SESI/MES."
+            ader_s, chan_s, fin_s, comp_s = 8.4, 8.0, 8.2, 3.0
+        elif "linhas de cuidado" in t_low or "saúde suplementar" in t_low or "saude suplementar" in t_low:
+            resumo_senai = resumo_limpo or "Chamada SESI e ANS para apoiar e financiar projetos no contexto da operacionalização de linhas de cuidado na saúde suplementar."
+            ideia_senai = "Desenvolver plataforma de inteligência de dados e IA para coordenação de linhas de cuidado, predição de risco assistencial e interoperabilidade na saúde suplementar."
+            ader_s, chan_s, fin_s, comp_s = 8.7, 8.1, 8.3, 3.2
+        elif "sesi" in t_low:
+            resumo_senai = resumo_limpo or f"Chamada SESI da Plataforma Inovação para a Indústria: {titulo_senai}."
+            ideia_senai = "Desenvolver soluções de IA, ciência de dados, visão computacional ou sensores IoT aplicadas ao desafio de saúde, segurança e bem-estar industrial do SESI."
+            ader_s, chan_s, fin_s, comp_s = 8.6, 8.1, 8.3, 3.2
         elif "powershoring" in t_low or "agenda.tech" in t_low:
             resumo_senai = "Chamada Agenda.Tech Powershoring (SENAI) focada em tecnologias para neoindustrialização verde, rastreabilidade de carbono e manufatura intensiva em energia limpa no Brasil."
             ideia_senai = "Desenvolver Gêmeo Digital Energético e plataforma de IA para certificação em tempo real de pegada de carbono e otimização de consumo de energia renovável em plantas industriais do Ceará."
@@ -3441,7 +3534,42 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
             resumo_senai = "Chamada Regional da Plataforma Inovação para a Indústria (SENAI) para projetos de eficiência energética, automação térmica/elétrica e redução de desperdícios em processos produtivos."
             ideia_senai = "Implantar sistema inteligente de monitoramento elétrico multifásico com Edge AI para detecção de anomalias e otimização automática de cargas térmicas e motores na indústria."
             ader_s, chan_s, fin_s, comp_s = 9.0, 8.5, 8.3, 3.0
-        else:
+        elif "smart factory" in t_low:
+            resumo_senai = resumo_limpo or "Categoria Smart Factory da Plataforma Inovação para a Indústria (SENAI) voltada a soluções da Indústria 4.0 e aumento da eficiência produtiva."
+            ideia_senai = "Desenvolver gêmeos digitais fabris, visão computacional e sistemas IoT/Edge AI para automação e produtividade de MPMEs industriais."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto Smart Factory na Plataforma SENAI"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            ader_s, chan_s, fin_s, comp_s = 9.2, 8.3, 8.6, 3.3
+        elif "habitats de inovação" in t_low or "habitats de inovacao" in t_low:
+            resumo_senai = resumo_limpo or "Categoria Habitats de Inovação (SENAI) para parcerias entre indústrias e Institutos SENAI de Inovação em projetos de PD&I."
+            ideia_senai = "Atuar em rede com Institutos SENAI de Inovação e indústrias do Ceará em projetos cooperativos de IA, sistemas embarcados e software crítico."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto na Plataforma SENAI"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            ader_s, chan_s, fin_s, comp_s = 8.9, 8.2, 8.5, 3.3
+        elif "empreendedorismo industrial" in t_low or "startup.tech" in t_low or "instituição âncora" in t_low:
+            resumo_senai = resumo_limpo or "Categoria Empreendedorismo Industrial (SENAI) para conexão de desafios de grandes empresas com soluções de startups e ICTs."
+            ideia_senai = "Apoiar spin-offs e startups parceiras do CAIS/UECE na resolução de desafios reais de grandes indústrias âncoras com IA e IoT."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto na Plataforma SENAI"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            ader_s, chan_s, fin_s, comp_s = 8.8, 8.3, 8.4, 3.0
+        elif "missão industrial" in t_low or "missao industrial" in t_low:
+            resumo_senai = resumo_limpo or "Categoria Missão Industrial (SENAI) de inovação de alto impacto para investidores, associações setoriais e empresas industriais."
+            ideia_senai = "Estruturar solução de IA aplicada e automação setorial em consórcio com associações industriais e FIEC/SENAI."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto na Plataforma SENAI"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            ader_s, chan_s, fin_s, comp_s = 8.8, 8.1, 8.5, 3.4
+        elif "aliança educacional" in t_low or "alianca educacional" in t_low:
+            resumo_senai = resumo_limpo or "Categoria Aliança Educacional (SENAI) para desenvolvimento e validação de tecnologias educacionais inovadoras com startups."
+            ideia_senai = "Desenvolver tutores inteligentes baseados em IA, simuladores virtuais e plataformas adaptativas para educação profissional e industrial."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto na Plataforma SENAI"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            ader_s, chan_s, fin_s, comp_s = 8.7, 8.3, 8.2, 2.8
+        elif "aliança industrial" in t_low or "alianca industrial" in t_low:
             resumo_senai = "Categoria Aliança Industrial da Plataforma Inovação para a Indústria (SENAI) para P&D cooperativo de médio e grande porte entre consórcios de empresas e ICTs parceiras."
             ideia_senai = "Estruturar projeto cooperativo de Visão Computacional, Sistemas Embarcados e IA Generativa Industrial conectando empresas do setor produtivo, SENAI-CE e laboratórios do CAIS/UECE."
             valor_senai = "R$ 200.000,00 a R$ 3.000.000,00 por projeto (Aliança Industrial SENAI)"
@@ -3449,6 +3577,14 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 prazo_senai = "Fluxo Contínuo"
             crono_senai = "Inscrições abertas em qualquer período do ano na Plataforma Inovação para a Indústria (Fluxo Contínuo)"
             ader_s, chan_s, fin_s, comp_s = 9.1, 8.3, 8.8, 3.5
+        else:
+            resumo_senai = resumo_limpo or f"Chamada da Plataforma Inovação para a Indústria (SENAI): {titulo_senai}."
+            ideia_senai = "Estruturar projeto cooperativo de P&D em IA, Visão Computacional ou Sistemas Embarcados conectando empresas industriais, SENAI-CE e laboratórios do CAIS/UECE."
+            valor_senai = valor_orig if tem_valor_real else "Consultar teto na Plataforma Inovação para a Indústria (SENAI)"
+            if prazo_senai == "Consultar cronograma no edital":
+                prazo_senai = "Fluxo Contínuo"
+            crono_senai = f"Prazo de submissão na Plataforma SENAI: {prazo_senai}"
+            ader_s, chan_s, fin_s, comp_s = 8.9, 8.2, 8.4, 3.3
 
         dados.update({
             "titulo": titulo_senai,
@@ -3520,7 +3656,7 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "resumo_objetivo": "Tópico Horizon Europe (HORIZON-CL4-2026-05-DIGITAL-EMERGING-02) focado em Agentes de Inteligência Artificial de Próxima Geração para aplicações reais nos setores prioritários da estratégia Apply AI.",
                 "nota_aderencia": 9.5, "nota_chance_aprovacao": 7.9, "nota_financeira": 9.0, "nota_complexidade": 4.5,
             })
-        elif "digital-emerging-04" in t_low or "innovation booster" in t_low or "apply ai" in t_low:
+        elif "digital-emerging-04" in t_low or "innovation booster" in t_low:
             dados.update({
                 "titulo": titulo,
                 "valor_financiado": valor_orig if tem_valor_real else "Subvenção Horizon Europe Apply AI em Euros (ver tópico oficial)",
@@ -3795,10 +3931,10 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 if is_cpsi_item
                 else "Oportunidade real com recebimento de propostas aberto no Portal Nacional de Contratações Públicas (PNCP) na área de Software, Dados e Inteligência Artificial."
             ),
-            "nota_aderencia": 9.3 if is_cpsi_item else 8.4,
-            "nota_chance_aprovacao": 8.5 if is_cpsi_item else 7.8,
-            "nota_financeira": 9.0 if is_cpsi_item else 8.2,
-            "nota_complexidade": 3.2 if is_cpsi_item else 3.8,
+            "nota_aderencia": 9.3 if is_cpsi_item else 6.4,
+            "nota_chance_aprovacao": 8.5 if is_cpsi_item else 6.0,
+            "nota_financeira": 9.0 if is_cpsi_item else 7.2,
+            "nota_complexidade": 3.2 if is_cpsi_item else 5.5,
         })
 
     # ==========================================================================
@@ -3950,6 +4086,14 @@ def _qualificar_candidatos_heuristica_local(
                 decisao, prioridade = "GO (Submeter Proposta)", "Alta"
                 contrapartida = "Não exigida (Recursos 100% não reembolsáveis)"
                 publico = "Instituições Científicas, Tecnológicas e de Inovação (ICTs) públicas ou privadas sem fins lucrativos"
+            elif "proninc" in tit_lower or "reciclagem" in tit_lower or "cooperamais" in tit_lower or "cooperativ" in tit_lower:
+                ideia = "Desenvolver plataforma de IA, rastreabilidade digital e visão computacional para triagem inteligente, logística reversa e gestão produtiva de cooperativas."
+                parceiros = "UECE, Cooperativas de Reciclagem/Agricultura Familiar do Ceará, SEMA e entidades de economia solidária."
+                justificativa = "Alinha competências de ciência de dados, IoT e visão computacional do CAIS a cadeias sustentáveis e cooperativas."
+                aderencia, financeiro, complexidade, chance = 8.2, 8.8, 4.5, 8.0
+                decisao, prioridade = "GO (Submeter Proposta)", "Alta"
+                contrapartida = "Conforme edital (não exigida ou reduzida para ICTs/cooperativas)"
+                publico = "ICTs sem fins lucrativos e cooperativas (conforme regras específicas da chamada FINEP)"
             else:
                 ideia = "Plataforma de Inteligência Artificial e Agentes Autônomos Aplicados à Produtividade Industrial, Cadeias Sustentáveis e Manufatura Avançada."
                 parceiros = "UECE, Consórcio de Indústrias Parceiras do CAIS e Polo Industrial de Fortaleza."
@@ -3983,6 +4127,14 @@ def _qualificar_candidatos_heuristica_local(
                 decisao, prioridade = "GO (Submeter Proposta)", "Alta"
                 contrapartida = "Não exigida"
                 publico = "Pesquisadores doutores vinculados a ICTs ou Sociedades Científicas organizadoras de eventos no Brasil"
+            elif "feminicídio" in tit_lower or "feminicidio" in tit_lower or "violências de gênero" in tit_lower or "38/2026" in tit_lower:
+                ideia = "Atuar em parceria com grupos de Políticas Públicas da UECE com ciência de dados, NLP e análise preditiva de risco para redes de proteção e prevenção à violência contra a mulher."
+                parceiros = "PPGs em Políticas Públicas e Serviço Social da UECE, Secretaria das Mulheres do Ceará e Laboratório de Ciência de Dados do CAIS."
+                justificativa = "Aderência complementar (CAIS entra com engenharia de dados e IA ética apoiando grupo de humanidades/políticas públicas)."
+                aderencia, financeiro, complexidade, chance = 7.4, 8.0, 3.5, 8.0
+                decisao, prioridade = "AVALIAR COM PARCEIRO", "Média"
+                contrapartida = "Não exigida"
+                publico = "Pesquisadores com título de doutor vinculados a ICTs e centros de pesquisa nacionais"
             else:
                 ideia = "Inovação Cooperativa ICT-Empresa com atração e inserção de Mestres e Doutores em Linhas de Pesquisa Aplicada em IA e Semicondutores."
                 parceiros = "UECE, Grupos de Pesquisa do LDI e Empresas Conveniadas ao CAIS."
@@ -4008,6 +4160,14 @@ def _qualificar_candidatos_heuristica_local(
                 decisao, prioridade = "GO (Submeter Proposta)", "Alta"
                 contrapartida = "Econômica não financeira (tempo de dedicação da equipe)"
                 publico = "Pessoas físicas (pesquisadores, estudantes, empreendedores) ou Microempresas cearenses com menos de 12 meses e faturamento até R$ 4,8M"
+            elif "equipamentos" in tit_lower or "modernização" in tit_lower or "modernizacao" in tit_lower or "demanda espontânea" in tit_lower:
+                ideia = "Modernizar infraestrutura computacional (GPUs para treino de IA), bancadas de sistemas embarcados e equipamentos laboratoriais multiusuários da UECE/CAIS."
+                parceiros = "Universidade Estadual do Ceará (UECE), Pró-Reitoria de Pesquisa e Laboratórios de Computação/Sistemas Críticos."
+                justificativa = "Fortalece diretamente o parque de hardware e infraestrutura laboratorial de pesquisa do ecossistema CAIS/UECE."
+                aderencia, financeiro, complexidade, chance = 9.4, 8.5, 2.5, 9.0
+                decisao, prioridade = "GO (Submeter Proposta)", "Alta"
+                contrapartida = "Não exigida"
+                publico = "Pesquisadores e programas de pesquisa vinculados a universidades públicas e ICTs do Ceará"
             else:
                 ideia = "Fixação de pesquisadores pós-doutores seniores nas frentes de Semicondutores, Engenharia de Software Crítico e Inteligência Artificial no CAIS."
                 parceiros = "Universidade Estadual do Ceará (UECE), PPGs em Ciência da Computação e indústrias locais conveniadas."
@@ -4321,6 +4481,25 @@ def obter_top5_vigentes_cais(historico_editais: Dict[str, Any]) -> List[Dict[str
         reverse=True,
     )
     return vigentes[:5]
+
+
+def obter_top5_prazo_definido_cais(historico_editais: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Retorna os 5 editais vigentes com prazo definido (não fluxo contínuo) de maior score."""
+    com_prazo = []
+    for ed in historico_editais.values():
+        dias = calcular_dias_restantes(ed.get("prazo_submissao", ""))
+        dec = str(ed.get("decisao_recomendada", "")).upper()
+        if dias is None or dias < 0 or "ENCERRADO" in dec:
+            continue
+        com_prazo.append(ed)
+    com_prazo.sort(
+        key=lambda e: (
+            float(e.get("score_ponderado", 0.0)),
+            float(e.get("nota_aderencia", 0.0)),
+        ),
+        reverse=True,
+    )
+    return com_prazo[:5]
 
 
 def atualizar_saude_fontes(
@@ -4835,7 +5014,11 @@ def definir_ciclos_do_dia(modo: str) -> List[str]:
     return ciclos
 
 
-def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[str, Any]:
+def executar_varredura(
+    modo_ciclo: str = "auto",
+    dry_run: bool = False,
+    enviar_notificacao: bool = True,
+) -> Dict[str, Any]:
     global STATUS_VARREDURA
     with LOCK_VARREDURA:
         if STATUS_VARREDURA["em_progresso"]:
@@ -4951,11 +5134,16 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
         top5_semanal = obter_top5_vigentes_cais(historico_editais) if is_segunda_feira else []
         saude_sistema = verificar_saude_sistema_online(resultados_saude, historico_editais)
 
+        novos_vigentes_relatorio = [
+            ed for ed in novos_qualificados
+            if "Prazo Encerrado" not in str(ed.get("decisao_recomendada", ""))
+        ]
+
         relatorio_md = montar_relatorio_markdown(
-            ciclos, novos_qualificados, alertas_urgencia, retificacoes_detectadas, top5_semanal, alertas_saude, saude_sistema
+            ciclos, novos_vigentes_relatorio, alertas_urgencia, retificacoes_detectadas, top5_semanal, alertas_saude, saude_sistema
         )
         relatorio_html = montar_relatorio_html(
-            ciclos, novos_qualificados, alertas_urgencia, retificacoes_detectadas, top5_semanal, alertas_saude, saude_sistema
+            ciclos, novos_vigentes_relatorio, alertas_urgencia, retificacoes_detectadas, top5_semanal, alertas_saude, saude_sistema
         )
 
         if not dry_run:
@@ -4976,7 +5164,8 @@ def executar_varredura(modo_ciclo: str = "auto", dry_run: bool = False) -> Dict[
                 assunto = f"{icone_status} [Radar CAIS] Status Online + {len(novos_qualificados)} novidade(s) ({hoje_br})"
             else:
                 assunto = f"{icone_status} [Radar CAIS] Boletim Diário: 100% Funcional e Online ({hoje_br})"
-            enviar_notificacoes(assunto, relatorio_md, relatorio_html)
+            if enviar_notificacao:
+                enviar_notificacoes(assunto, relatorio_md, relatorio_html)
 
         resultado = {
             "status": "concluido",
@@ -5305,6 +5494,16 @@ def main():
         help="Executa varredura e scoring sem salvar dados em disco nem enviar notificações.",
     )
     parser.add_argument(
+        "--pular-notificacoes",
+        action="store_true",
+        help="Salva relatórios e base sem disparar e-mail/webhook (usado antes do Quality Gate no CI).",
+    )
+    parser.add_argument(
+        "--notificar-ultimo-relatorio",
+        action="store_true",
+        help="Envia o e-mail/webhook usando os arquivos relatorio_ultimo_ciclo.md/.html já validados.",
+    )
+    parser.add_argument(
         "--alerta-falha",
         action="store_true",
         help="Dispara e-mail de emergência informando falha no pipeline diário (usado pelo GitHub Actions).",
@@ -5314,6 +5513,14 @@ def main():
 
     if args.alerta_falha:
         enviar_alerta_falha_pipeline()
+        return
+
+    if args.notificar_ultimo_relatorio:
+        md_txt = ARQUIVO_RELATORIO_MD.read_text(encoding="utf-8") if ARQUIVO_RELATORIO_MD.exists() else ""
+        html_txt = ARQUIVO_RELATORIO_HTML.read_text(encoding="utf-8") if ARQUIVO_RELATORIO_HTML.exists() else ""
+        if md_txt or html_txt:
+            hoje_br = datetime.date.today().strftime("%d/%m/%Y")
+            enviar_notificacoes(f"🟢 [Radar CAIS] Boletim Diário Validado ({hoje_br})", md_txt, html_txt)
         return
 
     # Opção: Carregar Mock Realista
@@ -5330,7 +5537,11 @@ def main():
         return
 
     # Opção padrão: Executar Varredura
-    executar_varredura(modo_ciclo=args.ciclo, dry_run=args.dry_run)
+    executar_varredura(
+        modo_ciclo=args.ciclo,
+        dry_run=args.dry_run,
+        enviar_notificacao=not args.pular_notificacoes,
+    )
 
 
 if __name__ == "__main__":

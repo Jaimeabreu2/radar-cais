@@ -49,12 +49,24 @@ jobs:
           EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
         run: |
           CICLO="${{ github.event.inputs.ciclo || 'auto' }}"
-          python agente_editais_cais.py --ciclo "$CICLO"
+          python agente_editais_cais.py --ciclo "$CICLO" --pular-notificacoes
           if [ -f relatorio_ultimo_ciclo.md ]; then head -n 45 relatorio_ultimo_ciclo.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Executar Testes Automatizados (Quality Gate)
         run: |
           python -m unittest discover -s tests -v
+
+      - name: Enviar Boletim Diário Após Quality Gate
+        env:
+          TZ: America/Fortaleza
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
+        run: |
+          python agente_editais_cais.py --notificar-ultimo-relatorio
 
       - name: Persistir Base de Conhecimento e Atualizar GitHub Pages
         run: |

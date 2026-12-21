@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const filtroOrgao = document.getElementById('filtroOrgao');
   const filtroPrazo = document.getElementById('filtroPrazo');
   const filtroLaboratorio = document.getElementById('filtroLaboratorio');
+  const filtroProtagonismo = document.getElementById('filtroProtagonismo');
   const selectOrdenacao = document.getElementById('selectOrdenacao');
   const barraTrilhasFomento = document.getElementById('barraTrilhasFomento');
   const chkOcultarEncerrados = document.getElementById('chkOcultarEncerrados');
@@ -314,6 +315,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     if (filtroLaboratorio) {
       filtroLaboratorio.addEventListener('change', () => {
+        sincronizarChipsComSelects();
+        aplicarFiltros();
+      });
+    }
+    if (filtroProtagonismo) {
+      filtroProtagonismo.addEventListener('change', () => {
         sincronizarChipsComSelects();
         aplicarFiltros();
       });
@@ -727,6 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
           filtroOrgao.value = '';
           filtroPrazo.value = '';
           if (filtroLaboratorio) filtroLaboratorio.value = '';
+    if (filtroProtagonismo) filtroProtagonismo.value = '';
         } else if (tipo === 'go') {
           filtrarApenasFavoritos = false;
           filtrarApenasNovos7d = false;
@@ -801,7 +809,12 @@ document.addEventListener('DOMContentLoaded', () => {
       btnMapaBolso.addEventListener('click', abrirMapaBolsoTop5);
     }
 
-    // Botões de Varredura Web Oficial
+    // Botões de Varredura Web Oficial / Sincronização Online
+    if (!isServidorLocal) {
+      const lblV = document.getElementById('labelVarredura');
+      if (lblV) lblV.textContent = 'Sincronizar';
+      btnVarreduraTopo.title = 'Recarregar base sincronizada pelo GitHub Actions';
+    }
     btnVarreduraTopo.addEventListener('click', executarVarreduraAoVivo);
     if (btnIniciarVarreduraCentral) {
       btnIniciarVarreduraCentral.addEventListener('click', executarVarreduraAoVivo);
@@ -1314,6 +1327,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function obterProtagonismoEdital(ed) {
+    const pub = String(ed.publico_elegivel || '').toLowerCase();
+    const org = String(ed.orgao || '').toLowerCase();
+    const tit = String(ed.titulo || '').toLowerCase();
+    const texto = `${pub} ${org} ${tit}`;
+    if (
+      org.includes('horizon') ||
+      org.includes('confap') ||
+      texto.includes('consórcio internacional') ||
+      texto.includes('francesa') ||
+      texto.includes('países europeus')
+    ) {
+      return 'internacional';
+    }
+    if (
+      texto.includes('empresa líder') ||
+      texto.includes('proponente líder') ||
+      texto.includes('startups formalmente constituídas') ||
+      texto.includes('empresas brasileiras') && !texto.includes('exclusivamente ict')
+    ) {
+      return 'empresa';
+    }
+    return 'ict_direto';
+  }
+
   function aplicarFiltros() {
     if (editais.length === 0) return;
 
@@ -1322,6 +1360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const orgao = filtroOrgao.value;
     const prazo = filtroPrazo.value;
     const laboratorio = filtroLaboratorio ? filtroLaboratorio.value : '';
+    const protagonismo = filtroProtagonismo ? filtroProtagonismo.value : '';
     const ordenacao = selectOrdenacao.value;
 
     editaisFiltrados = editais.filter(ed => {
@@ -1343,6 +1382,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Filtro por Laboratório / Núcleo CAIS recomendado
       if (laboratorio && obterLaboratorioCais(ed) !== laboratorio) {
+        return false;
+      }
+
+      // Filtro por Protagonismo na Submissão (ICT Direto vs Empresa Líder vs Internacional)
+      if (protagonismo && obterProtagonismoEdital(ed) !== protagonismo) {
         return false;
       }
 
@@ -2737,6 +2781,13 @@ ${ed.parceiros_sugeridos}
   }
 
   async function executarVarreduraAoVivo() {
+    if (!isServidorLocal) {
+      await carregarDados();
+      pontoStatus.className = 'ponto-status verde';
+      exibirToast('🌐 Modo Online (GitHub Pages): Base recarregada com a última coleta automática diária!', 'success');
+      return;
+    }
+
     if (varreduraEmProgresso) {
       exibirToast('Uma varredura já está em andamento neste momento!', 'info');
       return;
@@ -2870,6 +2921,7 @@ ${ed.parceiros_sugeridos}
     filtroOrgao.value = '';
     filtroPrazo.value = '';
     if (filtroLaboratorio) filtroLaboratorio.value = '';
+    if (filtroProtagonismo) filtroProtagonismo.value = '';
     if (chkOcultarEncerrados) chkOcultarEncerrados.checked = true;
     selectOrdenacao.value = 'score_desc';
     sincronizarChipsComSelects();
@@ -3621,10 +3673,30 @@ ${ed.parceiros_sugeridos}
     });
 
     const top5 = ordenados.slice(0, 5);
+    const top5PrazoDefinido = ordenados
+      .filter(ed => calcularDiasRestantes(ed.prazo_submissao) !== null)
+      .slice(0, 5);
     if (top5.length === 0) {
       exibirToast('Nenhum edital vigente encontrado no momento.', 'info');
       return;
     }
+
+    const blocoPrazoDefinidoHtml = top5PrazoDefinido.length > 0
+      ? `
+        <section style="margin-top:24px; background:rgba(255,255,255,0.96); border:1px solid #CBD5E1; border-radius:12px; padding:16px 18px;">
+          <h2 style="margin:0 0 10px; font-size:15.5px; color:#0B2545;">⏱️ Top ${top5PrazoDefinido.length} Vigentes com Prazo Definido</h2>
+          <div style="display:grid; gap:8px;">
+            ${top5PrazoDefinido.map((ed, i) => {
+              const d = calcularDiasRestantes(ed.prazo_submissao);
+              return `<div style="display:flex; justify-content:space-between; gap:10px; padding:8px 10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; font-size:13px;">
+                <span><strong>${i + 1}.</strong> ${escapeHtml(ed.orgao)} — ${escapeHtml(ed.titulo)}</span>
+                <span style="white-space:nowrap; font-weight:700; color:#0369A1;">Nota ${Number(ed.score_ponderado || 0).toFixed(1)} • ${escapeHtml(ed.prazo_submissao)} (${d}d)</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>
+      `
+      : '';
 
     const mensagemChefe = montarMensagemChefeTop5(top5, vigentes.length);
 
@@ -4394,6 +4466,7 @@ ${ed.parceiros_sugeridos}
           <section>
             ${cardsTop5Html}
           </section>
+          ${blocoPrazoDefinidoHtml}
         </div>
 
         <div id="avisoCopia" class="aviso-copia">Copiado para a área de transferência!</div>

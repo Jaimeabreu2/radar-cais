@@ -290,6 +290,148 @@ class TestRadarCais(unittest.TestCase):
         self.assertEqual(len(alertas_html), 1)
         self.assertEqual(alertas_html[0].get("tipo_anomalia"), "MUDANCA_ESTRUTURA_HTML")
 
+    def test_10_calibracao_sem_colisao_titulos_e_editais(self):
+        """Garante que CNPq 27/2026, EMBRAPII Unidades 01/2026 e chamadas SESI não colidam com regras erradas."""
+        cnpq_27 = ag.calibrar_edital_cais({
+            "orgao": "CNPq",
+            "titulo": "Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 - Vulnerabilidades em Eventos Climáticos Extremos",
+            "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026",
+            "prazo_submissao": "01/02/2027",
+        })
+        self.assertIn("27/2026", cnpq_27["titulo"])
+        self.assertNotIn("34/2026", cnpq_27["titulo"])
+
+        embrapii_if = ag.calibrar_edital_cais({
+            "orgao": "EMBRAPII",
+            "titulo": "Chamada Pública de Unidades EMBRAPII nº 01/2026",
+            "link": "https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/",
+            "prazo_submissao": "30/03/2027",
+        })
+        self.assertIn("01/2026", embrapii_if["titulo"])
+        self.assertNotIn("03/2025", embrapii_if["titulo"])
+        self.assertIn("NO-GO", embrapii_if["decisao_recomendada"])
+
+        inova_mes = ag.calibrar_edital_cais({
+            "orgao": "SENAI / Plataforma Inovação para a Indústria",
+            "titulo": "INOVA MES (SESI) Apoiar e financiar projetos que potencializem o atendimento à missão do MES.",
+            "link": "https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/inova-mes/",
+            "prazo_submissao": "Fluxo Contínuo",
+        })
+        self.assertNotIn("Estação Saúde Conectada", inova_mes["resumo_objetivo"])
+        self.assertEqual(inova_mes["prazo_submissao"], "Fluxo Contínuo")
+
+    def test_11_pipeline_sem_contaminacao_mover_horizon_ruido(self):
+        """Garante separação Mover/SENAI, Smart Factory próprio, Horizon sem colisão de Apply AI e limpeza de ruído."""
+        mover = ag.calibrar_edital_cais({
+            "orgao": "Programa Mover (MDIC/FUNDEP)",
+            "titulo": "Programa Mover (MDIC/FUNDEP) — Linha IV: Conecta Mais (Submissão Aberta)",
+            "link": "https://conectamais.ind.br/documentos/",
+            "prazo_submissao": "Fluxo Contínuo",
+        })
+        self.assertNotIn("Aliança Industrial SENAI", mover["valor_financiado"])
+        self.assertNotIn("Aliança Industrial", mover["resumo_objetivo"])
+
+        smart = ag.calibrar_edital_cais({
+            "orgao": "SENAI / Plataforma Inovação para a Indústria",
+            "titulo": "Smart Factory (SENAI) Desenvolvimento e aplicação de tecnologias 4.0",
+            "link": "https://www.portaldaindustria.com.br/canais/plataforma-inovacao-para-industria/categoria/smart-factory/",
+            "prazo_submissao": "Fluxo Contínuo",
+        })
+        self.assertNotIn("Aliança Industrial", smart["resumo_objetivo"])
+
+        horizon_01 = ag.calibrar_edital_cais({
+            "orgao": "Horizon Europe (União Europeia)",
+            "titulo": "Horizon Europe (HORIZON-CL4-2026-04-DIGITAL-EMERGING-01): Apply AI: Pilot of the Science for AI Pillar of RAISE",
+            "link": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl4-2026-04-digital-emerging-01",
+            "prazo_submissao": "15/04/2026",
+        })
+        self.assertNotIn("DIGITAL-EMERGING-04", horizon_01["resumo_objetivo"])
+
+        limpo_funcap = ag._limpar_ruido_portal("Demanda Espontânea 2026 E-mail: Senha: Lembrar Senha Novo Solicitante")
+        self.assertEqual(limpo_funcap, "Demanda Espontânea 2026")
+        limpo_cnpq = ag._limpar_ruido_portal("Chamada CNPq Nº 38/2026 Compartilhe: Compartilhe por Facebook Compartilhe por Twitter")
+        self.assertEqual(limpo_cnpq, "Chamada CNPq Nº 38/2026")
+
+    def test_12_qualidade_sem_explosao_duplicacao_resumos(self):
+        """Impede explosão de resumos idênticos por colisão de templates entre editais distintos."""
+        from collections import Counter
+        contagem = Counter(
+            ed.get("resumo_objetivo", "").strip()
+            for ed in self.editais.values()
+            if ed.get("resumo_objetivo", "").strip()
+        )
+        maior_repeticao = max(contagem.values()) if contagem else 0
+        self.assertLessEqual(
+            maior_repeticao,
+            4,
+            f"Resumo repetido em excesso na base ({maior_repeticao}x): {contagem.most_common(1)}",
+        )
+
+    def test_13_etapa2_pncp_score_e_ci_e_protagonismo(self):
+        """Valida diferenciação PNCP Pregão vs CPSI, Top 5 com prazo definido, ordem segura do CI e filtro de Protagonismo."""
+        pregao = ag.calibrar_edital_cais({
+            "orgao": "PNCP — Compras Públicas",
+            "titulo": "PNCP (Pregão - Eletrônico) — PREFEITURA X: Edital nº 10/2026 (Desenvolvimento de software)",
+            "link": "https://pncp.gov.br/app/editais/00000000000100/2026/10",
+            "prazo_submissao": "30/03/2027",
+        })
+        cpsi = ag.calibrar_edital_cais({
+            "orgao": "PNCP — Compras Públicas",
+            "titulo": "CPSI (Marco Legal da Inovação) — PREFEITURA Y: Edital nº 11/2026 (Contrato Público de Solução Inovadora)",
+            "link": "https://pncp.gov.br/app/editais/00000000000100/2026/11",
+            "prazo_submissao": "30/03/2027",
+        })
+        self.assertLess(pregao["score_ponderado"], 6.5)
+        self.assertGreaterEqual(cpsi["score_ponderado"], 8.5)
+
+        top5_prazo = ag.obter_top5_prazo_definido_cais(self.editais)
+        for ed in top5_prazo:
+            dias = ag.calcular_dias_restantes(ed.get("prazo_submissao", ""))
+            self.assertIsNotNone(dias)
+            self.assertGreaterEqual(dias, 0)
+
+        wf_txt = (BASE_DIR / ".github" / "workflows" / "monitor_editais.yml").read_text(encoding="utf-8")
+        self.assertLess(wf_txt.index("unittest"), wf_txt.index("--notificar-ultimo-relatorio"))
+
+        html_txt = (BASE_DIR / "frontend" / "index.html").read_text(encoding="utf-8")
+        js_txt = (BASE_DIR / "frontend" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="filtroProtagonismo"', html_txt)
+        self.assertIn("obterProtagonismoEdital", js_txt)
+
+    def test_14_conectores_html_offline_fixtures(self):
+        """Testa parsers e conectores com fixtures HTML/JSON offline sem depender da rede."""
+        from unittest.mock import MagicMock, patch
+
+        html_cnpq = """
+        <html><body>
+          <a href="/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026">
+            Chamada CNPq/MCTI/FNDCT Nº 27/2026 - Vulnerabilidades em Eventos Climáticos Extremos (Prazo: 01/02/2027)
+          </a>
+          <a href="/pt-br/noticias/resultado-preliminar-2026">Resultado Preliminar da Chamada 10/2026</a>
+        </body></html>
+        """
+        resp_mock = MagicMock()
+        resp_mock.status_code = 200
+        resp_mock.text = html_cnpq
+        resp_mock.content = html_cnpq.encode("utf-8")
+        resp_mock.encoding = "utf-8"
+
+        sessao_mock = MagicMock()
+        sessao_mock.get.return_value = resp_mock
+
+        fonte_cnpq = {
+            "orgao": "CNPq",
+            "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas",
+            "foco": "Fomento científico e tecnológico",
+        }
+        saude_out = {}
+        with patch.object(ag, "criar_sessao_http", return_value=sessao_mock):
+            cands = ag.extrair_candidatos_fonte(fonte_cnpq, set(), saude_out)
+
+        self.assertTrue(any("27-2026" in c.get("link", "") for c in cands), "Conector CNPq deve extrair Chamada 27/2026 da fixture HTML")
+        self.assertFalse(any("resultado-preliminar" in c.get("link", "") for c in cands), "Notícia/resultado deve ser filtrada")
+        self.assertTrue(saude_out[fonte_cnpq["url"]]["ok"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

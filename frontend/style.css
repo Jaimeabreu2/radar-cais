@@ -8465,3 +8465,29 @@ body {
   font-weight: 600;
   border-top-color: #CBD5E1 !important;
 }
+
+.grupo-utilitarios-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.grupo-utilitarios-header .botao-utilitario-discreto {
+  border: none;
+  background: transparent;
+}
+
+.btn-acao-secundaria-discreta {
+  opacity: 0.88;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .btn-acao-secundaria-discreta {
+    display: none;
+  }
+}

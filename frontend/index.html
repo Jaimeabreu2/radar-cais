@@ -75,29 +75,31 @@
           <span>Mapa Top 5</span>
         </button>
 
-        <!-- Botões utilitários discretos (PDF e CSV) -->
-        <button class="botao botao-secundario botao-utilitario-discreto" id="btnRelatorioExecutivo"
-          title="Gerar relatório executivo formatado para reunião de diretoria (Impressão / PDF)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
-          <span>PDF</span>
-        </button>
+        <!-- Botões utilitários agrupados (PDF e CSV) -->
+        <div class="grupo-utilitarios-header" role="group" aria-label="Exportar relatórios">
+          <button class="botao botao-secundario botao-utilitario-discreto" id="btnRelatorioExecutivo"
+            title="Gerar relatório executivo formatado para reunião de diretoria (Impressão / PDF)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>PDF</span>
+          </button>
 
-        <button class="botao botao-secundario botao-utilitario-discreto" id="btnExportarCsv"
-          title="Exportar pipeline completo em formato CSV compatível com Excel">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>CSV</span>
-        </button>
+          <button class="botao botao-secundario botao-utilitario-discreto" id="btnExportarCsv"
+            title="Exportar pipeline completo em formato CSV compatível com Excel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>CSV</span>
+          </button>
+        </div>
 
         <!-- Botão discreto de Notificações + Popover flutuante -->
         <div class="wrapper-sino-noticias" id="wrapperSinoNoticias">
@@ -294,7 +296,7 @@
           <button class="botao botao-primario botao-gigante" id="btnIniciarVarreduraCentral">
             <span>Executar Varredura nos Portais Oficiais</span>
           </button>
-          <div class="texto-dica-botao">Inspeção concorrente em 20 fontes nacionais e internacionais de PD&amp;I.</div>
+          <div class="texto-dica-botao">Inspeção concorrente em ~30 fontes nacionais e internacionais de PD&amp;I.</div>
         </div>
 
         <div class="portais-mapeados-lista">
@@ -503,6 +505,17 @@
               <option value="Lab Nuvem, Redes & Cibersegurança">Lab Nuvem, Redes &amp; Cibersegurança</option>
               <option value="Lab Transição Energética & Clima">Lab Transição Energética &amp; Clima</option>
               <option value="Núcleo de Inovação & Spin-offs">Núcleo de Inovação &amp; Spin-offs</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Protagonismo na Submissão -->
+          <div class="item-filtro">
+            <label for="filtroProtagonismo">Protagonismo CAIS</label>
+            <select id="filtroProtagonismo">
+              <option value="">Qualquer papel</option>
+              <option value="ict_direto">Proponente Direto (ICT/UECE)</option>
+              <option value="empresa">Requer Empresa Líder / Startup</option>
+              <option value="internacional">Consórcio Internacional</option>
             </select>
           </div>
 
@@ -955,7 +968,7 @@
             title="Copiar resumo executivo completo para WhatsApp ou E-mail">
             📋 Resumo
           </button>
-          <button class="botao botao-secundario botao-grande" id="btnCopiarTelegramRodape" type="button"
+          <button class="botao botao-secundario botao-grande btn-acao-secundaria-discreta" id="btnCopiarTelegramRodape" type="button"
             title="Copiar mensagem formatada para compartilhar no Telegram">
             ✈️ Telegram
           </button>
