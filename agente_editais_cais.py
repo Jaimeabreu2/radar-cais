@@ -1229,6 +1229,12 @@ def _limpar_ruido_portal(texto: str) -> str:
         limpo,
         flags=re.IGNORECASE,
     )
+    limpo = re.sub(
+        r"\bPublicado\s+em\s+\d{2}/\d{2}/20\d{2}\s+\d{2}h\d{2}(?:\s+Atualizado\s+em\s+\d{2}/\d{2}/20\d{2}\s+\d{2}h\d{2})?\s*",
+        "",
+        limpo,
+        flags=re.IGNORECASE,
+    )
     return " ".join(limpo.split()).strip()
 
 
@@ -2675,6 +2681,8 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
     org_low = orgao.lower()
     prazo_orig = str(ed.get("datas_detectadas") or ed.get("prazo_submissao") or "").strip()
     valor_orig = str(ed.get("valores_detectados") or ed.get("valor_financiado") or "").strip()
+    if "aliança industrial senai" in valor_orig.lower() and "aliança industrial" not in t_low and "alianca industrial" not in t_low:
+        valor_orig = ""
     tem_valor_real = bool(
         valor_orig
         and not any(
@@ -3176,6 +3184,19 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "resumo_objetivo": "Fomento a projetos de pesquisa aplicada e desenvolvimento tecnológico que solucionem desafios estratégicos de gestão, atendimento e eficiência em órgãos públicos do Estado do Ceará.",
                 "nota_aderencia": 9.8, "nota_chance_aprovacao": 9.4, "nota_financeira": 8.2, "nota_complexidade": 2.5,
             })
+        elif "equipamentos" in t_low or "modernização" in t_low or "modernizacao" in t_low or "demanda espontânea" in t_low:
+            dados.update({
+                "titulo": titulo or "FUNCAP — Demanda Espontânea: Modernização e Equipamentos de Pesquisa",
+                "valor_financiado": valor_orig if tem_valor_real else "Consultar no edital/PDF oficial",
+                "prazo_submissao": _prazo_vigente_cais(prazo_orig),
+                "contrapartida": "Não exigida",
+                "publico_elegivel": "Pesquisadores e programas de pesquisa vinculados a universidades públicas e ICTs do Ceará (UECE/CAIS).",
+                "ideia_projeto_cais": "Modernizar infraestrutura computacional (GPUs para treino de IA), bancadas de sistemas embarcados e equipamentos laboratoriais multiusuários da UECE/CAIS.",
+                "parceiros_sugeridos": "Universidade Estadual do Ceará (UECE), Pró-Reitoria de Pesquisa e Laboratórios de Computação/Sistemas Críticos.",
+                "justificativa_cais": "Fortalece diretamente o parque de hardware e infraestrutura laboratorial de pesquisa do ecossistema CAIS/UECE.",
+                "resumo_objetivo": resumo_limpo or "Chamada FUNCAP de Demanda Espontânea voltada à modernização e aquisição de equipamentos de pesquisa das universidades públicas do Ceará.",
+                "nota_aderencia": 9.4, "nota_chance_aprovacao": 9.0, "nota_financeira": 8.5, "nota_complexidade": 2.5,
+            })
         elif "centelha" in t_low:
             dados.update({
                 "titulo": titulo or "FUNCAP / FINEP — Programa Centelha Ceará (Geração de Startups Deep Tech)",
@@ -3284,6 +3305,19 @@ def calibrar_edital_cais(ed: Dict[str, Any], atualizar_timestamp: bool = False) 
                 "justificativa_cais": "Oportunidade de nicho onde o CAIS pode entrar fornecendo a camada de Ciência de Dados, IA e Visão Computacional para grupos de biologia/ecologia.",
                 "resumo_objetivo": "Apoio à realização de cursos e capacitação técnico-científica de alto nível no âmbito da cooperação Brasil-França em biodiversidade e bioeconomia.",
                 "nota_aderencia": 7.8, "nota_chance_aprovacao": 7.6, "nota_financeira": 7.2, "nota_complexidade": 3.5,
+            })
+        elif "iciste" in t_low or "40/2026" in t_low or "40-2026" in t_low:
+            dados.update({
+                "titulo": titulo or "MCTI / CNPq / ICISTE — Chamada Pública nº 40/2026 (Cooperação Brasil–Rússia)",
+                "valor_financiado": valor_orig if tem_valor_real else "R$ 4.200.000,00 (até 3 projetos conjuntos)",
+                "prazo_submissao": _prazo_vigente_cais(prazo_orig),
+                "contrapartida": "Não exigida",
+                "publico_elegivel": "Pesquisadores doutores vinculados a ICTs brasileiras (CAIS/UECE) em cooperação internacional com grupos de pesquisa russos elegíveis (ICISTE).",
+                "ideia_projeto_cais": "Propor projeto conjunto internacional em Inteligência Artificial aplicada, Computação de Alto Desempenho ou Tecnologias Quânticas/Semicondutores em parceria com grupo de pesquisa russo.",
+                "parceiros_sugeridos": "UECE, grupos de pesquisa parceiros do ICISTE (Rússia) e Laboratórios de IA e Sistemas Críticos do CAIS.",
+                "justificativa_cais": "Financiamento internacional (R$ 4,2M para até 3 projetos, média de ~R$ 1,4M/projeto) sem exigência de contrapartida financeira.",
+                "resumo_objetivo": resumo_limpo or "Chamada Pública MCTI/CNPq/ICISTE nº 40/2026 para apoiar até 3 projetos conjuntos de pesquisa entre grupos brasileiros e russos.",
+                "nota_aderencia": 8.7, "nota_chance_aprovacao": 7.6, "nota_financeira": 8.4, "nota_complexidade": 3.8,
             })
         elif "lélia gonzalez" in t_low or "lelia gonzalez" in t_low or "23/2026" in t_low or "23-2026" in t_low:
             dados.update({
