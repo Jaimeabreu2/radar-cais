@@ -8539,7 +8539,7 @@ body {
   height: 460px;
   margin: 0;
   border-radius: 14px;
-  background: linear-gradient(165deg, #1E293B 0%, #263449 100%) !important;
+  background: linear-gradient(165deg, #1E2B40 0%, #24344D 100%) !important;
   border: 1px solid rgba(148, 163, 184, 0.32);
   overflow: auto;
   resize: both;
@@ -8714,8 +8714,8 @@ body {
 }
 
 #painelCopilotoRagMl .parecer-rag-box {
-  background: rgba(51, 65, 85, 0.50) !important;
-  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-left: 3px solid #60A5FA !important;
   color: #E2E8F0 !important;
   border-radius: 10px;
@@ -8744,16 +8744,16 @@ body {
 }
 
 #painelCopilotoRagMl .card-recuperado-rag {
-  background: rgba(51, 65, 85, 0.45) !important;
-  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-left: 3px solid #60A5FA !important;
   border-radius: 12px !important;
   padding: 13px 15px !important;
-  box-shadow: 0 4px 12px rgba(9, 17, 30, 0.18) !important;
+  box-shadow: 0 4px 12px rgba(9, 17, 30, 0.16) !important;
 }
 
 #painelCopilotoRagMl .card-recuperado-rag:hover {
-  background: rgba(51, 65, 85, 0.68) !important;
+  background: rgba(255, 255, 255, 0.13) !important;
   border-color: rgba(96, 165, 250, 0.45) !important;
 }
 
@@ -8768,6 +8768,106 @@ body {
 #painelCopilotoRagMl .rodape-card-rag {
   color: #93C5FD !important;
   border-top-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Aba "Top 3 & Prazos" e "Config Gemini" no mesmo tema escuro suave com gradiente */
+#painelCopilotoRagMl .box-config-gemini,
+#painelCopilotoRagMl .box-config-gemini-interno {
+  background: linear-gradient(160deg, rgba(44, 62, 92, 0.95) 0%, rgba(35, 51, 77, 0.95) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  color: #E2E8F0 !important;
+  border-radius: 10px;
+}
+
+#painelCopilotoRagMl .box-config-gemini p,
+#painelCopilotoRagMl .box-config-gemini strong {
+  color: #E2E8F0 !important;
+}
+
+#painelCopilotoRagMl #btnRemoverChaveGemini {
+  color: #E2E8F0 !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+#painelCopilotoRagMl .box-config-gemini a {
+  color: #93C5FD !important;
+}
+
+#painelCopilotoRagMl #inputChaveGeminiUser {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  color: #F1F5F9 !important;
+}
+
+#painelCopilotoRagMl .passo-didatico-label {
+  color: #CBD5E1 !important;
+}
+
+#painelCopilotoRagMl .card-top-roi-ml {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left: 3px solid #60A5FA !important;
+  color: #E2E8F0 !important;
+  border-radius: 12px !important;
+}
+
+#painelCopilotoRagMl .card-top-roi-ml:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#painelCopilotoRagMl .titulo-card-roi-ml {
+  color: #F1F5F9 !important;
+}
+
+#painelCopilotoRagMl .rank-roi-ml {
+  background: rgba(59, 130, 246, 0.25) !important;
+  color: #93C5FD !important;
+}
+
+#painelCopilotoRagMl .card-top-roi-ml .badge-tag,
+#painelCopilotoRagMl .pilula-roi-ml {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+#painelCopilotoRagMl .link-abrir-roi-ml {
+  color: #93C5FD !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #E2E8F0 !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml * {
+  color: #E2E8F0 !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml .qtd-lab-ml,
+#painelCopilotoRagMl .barra-lab-ml .pct-lab-ml {
+  color: #93C5FD !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml .trilho-lab-ml {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml .preenchimento-lab-ml {
+  background: linear-gradient(90deg, #38BDF8 0%, #60A5FA 100%) !important;
+}
+
+#painelCopilotoRagMl .barra-lab-ml:hover {
+  border-color: rgba(96, 165, 250, 0.50) !important;
+}
+
+#painelCopilotoRagMl .alerta-gargalo-ml {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border: 1px solid rgba(251, 191, 36, 0.32) !important;
+  color: #FDE68A !important;
 }
 
 @media (max-width: 768px) {
