@@ -358,7 +358,7 @@ FONTES_FOMENTO: Dict[str, List[Dict[str, str]]] = {
         {
             "orgao": "Fundação Telefônica Vivo",
             "esfera": "Privada / Filantrópica",
-            "foco": "Cidadania digital e inovação social",
+            "foco": "IA, educação digital, tecnologia, inovação social e startups",
             "url": "https://www.fundacaotelefonicavivo.org.br/",
         },
         {
@@ -2127,6 +2127,66 @@ def _extrair_embrapii_chamadas(
     return candidatos
 
 
+def _extrair_vivo_noticias_rss(
+    sessao: requests.Session, fonte: Dict[str, str], ids_conhecidos: set
+) -> List[Dict[str, str]]:
+    """Coleta novidades da Fundação Telefônica Vivo dentro dos objetivos do CAIS via RSS (evita bloqueio WAF 403)."""
+    import xml.etree.ElementTree as ET
+    import html as _html
+
+    candidatos: List[Dict[str, str]] = []
+    orgao = fonte["orgao"]
+    rss_url = (
+        "https://news.google.com/rss/search?q=%22Funda%C3%A7%C3%A3o+Telef%C3%B4nica+Vivo%22+"
+        "(IA+OR+%22intelig%C3%AAncia+artificial%22+OR+tecnologia+OR+inova%C3%A7%C3%A3o+OR+"
+        "computa%C3%A7%C3%A3o+OR+startups+OR+edital+OR+chamada)"
+        "&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    )
+    resp = _requisicao_get_resiliente(sessao, rss_url, timeout=18)
+    if not resp or resp.status_code != 200 or not resp.text:
+        return candidatos
+
+    termos_cais = (
+        "ia", "inteligência artificial", "inteligencia artificial", "tecnologia",
+        "inovação", "inovacao", "computação", "computacao", "startup", "edital",
+        "chamada", "robótica", "robotica", "digital", "dados",
+    )
+    try:
+        root = ET.fromstring(resp.text)
+    except Exception:
+        return candidatos
+
+    for item in root.findall(".//item")[:10]:
+        tit = re.sub(r"\s+", " ", _html.unescape(item.findtext("title") or "")).strip()
+        lnk = (item.findtext("link") or "").strip()
+        desc = re.sub(r"<[^>]+>", " ", _html.unescape(item.findtext("description") or ""))
+        desc = re.sub(r"\s+", " ", desc).strip()
+        tit_low = tit.lower()
+        if not tit or not lnk:
+            continue
+        if "telefônica vivo" not in tit_low and "telefonica vivo" not in tit_low:
+            continue
+        if not any(t in f"{tit_low} {desc.lower()}" for t in termos_cais):
+            continue
+        titulo_limpo = re.sub(r"\s*-\s*Fundação Telefônica Vivo\s*$", "", tit, flags=re.I).strip()
+        resumo_vivo = (
+            f"Novidade da Fundação Telefônica Vivo alinhada aos interesses do CAIS (IA, tecnologia e inovação): "
+            f"{desc or titulo_limpo}"
+        )
+        candidatos.append({
+            "orgao": orgao,
+            "esfera": fonte.get("esfera", "Privada / Filantrópica"),
+            "foco_orgao": fonte.get("foco", "IA, tecnologia e inovação social"),
+            "titulo_bruto": titulo_limpo[:180],
+            "link": lnk,
+            "datas_detectadas": "",
+            "valores_detectados": "",
+            "contexto_listagem": resumo_vivo[:240],
+            "is_noticia": "1",
+        })
+    return candidatos
+
+
 def _extrair_mover_chamadas(
     sessao: requests.Session, fonte: Dict[str, str], ids_conhecidos: set
 ) -> List[Dict[str, str]]:
@@ -2365,6 +2425,12 @@ def extrair_candidatos_fonte(
         _marcar_saude(True, status_codigo=200, itens_brutos=max(1, len(cand_neo)), novos=len(cand_neo))
         logger.info(f"[{orgao}] {len(cand_neo)} chamadas PERSEO verificadas no portal Neoenergia.")
         return cand_neo
+
+    if "telefônica vivo" in orgao.lower() or "telefonica vivo" in orgao.lower():
+        cand_vivo = _extrair_vivo_noticias_rss(sessao, fonte, ids_conhecidos)
+        _marcar_saude(True, status_codigo=200, itens_brutos=max(1, len(cand_vivo)), novos=len(cand_vivo))
+        logger.info(f"[{orgao}] {len(cand_vivo)} novidades de interesse CAIS sincronizadas para notificações.")
+        return cand_vivo
 
     if "embrapii" in orgao.lower():
         cand_emb = _extrair_embrapii_chamadas(sessao, fonte, ids_conhecidos)
@@ -5092,7 +5158,7 @@ def executar_varredura(
         for cand in candidatos_brutos:
             tit_c = cand.get("titulo_bruto", "")
             lnk_c = cand.get("link", "")
-            if eh_noticia_ou_resultado(tit_c, lnk_c):
+            if cand.get("is_noticia") == "1" or eh_noticia_ou_resultado(tit_c, lnk_c):
                 if lnk_c and lnk_c not in links_noticias and "encerrada" not in tit_c.lower() and "em avaliação" not in tit_c.lower():
                     noticias_lista.insert(
                         0,
