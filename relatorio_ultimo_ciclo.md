@@ -1,33 +1,10 @@
-# Radar de Inteligência de Editais e Fomento — Instituto CAIS (28/12/2026)
-**Ciclos executados:** Diaria, Semanal | **Novos editais:** 2 | **Retificações:** 0 | **Alertas (<= 7 dias):** 1
+# Radar de Inteligência de Editais e Fomento — Instituto CAIS (29/12/2026)
+**Ciclos executados:** Diaria | **Novos editais:** 2 | **Retificações:** 0 | **Alertas (<= 7 dias):** 2
 
 ## 🩺 Status Diário do Projeto: 🟢 100% FUNCIONAL E ONLINE
-- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (286 ms)
+- **Site Online (https://jaimeabreu2.github.io/radar-cais/):** 200 OK (201 ms)
 - **Base JSON Pública:** OK (112 editais publicados | 56 vigentes)
 - **Relatório de Problemas / Falhas do Projeto:** Nenhuma falha no Radar CAIS. Site, base de dados e painel 100% operacionais.
-
-## 🏆 Mapa Top 5 da Semana — Maiores Aderências CAIS
-
-1. **ANP — ANP — Credenciamento Permanente de Instituições de Pesquisa (Cláusula de PD&I Petróleo, Gás e Energia)** (Nota **8.99/10**)
-   - Recurso: Acesso à Verba Obrigatória Cláusula PD&I O&G (> R$ 3,5 bilhões/ano) | Prazo: Fluxo Contínuo
-   - Ideia CAIS: Credenciar formalmente os laboratórios de IA, Sistemas Embarcados, Nuvem e Transição Energética do CAIS/UECE perante a ANP (Resolução nº 918/2023) para receber contratações diretas de PD&I de petroleiras sem licitação.
-   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=3fb7ba11eacaf438) | [Página Oficial](https://www.gov.br/anp/pt-br/assuntos/tecnologia-meio-ambiente/pesquisa-desenvolvimento-inovacao/credenciamento-de-instituicoes)
-2. **FUNCAP — FUNCAP — Edital nº 01/2026: Programa de Bolsas de Formação Acadêmica (Mestrado e Doutorado)** (Nota **8.95/10**)
-   - Recurso: Cotas Anuais PPG • Bolsas Mestrado (R$ 2.100/mês) e Doutorado (R$ 3.100/mês) | Prazo: Fluxo Contínuo
-   - Ideia CAIS: Alocar mestrandos e doutorandos bolsistas da FUNCAP em dissertações e teses aplicadas aos desafios de IA, Visão Computacional, Redes e Sistemas Embarcados do Instituto CAIS.
-   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=1abf064182b2745f) | [Página Oficial](https://montenegro.funcap.ce.gov.br/sugba/edital/772.pdf)
-3. **EMBRAPII — EMBRAPII — Financiamento em Fluxo Contínuo para Projetos de PD&I Industrial (Modelo ICT-Empresa)** (Nota **8.93/10**)
-   - Recurso: Cooperação EMBRAPII Não Reembolsável (consultar unidade/edital) | Prazo: Fluxo Contínuo
-   - Ideia CAIS: Co-desenvolver com indústrias parceiras soluções de IoT Industrial (IIoT), visão computacional para inspeção em linha de montagem e agentes de IA para automação fabril.
-   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=0626104f6cf85cb2) | [Página Oficial](https://embrapii.org.br/unidades/)
-4. **ETICE — ETICE — Pré-Qualificação Permanente: Soluções e Serviços em Nuvem Pública** (Nota **8.9/10**)
-   - Recurso: Credenciamento / Demanda Estadual (ver termo oficial) | Prazo: Fluxo Contínuo
-   - Ideia CAIS: Arquitetar e operar esteira FinOps, migração de sistemas legados para microsserviços e agentes de IA Generativa em nuvem soberana para secretarias do Governo do Ceará.
-   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=b5fc23464b19ccbd) | [Página Oficial](https://www.ce.gov.br/etice/chamadas-de-oportunidades-de-servicos-de-nuvem-publica-2025/)
-5. **Petrobras — Petrobras — Conexões para Inovação: Parcerias Tecnológicas e Cooperações com ICTs (Cláusula de PD&I ANP)** (Nota **8.88/10**)
-   - Recurso: Recursos da Cláusula de PD&I da ANP (Projetos Cooperativos ICT-Petrobras) | Prazo: Fluxo Contínuo
-   - Ideia CAIS: Apresentar carteira de projetos de P&D cooperativo com o CENPES em Inteligência Artificial aplicada, Computação de Alto Desempenho, Sensores Embarcados, Hidrogênio de Baixo Carbono e Descarbonização.
-   - [Abrir no Radar CAIS](https://jaimeabreu2.github.io/radar-cais/#edital=petrobras_icts_anp_01) | [Página Oficial](https://conexoes-inovacao.petrobras.com.br/s/?language=pt_BR)
 
 ## 📊 Resumo Executivo (Scorecard de Oportunidades)
 
@@ -37,6 +14,11 @@
 | **EMBRAPII** | [EMBRAPII / MEC — Chamada Pública de Unidades EMBRAPII nº 01/2026 ...](https://embrapii.org.br/chamadas-publicas/chamada-publica-de-unidades-embrapii-no-01-2026/) | Consultar cronograma no edital | R$ 9,0 milhões globais (até R$ 3,0 milhões por Unidade IF) | **3.55/10** | NO-GO (Monitorar) |
 
 ## ⚠️ Alertas de Urgência (Prazo Vencendo em até 7 Dias)
+### [PNCP — Compras Públicas] CPSI (Marco Legal da Inovação) — CONSELHO DE ARQUITETURA E URBANISMO DE SAO PAULO (CAU-SP) (SP): Edital de Chamamento Público nº 191/2026 (Contratação de soluções inovadoras, por meio de Contrato Público para S
+- **Link Oficial:** https://pncp.gov.br/app/editais/15131560000152/2026/86
+- **Prazo Fatal:** 05/01/2027 | **Valor:** R$ 200.000,00
+- **Score Ponderado:** 8.67/10 | **Decisão:** GO (Submeter Proposta)
+
 ### [PNCP — Compras Públicas] PNCP (Pregão - Eletrônico) — EMPRESA DE INFORMATICA E INFORMACAO DO MUN.BHTE S/ (MG): Edital nº 29/2026 (Promover o Registro de Preço, para contratação de subscrição/licenciamento de ferramentas de inteligência
 - **Link Oficial:** https://pncp.gov.br/app/editais/18239038000187/2026/88
 - **Prazo Fatal:** 04/01/2027 | **Valor:** Orçamento conforme Termo de Referência no PNCP
