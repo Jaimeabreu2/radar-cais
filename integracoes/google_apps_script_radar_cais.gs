@@ -109,5 +109,6 @@ function doPost(e) {
   if (parsed && Array.isArray(parsed.pipelineVisual)) {
     _atualizarPipelineVisual(parsed.pipelineVisual);
   }
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  const sheetUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, sheetUrl: sheetUrl })).setMimeType(ContentService.MimeType.JSON);
 }

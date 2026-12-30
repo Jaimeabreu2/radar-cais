@@ -2466,6 +2466,29 @@ body {
 .linha-notas-salvar {
   display: flex;
   gap: 8px;
+  align-items: center;
+}
+
+.btn-icone-planilha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #15803D;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.btn-icone-planilha:hover {
+  background: #ECFDF5;
+  border-color: #86EFAC;
+  color: #166534;
+  transform: translateY(-1px);
 }
 
 .box-checklist-orgao {

@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   const CHAVE_URL_SHEETS_GITHUB = 'radar_cais_sheets_url_v1';
   const URL_SYNC_SHEETS_PADRAO = 'https://script.google.com/macros/s/AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP/exec'; // Ativo somente quando isGitHubPages === true
+  const URL_PLANILHA_SHEETS_PADRAO = '';
+  const CHAVE_URL_PLANILHA_SHEETS = 'radar_cais_url_planilha_sheets_v1';
   let gestaoInterna = carregarGestaoLocal();
   let _timerSyncSheets = null;
 
@@ -132,8 +134,36 @@ document.addEventListener('DOMContentLoaded', () => {
           gestao: dadosGestao,
           pipelineVisual: montarPipelineVisualSheets(dadosGestao),
         }),
-      }).catch(() => {});
+      })
+        .then(r => (r && r.ok ? r.json() : null))
+        .then(res => {
+          if (res && res.sheetUrl) {
+            try { localStorage.setItem(CHAVE_URL_PLANILHA_SHEETS, String(res.sheetUrl).trim()); } catch (_) {}
+          }
+        })
+        .catch(() => {});
     }, 800);
+  }
+
+  function abrirPlanilhaPipelineSheets() {
+    let urlPlanilha = '';
+    try {
+      urlPlanilha = (localStorage.getItem(CHAVE_URL_PLANILHA_SHEETS) || URL_PLANILHA_SHEETS_PADRAO || '').trim();
+    } catch (_) {
+      urlPlanilha = URL_PLANILHA_SHEETS_PADRAO;
+    }
+    if (!urlPlanilha) {
+      const informada = window.prompt('Cole o link da planilha Google Sheets (Pipeline CAIS) para abrir com 1 clique:', '');
+      if (!informada) return;
+      const limpa = informada.trim();
+      if (!/^https:\/\/docs\.google\.com\/spreadsheets\//i.test(limpa)) {
+        mostrarToast('Informe um link válido do Google Sheets (https://docs.google.com/spreadsheets/...).', 'aviso');
+        return;
+      }
+      urlPlanilha = limpa;
+      try { localStorage.setItem(CHAVE_URL_PLANILHA_SHEETS, urlPlanilha); } catch (_) {}
+    }
+    window.open(urlPlanilha, '_blank', 'noopener,noreferrer');
   }
 
   // Elementos da Interface
@@ -1044,9 +1074,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btnCopiarResumoModalAba.addEventListener('click', copiarResumoDidatico);
     }
 
-    // Ações da Aba 3 (Salvar Gestão Interna + Auto-save imediato + Exportar Agenda .ics)
+    // Ações da Aba 3 (Salvar Gestão Interna + Auto-save imediato + Abrir Planilha Pipeline + Exportar Agenda .ics)
     if (btnSalvarGestaoModal) {
       btnSalvarGestaoModal.addEventListener('click', () => salvarGestaoDoModal(true));
+    }
+    const btnAbrirPlanilhaPipeline = document.getElementById('btnAbrirPlanilhaPipeline');
+    if (btnAbrirPlanilhaPipeline) {
+      btnAbrirPlanilhaPipeline.addEventListener('click', abrirPlanilhaPipelineSheets);
     }
     if (selectEtapaFunilModal) {
       selectEtapaFunilModal.addEventListener('change', () => salvarGestaoDoModal(true));
