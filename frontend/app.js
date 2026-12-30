@@ -5060,24 +5060,79 @@ ${ed.parceiros_sugeridos}
       listaEl.innerHTML = '<div style="padding:16px;text-align:center;font-size:12.5px;color:#475569;">Nenhuma notícia recente registrada.</div>';
       return;
     }
-    listaEl.innerHTML = noticiasFomento.map((n, idx) => `
+    listaEl.innerHTML = noticiasFomento.map((n, idx) => {
+      const tit = String(n.titulo || '').trim();
+      const resBruto = String(n.resumo || '').trim();
+      const resCurto = (resBruto && resBruto.toLowerCase() !== tit.toLowerCase())
+        ? resBruto
+        : `Novidade publicada por ${n.orgao || 'Fomento PD&I'}. Clique para ver os detalhes.`;
+      return `
       <button type="button" class="item-popover-noticia" data-idx="${idx}">
         <div class="meta-item-popover">
-          <span class="badge-notif-tipo badge-notif-noticia">📰 Notícia</span>
           <span class="orgao-item-popover">${escapeHtml(n.orgao || 'Fomento PD&I')}</span>
+          <span>•</span>
           <span>${escapeHtml(n.data || '')}</span>
         </div>
-        <div class="titulo-item-popover">${escapeHtml(n.titulo || '')}</div>
-      </button>
-    `).join('');
+        <div class="titulo-item-popover">${escapeHtml(tit)}</div>
+        <div class="resumo-item-popover">${escapeHtml(resCurto)}</div>
+      </button>`;
+    }).join('');
     listaEl.querySelectorAll('.item-popover-noticia[data-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.getAttribute('data-idx') || '-1', 10);
         if (popoverEl) popoverEl.style.display = 'none';
         if (btnSino) btnSino.setAttribute('aria-expanded', 'false');
-        abrirTelaNoticias(idx);
+        abrirModalNoticia(idx);
       });
     });
+  }
+
+  function abrirModalNoticia(indice = 0) {
+    const item = noticiasFomento[indice];
+    const fundo = document.getElementById('fundoModalNoticia');
+    const tituloEl = document.getElementById('tituloModalNoticia');
+    const subEl = document.getElementById('subtituloModalNoticia');
+    const bodyEl = document.getElementById('conteudoNoticiaModal');
+    const btnFechar = document.getElementById('btnFecharNoticiaModal');
+
+    if (!item || !fundo || !tituloEl || !bodyEl) {
+      abrirTelaNoticias(indice);
+      return;
+    }
+
+    const orgao = escapeHtml(item.orgao || 'Fomento PD&I');
+    const dataTxt = escapeHtml(item.data || obterDataHojeBR());
+    const tit = String(item.titulo || '').trim();
+    const res = String(item.resumo || tit).trim();
+    const urlSeg = sanitizarUrlSegura(item.link || '');
+
+    if (subEl) subEl.innerHTML = `${orgao} &bull; ${dataTxt}`;
+    tituloEl.textContent = tit;
+    bodyEl.innerHTML = `
+      <div class="card-noticia-modal">
+        <p class="resumo-noticia-modal">${escapeHtml(res)}</p>
+        <div class="acoes-noticia-modal">
+          ${urlSeg ? `<a href="${escapeHtml(urlSeg)}" target="_blank" rel="noopener noreferrer" class="btn-noticia-primario">Acessar novidade na fonte ↗</a>` : '<span></span>'}
+          <button type="button" class="btn-noticia-secundario">Ver todas as notícias</button>
+        </div>
+      </div>
+    `;
+
+    const btnTodas = bodyEl.querySelector('.btn-noticia-secundario');
+    if (btnTodas) {
+      btnTodas.addEventListener('click', () => {
+        fundo.classList.remove('aberto');
+        abrirTelaNoticias(indice);
+      });
+    }
+    if (btnFechar && !btnFechar.dataset.bound) {
+      btnFechar.dataset.bound = '1';
+      btnFechar.addEventListener('click', () => fundo.classList.remove('aberto'));
+      fundo.addEventListener('click', (e) => {
+        if (e.target === fundo) fundo.classList.remove('aberto');
+      });
+    }
+    fundo.classList.add('aberto');
   }
 
   function abrirTelaNoticias(indiceDestaque = -1) {
