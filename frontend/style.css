@@ -8625,15 +8625,17 @@ body {
   height: 460px;
   margin: 0;
   border-radius: 14px;
-  background: linear-gradient(180deg, #F5F9FE 0%, #EAF2FB 100%) !important;
-  border: 1px solid #BFDBFE;
+  background: linear-gradient(180deg, rgba(16, 48, 82, 0.40) 0%, rgba(22, 62, 104, 0.48) 100%) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(186, 230, 253, 0.45);
   overflow: auto;
   resize: vertical;
   z-index: 1400;
-  box-shadow: 0 24px 56px rgba(11, 37, 69, 0.36), 0 8px 22px rgba(11, 37, 69, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 56px rgba(8, 24, 46, 0.42), 0 8px 22px rgba(8, 24, 46, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: #0F172A;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 123, 188, 0.35) transparent;
+  scrollbar-color: rgba(186, 230, 253, 0.50) transparent;
 }
 
 #painelCopilotoRagMl .alca-resize-ia-esquerda {
