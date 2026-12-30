@@ -12,6 +12,7 @@
  * Implantacao ativa (GitHub Pages):
  * - Codigo de implantacao: AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP
  * - App da Web (URL): https://script.google.com/macros/s/AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP/exec
+ * - Planilha (Pipeline CAIS): https://docs.google.com/spreadsheets/d/1BSA1kKkHa4MfEsXtZcbGBF6etgiHot0YxXfUFRu4GnM/edit?usp=sharing
  */
 
 const NOME_ABA = 'GestaoEquipe';

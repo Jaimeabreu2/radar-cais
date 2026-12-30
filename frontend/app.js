@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   const CHAVE_URL_SHEETS_GITHUB = 'radar_cais_sheets_url_v1';
   const URL_SYNC_SHEETS_PADRAO = 'https://script.google.com/macros/s/AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP/exec'; // Ativo somente quando isGitHubPages === true
-  const URL_PLANILHA_SHEETS_PADRAO = '';
+  const URL_PLANILHA_SHEETS_PADRAO = 'https://docs.google.com/spreadsheets/d/1BSA1kKkHa4MfEsXtZcbGBF6etgiHot0YxXfUFRu4GnM/edit?usp=sharing';
   const CHAVE_URL_PLANILHA_SHEETS = 'radar_cais_url_planilha_sheets_v1';
   let gestaoInterna = carregarGestaoLocal();
   let _timerSyncSheets = null;
