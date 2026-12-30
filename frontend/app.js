@@ -6546,5 +6546,43 @@ ${ed.parceiros_sugeridos}
       cabecalhoCopiloto.addEventListener('pointerup', encerrarArraste);
       cabecalhoCopiloto.addEventListener('pointercancel', encerrarArraste);
     }
+
+    // Redimensionamento lateral da direita para a esquerda pela borda esquerda do Assistente IA
+    const alcaEsquerdaIA = document.getElementById('alcaResizeEsquerdaIA');
+    if (alcaEsquerdaIA && painelCopilotoRagMl) {
+      let redimensionando = false;
+      let startX = 0;
+      let startWidth = 410;
+      let anchoredRight = 20;
+      let usaLeft = false;
+
+      alcaEsquerdaIA.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 768 || painelCopilotoRagMl.classList.contains('minimizado')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        redimensionando = true;
+        const rect = painelCopilotoRagMl.getBoundingClientRect();
+        startX = e.clientX;
+        startWidth = rect.width;
+        anchoredRight = rect.right;
+        usaLeft = Boolean(painelCopilotoRagMl.style.left && painelCopilotoRagMl.style.left !== 'auto');
+        alcaEsquerdaIA.setPointerCapture(e.pointerId);
+      });
+
+      alcaEsquerdaIA.addEventListener('pointermove', (e) => {
+        if (!redimensionando) return;
+        const delta = startX - e.clientX; // puxar para esquerda aumenta largura
+        const maxLarg = Math.min(820, window.innerWidth - 24);
+        const novaLarg = Math.max(320, Math.min(maxLarg, startWidth + delta));
+        painelCopilotoRagMl.style.width = `${novaLarg}px`;
+        if (usaLeft) {
+          painelCopilotoRagMl.style.left = `${Math.max(8, anchoredRight - novaLarg)}px`;
+        }
+      });
+
+      const pararResize = () => { redimensionando = false; };
+      alcaEsquerdaIA.addEventListener('pointerup', pararResize);
+      alcaEsquerdaIA.addEventListener('pointercancel', pararResize);
+    }
   }
 });
