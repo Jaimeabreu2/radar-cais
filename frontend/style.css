@@ -8625,12 +8625,12 @@ body {
   height: 460px;
   margin: 0;
   border-radius: 14px;
-  background: linear-gradient(160deg, #133A63 0%, #194A7A 52%, #143E68 100%) !important;
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: linear-gradient(160deg, #1E5488 0%, #26639C 52%, #1D5182 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.46);
   overflow: auto;
   resize: vertical;
   z-index: 1250;
-  box-shadow: 0 22px 54px rgba(8, 28, 52, 0.44), 0 6px 18px rgba(8, 28, 52, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 56px rgba(6, 22, 42, 0.52), 0 6px 20px rgba(6, 22, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #E2E8F0;
   scrollbar-width: thin;
   scrollbar-color: rgba(125, 211, 252, 0.38) transparent;
@@ -8831,10 +8831,10 @@ body {
 }
 
 #painelCopilotoRagMl .parecer-rag-box {
-  background: rgba(255, 255, 255, 0.07) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-left: 3px solid #60A5FA !important;
-  color: #E2E8F0 !important;
+  background: rgba(10, 34, 62, 0.34) !important;
+  border: 1px solid rgba(186, 230, 253, 0.24) !important;
+  border-left: 3px solid #7DD3FC !important;
+  color: #F1F5F9 !important;
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -8861,17 +8861,17 @@ body {
 }
 
 #painelCopilotoRagMl .card-recuperado-rag {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-left: 3px solid #60A5FA !important;
+  background: rgba(10, 34, 62, 0.34) !important;
+  border: 1px solid rgba(186, 230, 253, 0.22) !important;
+  border-left: 3px solid #7DD3FC !important;
   border-radius: 12px !important;
   padding: 13px 15px !important;
-  box-shadow: 0 4px 12px rgba(9, 17, 30, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(9, 17, 30, 0.18) !important;
 }
 
 #painelCopilotoRagMl .card-recuperado-rag:hover {
-  background: rgba(255, 255, 255, 0.13) !important;
-  border-color: rgba(96, 165, 250, 0.45) !important;
+  background: rgba(10, 34, 62, 0.48) !important;
+  border-color: rgba(125, 211, 252, 0.55) !important;
 }
 
 #painelCopilotoRagMl .titulo-card-rag {
