@@ -26,6 +26,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const isServidorLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   let gestaoInterna = carregarGestaoLocal();
+  /* [ENGATILHADO — OPÇÃO 1: BACKEND LEVE GOOGLE SHEETS / APPS SCRIPT (CONGELADO)]
+     Após alinhamento com Cloud, se optarem por sincronizar o Funil Kanban via Planilha Google do CAIS:
+     const URL_SYNC_SHEETS = ''; // URL do Web App publicado no Google Apps Script
+     async function sincronizarGestaoSheets(payload) {
+       if (!URL_SYNC_SHEETS) return null;
+       const resp = await fetch(URL_SYNC_SHEETS, { method: 'POST', body: JSON.stringify(payload || gestaoInterna) });
+       return resp.ok ? resp.json() : null;
+     }
+  */
 
   // Elementos da Interface
   const painelInicialLimpo = document.getElementById('painelInicialLimpo');
