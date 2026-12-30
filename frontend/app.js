@@ -24,17 +24,63 @@ document.addEventListener('DOMContentLoaded', () => {
   const tituloModalComparador = document.getElementById('tituloModalComparador');
   const subtituloModalComparador = document.getElementById('subtituloModalComparador');
   const isServidorLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const isGitHubPages = window.location.hostname.endsWith('github.io');
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
+  const CHAVE_URL_SHEETS_GITHUB = 'radar_cais_sheets_url_v1';
+  const URL_SYNC_SHEETS_PADRAO = ''; // Cole aqui a URL /exec do Apps Script se quiser ativar para todo o time no GitHub Pages
   let gestaoInterna = carregarGestaoLocal();
-  /* [ENGATILHADO — OPÇÃO 1: BACKEND LEVE GOOGLE SHEETS / APPS SCRIPT (CONGELADO)]
-     Após alinhamento com Cloud, se optarem por sincronizar o Funil Kanban via Planilha Google do CAIS:
-     const URL_SYNC_SHEETS = ''; // URL do Web App publicado no Google Apps Script
-     async function sincronizarGestaoSheets(payload) {
-       if (!URL_SYNC_SHEETS) return null;
-       const resp = await fetch(URL_SYNC_SHEETS, { method: 'POST', body: JSON.stringify(payload || gestaoInterna) });
-       return resp.ok ? resp.json() : null;
-     }
-  */
+  let _timerSyncSheets = null;
+
+  /* ============================================================================
+     LEMBRETE DE ALINHAMENTO COM LUCAS COSTA (CLOUD) — MODELO DE BACKEND DEFINITIVO
+     Enquanto aguardamos retorno do Lucas, a Opção 1 (Google Sheets) roda apenas no GitHub Pages.
+     Opções pendentes de aprovação do Cloud para o Bitbucket / domínio oficial:
+       - Opção 2: Supabase (PostgreSQL + Auth @institutocais.org.br + API REST automática)
+       - Opção 3: Container/VM com o próprio agente_editais_cais.py --web (SQLite + API já prontos)
+       - Opção 4: Cloudflare Workers + D1 (SQLite na borda integrado ao domínio institutocais.org.br)
+     ============================================================================ */
+  function obterUrlSheetsGitHub() {
+    if (!isGitHubPages) return '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramUrl = (params.get('sheets') || '').trim();
+      if (paramUrl && paramUrl.startsWith('https://script.google.com/')) {
+        localStorage.setItem(CHAVE_URL_SHEETS_GITHUB, paramUrl);
+      }
+      return (localStorage.getItem(CHAVE_URL_SHEETS_GITHUB) || URL_SYNC_SHEETS_PADRAO || '').trim();
+    } catch (_) {
+      return URL_SYNC_SHEETS_PADRAO;
+    }
+  }
+
+  async function carregarGestaoSheets() {
+    const url = obterUrlSheetsGitHub();
+    if (!url) return false;
+    try {
+      const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!resp.ok) return false;
+      const remoto = await resp.json();
+      if (remoto && typeof remoto === 'object' && !Array.isArray(remoto)) {
+        gestaoInterna = { ...gestaoInterna, ...remoto };
+        try { localStorage.setItem(CHAVE_STORAGE_GESTAO, JSON.stringify(gestaoInterna)); } catch (_) {}
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function sincronizarGestaoSheets(payload) {
+    const url = obterUrlSheetsGitHub();
+    if (!url) return;
+    clearTimeout(_timerSyncSheets);
+    _timerSyncSheets = setTimeout(() => {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload || gestaoInterna),
+      }).catch(() => {});
+    }, 800);
+  }
 
   // Elementos da Interface
   const painelInicialLimpo = document.getElementById('painelInicialLimpo');
@@ -237,6 +283,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function inicializar() {
     configurarEventos();
     carregarDados();
+    if (isGitHubPages) {
+      carregarGestaoSheets().then(atualizado => {
+        if (atualizado) aplicarFiltros();
+      });
+    }
   }
 
   function configurarEventos() {
@@ -3119,6 +3170,8 @@ ${ed.parceiros_sugeridos}
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(gestaoInterna),
       }).catch(() => { });
+    } else if (sincronizarServidor && isGitHubPages) {
+      sincronizarGestaoSheets(gestaoInterna);
     }
   }
 
