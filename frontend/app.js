@@ -59,8 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
       if (!resp.ok) return false;
-      const remoto = await resp.json();
+      let remoto = await resp.json();
       if (remoto && typeof remoto === 'object' && !Array.isArray(remoto)) {
+        if (remoto.gestao && typeof remoto.gestao === 'object' && !Array.isArray(remoto.gestao)) {
+          remoto = remoto.gestao;
+        }
         gestaoInterna = { ...gestaoInterna, ...remoto };
         try { localStorage.setItem(CHAVE_STORAGE_GESTAO, JSON.stringify(gestaoInterna)); } catch (_) {}
         return true;
@@ -69,15 +72,66 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   }
 
+  function montarPipelineVisualSheets(gestaoObj) {
+    const mapaEtapas = {
+      triagem: '1. Em Triagem / Radar',
+      articulacao: '2. Articulação de Parceiros',
+      redacao: '3. Redigindo Proposta',
+      submetido: '4. Proposta Submetida',
+    };
+    const ordemEtapa = { submetido: 4, redacao: 3, articulacao: 2, triagem: 1 };
+    const lista = [];
+    const baseEditais = (typeof todosEditais !== 'undefined' && Array.isArray(todosEditais)) ? todosEditais : [];
+
+    Object.entries(gestaoObj || {}).forEach(([id, info]) => {
+      if (!info || typeof info !== 'object') return;
+      const etapa = info.etapa || 'triagem';
+      const responsavel = String(info.responsavel || '').trim();
+      const notas = String(info.notas || '').trim();
+      const fav = Boolean(info.favorito);
+      const checksObj = (info.checks && typeof info.checks === 'object') ? info.checks : {};
+      const checksMarcados = Object.values(checksObj).filter(Boolean).length;
+      const checksTotal = Object.keys(checksObj).length;
+      const temInteracao = etapa !== 'triagem' || responsavel || notas || fav || checksMarcados > 0;
+      if (!temInteracao) return;
+
+      const ed = baseEditais.find(item => item.id_edital === id) || {};
+      const notaNum = Number(ed.score_ponderado || 0);
+      lista.push({
+        _ordem: ordemEtapa[etapa] || 1,
+        _nota: notaNum,
+        linha: [
+          mapaEtapas[etapa] || etapa,
+          ed.titulo || id,
+          ed.orgao || '-',
+          notaNum ? notaNum.toFixed(1) : '-',
+          ed.prazo_submissao || 'Consultar edital',
+          responsavel || '-',
+          checksTotal > 0 ? `${checksMarcados}/${checksTotal}` : (checksMarcados > 0 ? `${checksMarcados}` : '0'),
+          notas || '-',
+          fav ? '⭐ Sim' : 'Não',
+          ed.link || '',
+        ],
+      });
+    });
+
+    lista.sort((a, b) => (b._ordem - a._ordem) || (b._nota - a._nota));
+    return lista.map(item => item.linha);
+  }
+
   function sincronizarGestaoSheets(payload) {
     const url = obterUrlSheetsGitHub();
     if (!url) return;
     clearTimeout(_timerSyncSheets);
     _timerSyncSheets = setTimeout(() => {
+      const dadosGestao = payload || gestaoInterna;
       fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload || gestaoInterna),
+        body: JSON.stringify({
+          gestao: dadosGestao,
+          pipelineVisual: montarPipelineVisualSheets(dadosGestao),
+        }),
       }).catch(() => {});
     }, 800);
   }
