@@ -4444,6 +4444,8 @@ def analisar_candidatos_com_gemini(
 # 6. RELATÓRIOS (MARKDOWN + HTML EXECUTIVO INSTITUCIONAL) E NOTIFICAÇÕES
 # ==============================================================================
 URL_PAINEL_ONLINE = "https://jaimeabreu2.github.io/radar-cais/"
+# [ENGATILHADO BITBUCKET] Quando o Cloud definir a URL oficial do CAIS, descomentar abaixo (e configurar RADAR_URL_PUBLICA no Bitbucket):
+# URL_PAINEL_ONLINE = os.environ.get("RADAR_URL_PUBLICA", "https://jaimeabreu2.github.io/radar-cais/").strip() or "https://jaimeabreu2.github.io/radar-cais/"
 
 
 def _formatar_erro_portal_amigavel(erro: str) -> str:
