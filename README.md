@@ -1,12 +1,12 @@
 # 🎯 Radar CAIS — Inteligência de Editais e Fomento em PD&I
 
-[![Painel Online](https://img.shields.io/badge/Painel_Online-GitHub_Pages-0284C7?style=for-the-badge&logo=github)](https://jaimeabreu2.github.io/radar-cais/)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0B2545?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Testes Automatizados](https://img.shields.io/badge/Quality_Gate-6_Testes_Ativos-059669?style=for-the-badge)](#6-testes-automatizados-quality-gate)
+[![Painel Online](https://img.shields.io/badge/Painel_Online-Radar_CAIS-007BBC?style=for-the-badge)](https://jaimeabreu2.github.io/radar-cais/)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0B2A4A?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Testes Automatizados](https://img.shields.io/badge/Quality_Gate-15_Testes_Ativos-059669?style=for-the-badge)](#6-testes-automatizados-quality-gate)
 
 O **Radar CAIS** é a plataforma de inteligência, triagem e gestão de oportunidades de financiamento à Pesquisa, Desenvolvimento e Inovação (PD&I) do **Instituto CAIS (Centro Ágil de Inovação e Saber)**.
 
-Ele monitora automaticamente **20 portais oficiais de fomento** (nacionais, estaduais e internacionais — incluindo **Petrobras Conexões para Inovação**), calcula uma **Nota de Aderência (0 a 10)** para cada chamada pública e entrega um plano prático de submissão em um painel web responsivo (computador e celular).
+Ele monitora automaticamente **~30 portais oficiais de fomento** (nacionais, estaduais, internacionais, cláusulas de PD&I e compras públicas de inovação), calcula uma **Nota CAIS (0 a 10)** para cada chamada pública e entrega um plano prático de submissão em um painel web responsivo (computador e celular), além de **Boletim Diário** e **Resumo Executivo Semanal por e-mail**.
 
 ---
 
@@ -14,7 +14,9 @@ Ele monitora automaticamente **20 portais oficiais de fomento** (nacionais, esta
 
 👉 **[https://jaimeabreu2.github.io/radar-cais/](https://jaimeabreu2.github.io/radar-cais/)**
 
-- **Atualização automática:** Todos os dias às **08h00 (horário de Brasília)** via GitHub Actions.
+- **Atualização automática:** Todos os dias às **08h00 (horário de Brasília)** via **Bitbucket Pipelines** (`bitbucket-pipelines.yml`) / GitHub Actions.
+- **Central de Notificações (Sininho):** Alertas de novos editais e prazos críticos + aba **Notícias** com visual minimalista, resumo rápido e card pop-up (incluindo novidades de IA/Tecnologia da Fundação Telefônica Vivo via RSS).
+- **Boletins por E-mail:** Envio diário em HTML + CSV anexo e **Resumo Executivo Semanal** (`--resumo-semanal`) toda segunda-feira focado em prazos críticos ($\le 15$ dias), chamadas estratégicas e Top GO.
 - **4 modos de visualização:**
   - **Cartões Executivos:** Visão rápida com semáforo de decisão, recurso, prazo e laboratório CAIS indicado.
   - **Tabela Compacta:** Planilha filtrável para comparação lado a lado.
@@ -52,12 +54,12 @@ $$\text{Nota Final} = (\text{Aderência} \times 0{,}40) + (\text{Chance} \times 
 
 ## 🏛️ 3. Portais Monitorados por Ciclo
 
-| Ciclo | Frequência | Fontes Oficiais Auditadas (19 Portais) |
+| Ciclo | Frequência | Principais Portais Auditados (~30 Fontes) |
 | :--- | :--- | :--- |
-| **Diário** | Todos os dias às 08h00 | **FINEP**, **Petrobras (Conexões para Inovação)**, **FUNCAP (Ceará)**, **ETICE (Ceará)**, **CNPq**, **EMBRAPII**, **CAPES** e **Programa Mover (MDIC/FUNDEP)** |
-| **Semanal** | Segundas-feiras | **Sebrae (Catalisa ICT)**, **SENAI (Plataforma Inovação)**, **ABDI**, **BNDES Funtec** e **Banco do Nordeste (FUNDECI)** |
+| **Diário** | Todos os dias às 08h00 | **FINEP**, **Petrobras**, **ANP**, **MME**, **PNCP (Compras Públicas / CPSI)**, **Transferegov (Emendas)**, **FUNCAP (CE)**, **ETICE (CE)**, **CNPq**, **EMBRAPII**, **CAPES**, **Programa Mover (MDIC/FUNDEP)** e **PDI ANEEL (CELESC / CEMIG)** |
+| **Semanal** | Segundas-feiras | **Sebrae (Catalisa ICT)**, **SENAI (Plataforma Inovação)**, **ABDI**, **BNDES Funtec**, **Banco do Nordeste (FUNDECI)** e **Neoenergia (PERSEO)** |
 | **Quinzenal** | Dias 1 e 15 do mês | **MCTI** e **CONFAP** (Chamadas Internacionais) |
-| **Mensal** | Dia 1 de cada mês | **Horizon Europe (União Europeia)**, **BID Lab**, **Fundação Lemann**, **Fundação Telefônica Vivo**, **Itaú Social** e **Fundação Grupo Boticário** |
+| **Mensal** | Dia 1 de cada mês | **Horizon Europe (UE)**, **BID Lab**, **Fundação Telefônica Vivo (RSS Notícias)**, **Fundação Lemann**, **Itaú Social** e **Fundação Grupo Boticário** |
 
 ---
 
@@ -79,9 +81,10 @@ radar-cais/
 │   ├── app.js                      # Filtros, busca, favoritos, funil Kanban, .ICS e minuta 1-page
 │   └── historico_editais.json      # Espelho sincronizado para o GitHub Pages
 ├── tests/                          # Suíte de testes automatizados (Quality Gate)
-│   └── test_radar_cais.py          # Valida dados, fórmulas, segurança, DOM e responsividade
+│   └── test_radar_cais.py          # 15 testes: dados, fórmulas, conectores, segurança, DOM e mobile
+├── bitbucket-pipelines.yml         # Automação oficial no Bitbucket Pipelines (CAIS)
 └── .github/workflows/
-    └── monitor_editais.yml         # Automação diária: Coleta -> Testes -> Publicação no GitHub Pages
+    └── monitor_editais.yml         # Automação de origem no GitHub Actions
 ```
 
 ---
@@ -108,8 +111,11 @@ Dê duplo clique no arquivo **`iniciar_painel.bat`**. Ele sobe o servidor local 
    # Executar o ciclo automático do dia
    python agente_editais_cais.py --ciclo auto
 
-   # Executar varredura completa em todas as 19 fontes
+   # Executar varredura completa em todas as ~30 fontes
    python agente_editais_cais.py --ciclo todos
+
+   # Gerar prévia do Resumo Executivo Semanal sem enviar e-mail
+   python agente_editais_cais.py --resumo-semanal --dry-run
 
    # Simular coleta sem gravar alterações no banco (dry-run)
    python agente_editais_cais.py --dry-run
@@ -134,4 +140,4 @@ python -m unittest discover -s tests -v
 3. **Fórmula Matemática e Prazos:** Recalcula o score ponderado de todos os editais e garante que nenhum edital com prazo encerrado receba status `GO` ou `AVALIAR`.
 4. **Segurança:** Testa a blindagem contra *CSV Formula Injection* no Excel e *Path Traversal* no servidor local.
 5. **Integridade do Front-End & Mobile:** Confere todos os seletores entre `index.html`, `app.js` e `style.css`, incluindo as regras de responsividade para celular.
-6. **Saúde do Workflow Diário:** Garante que o pipeline do GitHub Actions execute os testes antes do deploy e atualize a branch `gh-pages` corretamente.
+6. **Conectores Offline, Notificações & Resumo Semanal:** Testa fixtures HTML/JSON de conectores, modal de novidades, RSS da Fundação Telefônica Vivo e geração do Resumo Executivo Semanal (`test_14` e `test_15`).
