@@ -11,6 +11,7 @@ env/
 # Variáveis de ambiente e segredos locais
 .env
 .env.local
+destinatarios_email.txt
 
 # Arquivos temporários de escrita atômica e banco local
 *.tmp

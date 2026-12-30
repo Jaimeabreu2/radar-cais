@@ -17,6 +17,7 @@
 
 const NOME_ABA = 'GestaoEquipe';
 const NOME_ABA_VISUAL = 'Pipeline CAIS';
+const NOME_ABA_DESTINATARIOS = 'DestinatariosEmail';
 
 function _obterAba() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -26,6 +27,28 @@ function _obterAba() {
     aba.getRange('A1:B1').setValues([['chave', 'json_estado']]);
   }
   return aba;
+}
+
+function _obterAbaDestinatarios() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let aba = ss.getSheetByName(NOME_ABA_DESTINATARIOS);
+  if (!aba) {
+    aba = ss.insertSheet(NOME_ABA_DESTINATARIOS);
+    aba.getRange('A1:C1')
+      .setValues([['E-mail', 'Nome / Área (opcional)', 'Ativo (SIM/NAO)']])
+      .setBackground('#006CA8')
+      .setFontColor('#FFFFFF')
+      .setFontWeight('bold');
+    aba.setFrozenRows(1);
+    aba.setColumnWidth(1, 280);
+    aba.setColumnWidth(2, 220);
+    aba.setColumnWidth(3, 140);
+  }
+  return aba;
+}
+
+function configurarAbaDestinatarios() {
+  _obterAbaDestinatarios();
 }
 
 function _obterAbaVisual() {
@@ -150,7 +173,31 @@ function _atualizarPipelineVisual(linhas) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  const params = (e && e.parameter) ? e.parameter : {};
+  if (params.acao === 'destinatarios') {
+    const tokenConfig = PropertiesService.getScriptProperties().getProperty('TOKEN_DESTINATARIOS') || '';
+    if (tokenConfig && params.token !== tokenConfig) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, erro: 'token_invalido' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const abaDest = _obterAbaDestinatarios();
+    const ultimaLinha = abaDest.getLastRow();
+    const emails = [];
+    if (ultimaLinha >= 2) {
+      const valores = abaDest.getRange(2, 1, ultimaLinha - 1, 3).getValues();
+      for (let i = 0; i < valores.length; i++) {
+        const email = String(valores[i][0] || '').trim();
+        const ativo = String(valores[i][2] || 'SIM').trim().toUpperCase();
+        if (email.indexOf('@') !== -1 && ativo !== 'NAO' && ativo !== 'NÃO' && ativo !== 'FALSE') {
+          emails.push(email);
+        }
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, emails: emails }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   const aba = _obterAba();
   let val = String(aba.getRange('B2').getValue() || '{}');
   try {

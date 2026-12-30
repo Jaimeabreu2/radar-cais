@@ -5054,6 +5054,48 @@ def montar_relatorio_html(
     """
 
 
+def carregar_destinatarios_email(arquivo_local: Optional[Path] = None) -> List[str]:
+    """Carrega destinatários de e-mail unindo EMAIL_DESTINO, arquivo local opcional e Google Sheets opcional."""
+    brutos: List[str] = []
+
+    email_env = (os.environ.get("EMAIL_DESTINO") or "").strip()
+    if email_env:
+        brutos.extend(re.split(r"[,;\n]+", email_env))
+
+    arq_dest = arquivo_local or (BASE_DIR / "destinatarios_email.txt")
+    if arq_dest.exists():
+        try:
+            for linha in arq_dest.read_text(encoding="utf-8").splitlines():
+                limpa = linha.split("#", 1)[0].strip()
+                if limpa:
+                    brutos.extend(re.split(r"[,;]+", limpa))
+        except Exception as e:
+            logger.warning(f"Erro ao ler arquivo local de destinatários ({arq_dest}): {e}")
+
+    sheets_url = (os.environ.get("SHEETS_DESTINATARIOS_URL") or "").strip()
+    if sheets_url:
+        try:
+            resp = requests.get(sheets_url, timeout=10)
+            resp.raise_for_status()
+            dados = resp.json()
+            lista_remota = dados.get("emails", []) if isinstance(dados, dict) else (dados if isinstance(dados, list) else [])
+            for item in lista_remota:
+                if isinstance(item, str) and item.strip():
+                    brutos.append(item.strip())
+        except Exception as e:
+            logger.warning(f"Falha ao consultar SHEETS_DESTINATARIOS_URL (mantendo base local/env): {e}")
+
+    vistos: set = set()
+    unicos: List[str] = []
+    for item in brutos:
+        em = item.strip()
+        chave = em.lower()
+        if em and "@" in em and "." in em.split("@")[-1] and chave not in vistos:
+            vistos.add(chave)
+            unicos.append(em)
+    return unicos
+
+
 def enviar_notificacoes(
     assunto: str, relatorio_md: str, relatorio_html: str
 ) -> None:
@@ -5075,15 +5117,13 @@ def enviar_notificacoes(
     smtp_port = int(os.environ.get("SMTP_PORT", "465").strip())
     smtp_user = os.environ.get("SMTP_USER")
     smtp_password = os.environ.get("SMTP_PASSWORD")
-    email_destino = os.environ.get("EMAIL_DESTINO")
+    destinatarios = carregar_destinatarios_email()
 
-    if not (smtp_user and smtp_password and email_destino):
+    if not (smtp_user and smtp_password and destinatarios):
         logger.info(
-            "Variáveis SMTP não definidas. Relatórios persistidos localmente (.md, .html e .csv)."
+            "Variáveis SMTP ou destinatários não definidos. Relatórios persistidos localmente (.md, .html e .csv)."
         )
         return
-
-    destinatarios = [e.strip() for e in email_destino.split(",") if e.strip()]
 
     msg = MIMEMultipart("mixed")
     msg["Subject"] = assunto

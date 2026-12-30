@@ -468,6 +468,44 @@ class TestRadarCais(unittest.TestCase):
         self.assertIn("Top Editais Prioritários", md_sem)
         self.assertIn("INSTITUTO CAIS", html_sem)
 
+    def test_16_destinatarios_email_dinamicos(self):
+        """Valida carga combinada de EMAIL_DESTINO, arquivo local e Google Sheets com deduplicação."""
+        import os
+        import tempfile
+        from unittest.mock import MagicMock, patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            arq = Path(tmp) / "destinatarios_email.txt"
+            arq.write_text(
+                "# Comentario ignorado\nfulano@institutocais.org.br\nJOAO@institutocais.org.br\n",
+                encoding="utf-8",
+            )
+            resp_mock = MagicMock()
+            resp_mock.raise_for_status.return_value = None
+            resp_mock.json.return_value = {
+                "ok": True,
+                "emails": ["maria@institutocais.org.br", "fulano@institutocais.org.br", "invalido"],
+            }
+            with patch.dict(
+                os.environ,
+                {
+                    "EMAIL_DESTINO": "joao@institutocais.org.br, anderson.nunes@institutocais.org.br",
+                    "SHEETS_DESTINATARIOS_URL": "https://script.google.com/macros/s/fake/exec?acao=destinatarios",
+                },
+                clear=False,
+            ), patch.object(ag.requests, "get", return_value=resp_mock):
+                lista = ag.carregar_destinatarios_email(arquivo_local=arq)
+
+        self.assertEqual(
+            lista,
+            [
+                "joao@institutocais.org.br",
+                "anderson.nunes@institutocais.org.br",
+                "fulano@institutocais.org.br",
+                "maria@institutocais.org.br",
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

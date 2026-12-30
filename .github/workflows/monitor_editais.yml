@@ -47,6 +47,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
+          SHEETS_DESTINATARIOS_URL: ${{ vars.SHEETS_DESTINATARIOS_URL || secrets.SHEETS_DESTINATARIOS_URL }}
         run: |
           CICLO="${{ github.event.inputs.ciclo || 'auto' }}"
           python agente_editais_cais.py --ciclo "$CICLO" --pular-notificacoes
@@ -65,6 +66,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
+          SHEETS_DESTINATARIOS_URL: ${{ vars.SHEETS_DESTINATARIOS_URL || secrets.SHEETS_DESTINATARIOS_URL }}
         run: |
           python agente_editais_cais.py --notificar-ultimo-relatorio
           if [ "$(date +%u)" = "1" ]; then python agente_editais_cais.py --resumo-semanal; fi
@@ -98,6 +100,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
+          SHEETS_DESTINATARIOS_URL: ${{ vars.SHEETS_DESTINATARIOS_URL || secrets.SHEETS_DESTINATARIOS_URL }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python agente_editais_cais.py --alerta-falha
