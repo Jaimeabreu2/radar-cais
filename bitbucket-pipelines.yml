@@ -1,0 +1,29 @@
+# Radar CAIS — Automação Diária & Semanal no Bitbucket Pipelines
+# Agendar em: Repository settings -> Pipelines -> Schedules (todos os dias às 11:00 UTC / 08:00 BRT)
+
+image: python:3.12-slim
+
+definitions:
+  caches:
+    pip: ~/.cache/pip
+
+pipelines:
+  custom:
+    monitorar-editais:
+      - step:
+          name: Varredura, Quality Gate e Boletim Radar CAIS
+          caches:
+            - pip
+          script:
+            - apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+            - python -m pip install --upgrade pip
+            - pip install -r requirements.txt
+            - export TZ=America/Fortaleza
+            - python agente_editais_cais.py --ciclo auto --pular-notificacoes
+            - python -m unittest discover -s tests -v
+            - python agente_editais_cais.py --notificar-ultimo-relatorio
+            - if [ "$(date +%u)" = "1" ]; then python agente_editais_cais.py --resumo-semanal; fi
+            - git config user.name "Radar CAIS Bot"
+            - git config user.email "bot@institutocais.org.br"
+            - git add historico_editais.json frontend/historico_editais.json banco_editais_cais.db pipeline_oportunidades_cais.csv relatorio_ultimo_ciclo.md relatorio_ultimo_ciclo.html
+            - git diff --staged --quiet || (git commit -m "chore(radar): atualizacao automatica de editais [skip ci]" && git push origin main)
