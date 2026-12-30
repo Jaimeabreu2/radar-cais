@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isGitHubPages = window.location.hostname.endsWith('github.io');
   const CHAVE_STORAGE_GESTAO = 'radar_cais_gestao_v1';
   const CHAVE_URL_SHEETS_GITHUB = 'radar_cais_sheets_url_v1';
-  const URL_SYNC_SHEETS_PADRAO = ''; // Cole aqui a URL /exec do Apps Script se quiser ativar para todo o time no GitHub Pages
+  const URL_SYNC_SHEETS_PADRAO = 'https://script.google.com/macros/s/AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP/exec'; // Ativo somente quando isGitHubPages === true
   let gestaoInterna = carregarGestaoLocal();
   let _timerSyncSheets = null;
 
