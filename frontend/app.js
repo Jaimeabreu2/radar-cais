@@ -4833,7 +4833,7 @@ ${ed.parceiros_sugeridos}
         ];
         corpoIntelEl.innerHTML = `
           <div class="chips-ancora-row">
-            ${ancoras.map((a, idx) => `<button type="button" class="chip-ancora-btn ${idx === 0 ? 'ativo' : ''}" data-q="${escapeHtml(a.query)}">${escapeHtml(a.nome)}</button>`).join('')}
+            ${ancoras.map((a, idx) => `<button type="button" class="chip-ancora-btn ${idx === 0 ? 'ativo' : ''}" data-q="${escapeHtml(a.query)}" aria-label="Filtrar por ${escapeHtml(a.nome || 'área')}">${escapeHtml(a.nome || 'Área CAIS')}</button>`).join('')}
           </div>
           <input type="text" class="input-inteligencia" id="inputMatchReverso" value="${escapeHtml(ancoras[0].query)}" placeholder="Ou digite seu projeto-âncora (ex: visão computacional para saúde sem contrapartida)...">
           <div id="listaMatchReverso" style="margin-top:12px;"></div>
