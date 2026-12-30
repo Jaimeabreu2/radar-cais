@@ -98,14 +98,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const ed = baseEditais.find(item => item.id_edital === id) || {};
       const notaNum = Number(ed.score_ponderado || 0);
+      const dias = (typeof calcularDiasRestantes === 'function') ? calcularDiasRestantes(ed.prazo_submissao) : null;
+      let statusEdital = '🟢 Fluxo Contínuo';
+      if (dias !== null) {
+        if (dias < 0) statusEdital = '⚫ Encerrado';
+        else if (dias <= 7) statusEdital = `🔴 Crítico (${dias}d)`;
+        else if (dias <= 20) statusEdital = `🟡 Atenção (${dias}d)`;
+        else statusEdital = `🟢 Aberto (${dias}d)`;
+      }
+      const valorTexto = (typeof resumirValorCard === 'function' && ed.valor_financiado)
+        ? resumirValorCard(ed.valor_financiado)
+        : (ed.valor_financiado || 'Consultar edital');
+
       lista.push({
         _ordem: ordemEtapa[etapa] || 1,
         _nota: notaNum,
         linha: [
           mapaEtapas[etapa] || etapa,
+          statusEdital,
           ed.titulo || id,
           ed.orgao || '-',
           notaNum ? notaNum.toFixed(1) : '-',
+          valorTexto,
           ed.prazo_submissao || 'Consultar edital',
           responsavel || '-',
           checksMarcados > 0 ? `${checksMarcados} marcado(s)` : '0',
