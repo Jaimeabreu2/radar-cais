@@ -3924,7 +3924,7 @@ ${ed.parceiros_sugeridos}
 
           <div class="card-rodape">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <a href="${escapeHtml(ed.link || '#')}" target="_blank" rel="noopener noreferrer" class="btn-copiar-item" style="text-decoration:none; background:#0284C7; color:#FFFFFF; border-color:#0284C7;" title="Abrir a página oficial do órgão financiador">🌐 Página Oficial</a>
+              <a href="${escapeHtml(ed.link || '#')}" target="_blank" rel="noopener noreferrer" class="btn-copiar-item" style="text-decoration:none; background:linear-gradient(135deg, #007BBC 0%, #186ADE 100%); color:#FFFFFF; border-color:rgba(0, 137, 226, 0.45);" title="Abrir a página oficial do órgão financiador">🌐 Página Oficial</a>
               <a href="${escapeHtml(obterLinkDiretoEdital(ed))}" target="_blank" rel="noopener noreferrer" class="btn-copiar-item" style="text-decoration:none;" title="Abrir este edital direto no painel Radar CAIS">🔗 Abrir no Radar CAIS</a>
             </div>
             <button type="button" class="btn-copiar-item" data-texto="${escapeHtml(textoIndividual)}">Copiar resumo</button>
@@ -3959,13 +3959,12 @@ ${ed.parceiros_sugeridos}
           body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-            background-color: #1B3B5C;
+            background-color: #1B4366;
             background-image:
-              radial-gradient(ellipse 85% 45% at 50% -8%, rgba(56, 189, 248, 0.22), transparent 72%),
-              radial-gradient(ellipse 60% 40% at 85% 22%, rgba(96, 165, 250, 0.14), transparent 68%),
-              linear-gradient(180deg, #1B3B5C 0%, #22486E 50%, #193757 100%);
+              radial-gradient(ellipse 85% 420px at 50% 0%, rgba(0, 137, 226, 0.16), transparent 72%),
+              linear-gradient(180deg, #1B4366 0%, #23527A 52%, #1B4366 100%);
             background-attachment: fixed;
-            color: #090D16;
+            color: #0F2C59;
             line-height: 1.58;
             padding: 0 0 52px 0;
             min-height: 100vh;
@@ -3976,12 +3975,12 @@ ${ed.parceiros_sugeridos}
             top: 0;
             z-index: 200;
             width: 100%;
-            background: linear-gradient(115deg, rgba(20, 88, 152, 0.97) 0%, rgba(31, 118, 188, 0.97) 44%, rgba(45, 148, 218, 0.97) 78%, rgba(64, 169, 238, 0.96) 100%);
+            background: linear-gradient(135deg, rgba(0, 108, 168, 0.96) 0%, rgba(0, 137, 226, 0.95) 52%, rgba(24, 106, 222, 0.94) 100%);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: #FFFFFF;
             border-bottom: 1px solid rgba(186, 230, 253, 0.48);
-            box-shadow: 0 10px 30px rgba(4, 15, 30, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            box-shadow: 0 10px 28px rgba(10, 32, 56, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
           }
           .topo-pagina-interno {
             max-width: 1260px;
@@ -4035,25 +4034,25 @@ ${ed.parceiros_sugeridos}
             transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
           }
           .btn-primario {
-            background: linear-gradient(180deg, #0B2545 0%, #07192E 100%);
+            background: linear-gradient(135deg, #007BBC 0%, #186ADE 100%);
             color: #FFFFFF;
-            border-color: rgba(186, 230, 253, 0.48);
-            box-shadow: 0 4px 12px rgba(4, 15, 30, 0.34);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 123, 188, 0.34);
           }
-          .btn-primario:hover { background: #0F3460; border-color: #7DD3FC; transform: translateY(-1px); }
-          .btn-claro { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(224,242,254,0.45); }
-          .btn-claro:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+          .btn-primario:hover { filter: brightness(1.08); border-color: #7DD3FC; transform: translateY(-1px); }
+          .btn-claro { background: rgba(255,255,255,0.12); color: #FFFFFF; border-color: rgba(224,242,254,0.35); }
+          .btn-claro:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
 
           .box-mensagem-chefe {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.58);
-            border-left: 5px solid #0B2545;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-left: 5px solid #007BBC;
             border-radius: 12px;
             padding: 18px 22px;
             margin-bottom: 22px;
-            box-shadow: 0 12px 28px -4px rgba(4, 15, 30, 0.30), 0 3px 8px rgba(11, 37, 69, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            box-shadow: 0 12px 28px -4px rgba(2, 24, 43, 0.32), 0 3px 8px rgba(2, 24, 43, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
           }
           .topo-box-msg {
             display: flex;
