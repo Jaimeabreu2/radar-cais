@@ -34,8 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let _timerSyncSheets = null;
 
   /* ============================================================================
-     LEMBRETE DE ALINHAMENTO COM LUCAS COSTA (CLOUD) — MODELO DE BACKEND DEFINITIVO
-     Enquanto aguardamos retorno do Lucas, a Opção 1 (Google Sheets) roda apenas no GitHub Pages.
+     LEMBRETE DE ALINHAMENTO COM LUCAS COSTA / BRUNO (CLOUD) — MODELO DE BACKEND DEFINITIVO
+     Enquanto aguardamos retorno do Cloud, a Opção 1 (Google Sheets + Pipeline CAIS) roda apenas no GitHub Pages.
+     Se o site oficial (via Bitbucket) usar hospedagem estática, liberar o domínio oficial em obterUrlSheetsGitHub().
      Opções pendentes de aprovação do Cloud para o Bitbucket / domínio oficial:
        - Opção 2: Supabase (PostgreSQL + Auth @institutocais.org.br + API REST automática)
        - Opção 3: Container/VM com o próprio agente_editais_cais.py --web (SQLite + API já prontos)
