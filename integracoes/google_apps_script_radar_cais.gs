@@ -8,6 +8,10 @@
  *    - Quem pode acessar: Qualquer pessoa (ou Qualquer pessoa em institutocais.org.br)
  * 4. Copie a URL gerada (/exec) e cole em URL_SYNC_SHEETS_PADRAO no frontend/app.js
  *    (ou abra https://jaimeabreu2.github.io/radar-cais/?sheets=SUA_URL_AQUI).
+ *
+ * Implantacao ativa (GitHub Pages):
+ * - Codigo de implantacao: AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP
+ * - App da Web (URL): https://script.google.com/macros/s/AKfycbx_TXWhKPjhwg7cULIp-H0afHxYWmqYRo3SXOnxG0deJS4LQxqgVw_y5okcfR9_cYFP/exec
  */
 
 const NOME_ABA = 'GestaoEquipe';
