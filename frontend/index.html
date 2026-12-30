@@ -22,7 +22,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612292159">
+  <link rel="stylesheet" href="style.css?v=202612292221">
 </head>
 
 <body>
@@ -533,15 +533,15 @@
     <section class="area-resultados" id="areaResultados" style="display:none;">
       <div class="barra-trilhas-fomento" id="barraTrilhasFomento" role="tablist"
         aria-label="Filtrar por trilha de oportunidade">
-        <button type="button" class="btn-trilha-fomento ativo" data-trilha="" aria-selected="true">Todas <span
+        <button type="button" class="btn-trilha-fomento ativo" role="tab" data-trilha="" aria-selected="true">Todas <span
             class="trilha-contador" data-trilha-count="">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="editais_pdi" aria-selected="false">Editais
+        <button type="button" class="btn-trilha-fomento" role="tab" data-trilha="editais_pdi" aria-selected="false">Editais
           PD&amp;I <span class="trilha-contador" data-trilha-count="editais_pdi">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás
+        <button type="button" class="btn-trilha-fomento" role="tab" data-trilha="petroleo_gas" aria-selected="false">Petróleo, Gás
           &amp; Energia <span class="trilha-contador" data-trilha-count="petroleo_gas">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="compras_publicas" aria-selected="false">Compras
+        <button type="button" class="btn-trilha-fomento" role="tab" data-trilha="compras_publicas" aria-selected="false">Compras
           Públicas (PNCP) <span class="trilha-contador" data-trilha-count="compras_publicas">0</span></button>
-        <button type="button" class="btn-trilha-fomento" data-trilha="emendas" aria-selected="false">Emendas
+        <button type="button" class="btn-trilha-fomento" role="tab" data-trilha="emendas" aria-selected="false">Emendas
           (Transferegov) <span class="trilha-contador" data-trilha-count="emendas">0</span></button>
       </div>
       <div class="cabecalho-resultados">
@@ -1153,7 +1153,7 @@
       <div class="topo-modal">
         <div>
           <div class="meta-modal" id="subtituloModalNoticia">Novidade de Fomento</div>
-          <h2 class="titulo-modal" id="tituloModalNoticia" style="font-size:1.08rem;line-height:1.35;margin-top:4px;"></h2>
+          <h2 class="titulo-modal" id="tituloModalNoticia" style="font-size:1.08rem;line-height:1.35;margin-top:4px;">Novidade de Fomento</h2>
         </div>
         <button class="btn-fechar-modal" id="btnFecharNoticiaModal" type="button" title="Fechar (ESC)">&times;</button>
       </div>
@@ -1180,7 +1180,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=202612292159"></script>
+  <script src="app.js?v=202612292221"></script>
 </body>
 
 </html>
