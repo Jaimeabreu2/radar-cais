@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const ordemEtapa = { submetido: 4, redacao: 3, articulacao: 2, triagem: 1 };
     const lista = [];
-    const baseEditais = (typeof todosEditais !== 'undefined' && Array.isArray(todosEditais)) ? todosEditais : [];
+    const baseEditais = (typeof editais !== 'undefined' && Array.isArray(editais)) ? editais : [];
 
     Object.entries(gestaoObj || {}).forEach(([id, info]) => {
       if (!info || typeof info !== 'object') return;
@@ -93,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const fav = Boolean(info.favorito);
       const checksObj = (info.checks && typeof info.checks === 'object') ? info.checks : {};
       const checksMarcados = Object.values(checksObj).filter(Boolean).length;
-      const checksTotal = Object.keys(checksObj).length;
       const temInteracao = etapa !== 'triagem' || responsavel || notas || fav || checksMarcados > 0;
       if (!temInteracao) return;
 
@@ -109,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
           notaNum ? notaNum.toFixed(1) : '-',
           ed.prazo_submissao || 'Consultar edital',
           responsavel || '-',
-          checksTotal > 0 ? `${checksMarcados}/${checksTotal}` : (checksMarcados > 0 ? `${checksMarcados}` : '0'),
+          checksMarcados > 0 ? `${checksMarcados} marcado(s)` : '0',
           notas || '-',
           fav ? '⭐ Sim' : 'Não',
           ed.link || '',

@@ -8635,7 +8635,22 @@ body {
   user-select: none;
 }
 
-/* Etapa 2: Assistente IA como Drawer lateral deslizante */
+/* ==============================================================================
+   ASSISTENTE DE IA CAIS — DESIGN APROVADO & GUIA DE MANUTENÇÃO
+   ------------------------------------------------------------------------------
+   Arquitetura visual aprovada pelo time (manter como padrão fixo; realizar
+   apenas ajustes finos/sutis sem alterar paleta, contraste ou estrutura):
+   1. Container (#painelCopilotoRagMl): vidro fosco azul-escuro translúcido (~40%
+      de opacidade + backdrop-filter: blur(14px)) para equilibrar sobre o fundo
+      azul-marinho da página sem excesso de branco, com z-index 1400 acima do
+      cabeçalho fixo e alça lateral esquerda para redimensionamento livre.
+   2. Cabeçalho (.cabecalho-copiloto-ml): gradiente oficial CAIS (#006CA8 ->
+      #0089E2 -> #186ADE) mantendo identidade com a barra principal.
+   3. Superfícies internas & Listas Zebra: cards alternados em branco puro
+      (#FFFFFF) e azul-gelo (#EBF3FC) com filete lateral azul CAIS, tipografia
+      marinho escuro (#0F172A) para leitura confortável, badge de match em verde
+      esmeralda (#DCFCE7 / #15803D) e parecer destacado em azul-céu (#E0F2FE).
+   ============================================================================== */
 #painelCopilotoRagMl.painel-copiloto-ml {
   position: fixed;
   top: 72px;
@@ -8655,7 +8670,7 @@ body {
   overflow: auto;
   resize: vertical;
   z-index: 1400;
-  box-shadow: 0 24px 56px rgba(8, 24, 46, 0.42), 0 8px 22px rgba(8, 24, 46, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 28px 64px rgba(6, 20, 40, 0.48), 0 10px 26px rgba(6, 20, 40, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.30);
   color: #0F172A;
   scrollbar-width: thin;
   scrollbar-color: rgba(186, 230, 253, 0.50) transparent;
@@ -8877,7 +8892,7 @@ body {
   color: #0F172A !important;
   border-radius: 10px;
   padding: 12px 14px;
-  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08) !important;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.12) !important;
 }
 
 #painelCopilotoRagMl .pill-rag-meta,
@@ -8907,7 +8922,7 @@ body {
   border-left: 3px solid #007BBC !important;
   border-radius: 12px !important;
   padding: 13px 15px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.10), 0 1px 3px rgba(11, 37, 69, 0.06) !important;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease !important;
 }
 
@@ -8979,7 +8994,7 @@ body {
   border-left: 3px solid #007BBC !important;
   color: #0F172A !important;
   border-radius: 12px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.10), 0 1px 3px rgba(11, 37, 69, 0.06) !important;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease !important;
 }
 
