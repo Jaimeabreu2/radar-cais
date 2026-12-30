@@ -1643,13 +1643,20 @@ def _extrair_pncp_api_compras_inovacao(
     )
     vistos_links = set()
     try:
-        for q_raw, prioridade_cpsi in consultas:
+        for idx_q, (q_raw, prioridade_cpsi) in enumerate(consultas):
+            if idx_q > 0:
+                time.sleep(0.35)
             q_enc = urllib.parse.quote(q_raw) if hasattr(urllib, "parse") else q_raw.replace(" ", "%20").replace('"', "%22")
             api_url = (
                 f"https://pncp.gov.br/api/search/?q={q_enc}"
                 "&tipos_documento=edital&ordenacao=-data&pagina=1&tam_pagina=12&status=recebendo_proposta"
             )
-            resp = _requisicao_get_resiliente(sessao, api_url, timeout=18)
+            resp = None
+            for tentativa in range(2):
+                resp = _requisicao_get_resiliente(sessao, api_url, timeout=20)
+                if resp and resp.status_code == 200:
+                    break
+                time.sleep(0.8 * (tentativa + 1))
             if not resp or resp.status_code != 200:
                 continue
             payload = resp.json()
@@ -2169,9 +2176,23 @@ def _extrair_vivo_noticias_rss(
         if not any(t in f"{tit_low} {desc.lower()}" for t in termos_cais):
             continue
         titulo_limpo = re.sub(r"\s*-\s*Fundação Telefônica Vivo\s*$", "", tit, flags=re.I).strip()
+        desc_sem_fonte = re.sub(r"\s*Fundação Telefônica Vivo\s*$", "", desc, flags=re.I).strip()
+        texto_comb = f"{titulo_limpo} {desc_sem_fonte}".lower()
+        eixos = []
+        if any(k in texto_comb for k in ("ia", "inteligência artificial", "inteligencia artificial", "dados")):
+            eixos.append("Inteligência Artificial & Dados")
+        if any(k in texto_comb for k in ("startup", "inovação", "inovacao", "cubo")):
+            eixos.append("Inovação Aberta & Startups")
+        if any(k in texto_comb for k in ("computação", "computacao", "bncc", "digital", "tecnologia")):
+            eixos.append("Educação Digital & Computação")
+        if any(k in texto_comb for k in ("edital", "chamada", "prêmio", "premio", "seleção", "selecao")):
+            eixos.append("Oportunidades & Chamadas")
+        eixo_txt = ", ".join(eixos) if eixos else "Tecnologia, IA e Inovação Social"
+        desc_eh_repetida = (not desc_sem_fonte) or (desc_sem_fonte.lower() in titulo_limpo.lower()) or (titulo_limpo.lower() in desc_sem_fonte.lower() and len(desc_sem_fonte) <= len(titulo_limpo) + 12)
         resumo_vivo = (
-            f"Novidade da Fundação Telefônica Vivo alinhada aos interesses do CAIS (IA, tecnologia e inovação): "
-            f"{desc or titulo_limpo}"
+            f"Iniciativa da Fundação Telefônica Vivo em {eixo_txt}, alinhada aos eixos estratégicos do Instituto CAIS. Clique para ler os detalhes na fonte."
+            if desc_eh_repetida
+            else f"{eixo_txt}: {desc_sem_fonte}"
         )
         candidatos.append({
             "orgao": orgao,
@@ -4647,7 +4668,7 @@ def atualizar_saude_fontes(
                     atual["zeros_consecutivos"] = int(atual.get("zeros_consecutivos", 0)) + 1
                     if atual["zeros_consecutivos"] >= 2:
                         anomalia = "ZERO_BRUTO_COM_HTTP_200"
-                elif len(anteriores) >= 3 and media_7 >= 3 and itens_brutos <= media_7 * 0.30:
+                elif len(anteriores) >= 3 and media_7 >= 4 and itens_brutos <= media_7 * 0.25:
                     atual["zeros_consecutivos"] = 0
                     anomalia = "QUEDA_ABRUPTA_VOLUME"
                 else:
@@ -4674,6 +4695,8 @@ def atualizar_saude_fontes(
                     atual["tipo_anomalia"] = anomalia
                     atual["ultimo_erro"] = f"{anomalia}: {itens_brutos} itens hoje (média 7 ciclos: {media_7}, HTTP {status_http}, {lat_ms} ms)"
                     alertas.append(dict(atual))
+                else:
+                    atual.pop("tipo_anomalia", None)
         else:
             erro_str = str(info.get("erro", "Falha HTTP"))
             atual["falhas_consecutivas"] = int(atual.get("falhas_consecutivas", 0)) + 1
@@ -5551,6 +5574,127 @@ def iniciar_servidor_web(porta: int = 8080, abrir_navegador: bool = True, host: 
 # ==============================================================================
 # 9. CLI E PONTO DE ENTRADA DO SISTEMA
 # ==============================================================================
+def gerar_resumo_executivo_semanal(memoria: Dict[str, Any]) -> tuple[str, str]:
+    """Gera Resumo Executivo Semanal focado em mudanças de prazo, chamadas estratégicas e editais prioritários."""
+    hoje = datetime.date.today()
+    hoje_br = hoje.strftime("%d/%m/%Y")
+    editais = list((memoria.get("editais") or {}).values())
+
+    def _eh_ativo(ed: Dict[str, Any]) -> bool:
+        prz_l = str(ed.get("prazo_submissao") or "").lower()
+        if "encerrad" in prz_l:
+            return False
+        d = calcular_dias_restantes(ed.get("prazo_submissao", ""))
+        return d is None or d >= 0
+
+    def _parse_dt(s: str) -> Optional[datetime.date]:
+        try:
+            return datetime.datetime.strptime(s.strip(), "%d/%m/%Y").date()
+        except Exception:
+            return None
+
+    ativos = [e for e in editais if _eh_ativo(e)]
+
+    # 1. Mudanças de prazo / prazos críticos (<= 15 dias) ou retificações recentes
+    prazos_criticos: List[tuple[int, Dict[str, Any]]] = []
+    for e in ativos:
+        dias = calcular_dias_restantes(e.get("prazo_submissao", ""))
+        if dias is not None and 0 <= dias <= 15:
+            prazos_criticos.append((dias, e))
+    prazos_criticos.sort(key=lambda x: (x[0], -float(x[1].get("score_ponderado") or 0)))
+
+    # 2. Novas chamadas estratégicas (últimos 7 dias ou chamadas-chave EMBRAPII/Centro de Competência)
+    estrategicos: List[Dict[str, Any]] = []
+    vistos_est = set()
+    for e in ativos:
+        id_e = str(e.get("id_edital") or "")
+        tit_l = str(e.get("titulo") or "").lower()
+        org_l = str(e.get("orgao") or "").lower()
+        disc = _parse_dt(str(e.get("data_descoberta") or ""))
+        recente = bool(disc and 0 <= (hoje - disc).days <= 7)
+        chave_est = ("centro de compet" in tit_l or ("embrapii" in org_l and "02/2026" in tit_l))
+        if (recente or chave_est) and "no-go" not in str(e.get("decisao_recomendada") or e.get("decisao") or "").lower():
+            if id_e not in vistos_est:
+                estrategicos.append(e)
+                vistos_est.add(id_e)
+    estrategicos.sort(key=lambda x: float(x.get("score_ponderado") or 0), reverse=True)
+
+    # 3. Editais prioritários (GO com maior Nota CAIS)
+    prioritarios = [
+        e for e in ativos
+        if "go" in str(e.get("decisao_recomendada") or e.get("decisao") or "").lower()
+        and "no-go" not in str(e.get("decisao_recomendada") or e.get("decisao") or "").lower()
+    ]
+    prioritarios.sort(key=lambda x: float(x.get("score_ponderado") or 0), reverse=True)
+    top_prioritarios = prioritarios[:8]
+
+    linhas_md = [
+        f"# Radar CAIS — Resumo Executivo Semanal ({hoje_br})",
+        f"**Base ativa:** {len(ativos)} editais vigentes | **Prioritários (GO):** {len(prioritarios)} | **Prazos <= 15 dias:** {len(prazos_criticos)}",
+        "",
+        "## 1. Mudanças de Prazo & Janelas Críticas (<= 15 dias)",
+    ]
+    if prazos_criticos:
+        for d, e in prazos_criticos[:8]:
+            linhas_md.append(f"- **{d}d** | [{e.get('orgao')}] {e.get('titulo')} — Prazo: {e.get('prazo_submissao')} ({e.get('link')})")
+    else:
+        linhas_md.append("- Nenhum edital com prazo encerrando nos próximos 15 dias.")
+
+    linhas_md += ["", "## 2. Novas Chamadas & Pautas Estratégicas (Últimos 7 dias / Destaque)"]
+    if estrategicos:
+        for e in estrategicos[:8]:
+            linhas_md.append(f"- **[{e.get('orgao')}] {e.get('titulo')}** (Nota {e.get('score_ponderado')}/10 | Prazo: {e.get('prazo_submissao')}) — {e.get('link')}")
+    else:
+        linhas_md.append("- Sem novas chamadas estratégicas registradas nos últimos 7 dias.")
+
+    linhas_md += ["", "## 3. Top Editais Prioritários (GO — Maior Aderência CAIS)"]
+    for idx, e in enumerate(top_prioritarios, 1):
+        linhas_md.append(f"{idx}. **[{e.get('orgao')}] {e.get('titulo')}** — Nota {e.get('score_ponderado')}/10 | Valor: {e.get('valor_financiado')} | Prazo: {e.get('prazo_submissao')}")
+
+    md_out = "\n".join(linhas_md)
+
+    def _row_html(e: Dict[str, Any], badge: str) -> str:
+        t = html.escape(str(e.get("titulo") or "")[:120])
+        org = html.escape(str(e.get("orgao") or ""))
+        prz = html.escape(str(e.get("prazo_submissao") or "Consultar edital"))
+        val = html.escape(str(e.get("valor_financiado") or "Ver edital"))
+        lnk = html.escape(str(e.get("link") or URL_PAINEL_ONLINE))
+        id_e = html.escape(str(e.get("id_edital") or ""))
+        radar_lnk = f"{URL_PAINEL_ONLINE}#edital={id_e}" if id_e else URL_PAINEL_ONLINE
+        return (
+            f"<tr>"
+            f"<td style='padding:10px;border-bottom:1px solid #E2E8F0;'><b>{org}</b><br><span style='font-size:12px;color:#475569;'>{badge}</span></td>"
+            f"<td style='padding:10px;border-bottom:1px solid #E2E8F0;'><a href='{lnk}' style='color:#0F2C59;font-weight:600;text-decoration:none;'>{t}</a><br><span style='font-size:12px;color:#475569;'>Valor: {val} | Prazo: {prz}</span></td>"
+            f"<td style='padding:10px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;'><a href='{radar_lnk}' style='background:#0F2C59;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:12px;'>Abrir</a></td>"
+            f"</tr>"
+        )
+
+    sec1 = "".join(_row_html(e, f"Prazo em {d}d") for d, e in prazos_criticos[:8]) or "<tr><td colspan='3' style='padding:10px;color:#64748B;'>Sem prazos críticos nos próximos 15 dias.</td></tr>"
+    sec2 = "".join(_row_html(e, f"Nota {e.get('score_ponderado')}/10") for e in estrategicos[:8]) or "<tr><td colspan='3' style='padding:10px;color:#64748B;'>Sem novas chamadas estratégicas nesta semana.</td></tr>"
+    sec3 = "".join(_row_html(e, f"#{i} • Nota {e.get('score_ponderado')}/10") for i, e in enumerate(top_prioritarios, 1))
+
+    html_out = f"""<!DOCTYPE html><html lang='pt-BR'><body style='margin:0;padding:20px;background:#F1F5F9;font-family:Segoe UI,Arial,sans-serif;color:#0F172A;'>
+    <div style='max-width:720px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;'>
+      <div style='background:#0F2C59;color:#FFFFFF;padding:20px 24px;'>
+        <div style='font-size:12px;color:#93C5FD;font-weight:600;'>INSTITUTO CAIS • RESUMO EXECUTIVO SEMANAL ({hoje_br})</div>
+        <h1 style='margin:4px 0 6px;font-size:20px;'>Prazos Críticos, Chamadas Estratégicas &amp; Prioridades</h1>
+        <div style='font-size:13px;color:#E2E8F0;'>{len(ativos)} editais vigentes • {len(prioritarios)} recomendados (GO) • {len(prazos_criticos)} janelas &le; 15 dias</div>
+      </div>
+      <div style='padding:20px 24px;'>
+        <h2 style='font-size:15px;color:#B91C1C;margin:0 0 8px;'>1. Mudanças de Prazo &amp; Janelas Críticas (&le; 15 dias)</h2>
+        <table width='100%' cellspacing='0' cellpadding='0' style='border-collapse:collapse;margin-bottom:18px;'>{sec1}</table>
+        <h2 style='font-size:15px;color:#0F2C59;margin:0 0 8px;'>2. Novas Chamadas &amp; Pautas Estratégicas</h2>
+        <table width='100%' cellspacing='0' cellpadding='0' style='border-collapse:collapse;margin-bottom:18px;'>{sec2}</table>
+        <h2 style='font-size:15px;color:#047857;margin:0 0 8px;'>3. Top Editais Prioritários (GO)</h2>
+        <table width='100%' cellspacing='0' cellpadding='0' style='border-collapse:collapse;'>{sec3}</table>
+      </div>
+      <div style='background:#F8FAFC;padding:12px 24px;font-size:12px;color:#64748B;border-top:1px solid #E2E8F0;'>
+        Radar CAIS • <a href='{URL_PAINEL_ONLINE}' style='color:#1B6CA8;'>Acessar Painel Online</a>
+      </div>
+    </div></body></html>"""
+    return md_out, html_out
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Radar CAIS v2.5 — Sistema de Inteligência de Editais e Fomento (Instituto CAIS)"
@@ -5608,11 +5752,26 @@ def main():
         action="store_true",
         help="Dispara e-mail de emergência informando falha no pipeline diário (usado pelo GitHub Actions).",
     )
+    parser.add_argument(
+        "--resumo-semanal",
+        action="store_true",
+        help="Gera e envia o Resumo Executivo Semanal focado em prazos, chamadas estratégicas e prioridades GO.",
+    )
 
     args = parser.parse_args()
 
     if args.alerta_falha:
         enviar_alerta_falha_pipeline()
+        return
+
+    if args.resumo_semanal:
+        memoria = carregar_memoria()
+        md_sem, html_sem = gerar_resumo_executivo_semanal(memoria)
+        hoje_br = datetime.date.today().strftime("%d/%m/%Y")
+        if args.dry_run:
+            print(md_sem)
+        else:
+            enviar_notificacoes(f"📊 [Radar CAIS] Resumo Executivo Semanal ({hoje_br})", md_sem, html_sem)
         return
 
     if args.notificar_ultimo_relatorio:

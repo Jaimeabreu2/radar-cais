@@ -432,6 +432,42 @@ class TestRadarCais(unittest.TestCase):
         self.assertFalse(any("resultado-preliminar" in c.get("link", "") for c in cands), "Notícia/resultado deve ser filtrada")
         self.assertTrue(saude_out[fonte_cnpq["url"]]["ok"])
 
+    def test_15_notificacoes_modal_e_resumo_semanal(self):
+        """Valida modal de novidades no frontend, conector Vivo RSS offline e Resumo Executivo Semanal."""
+        from unittest.mock import MagicMock, patch
+        html_fe = (BASE_DIR / "frontend" / "index.html").read_text(encoding="utf-8")
+        css_fe = (BASE_DIR / "frontend" / "style.css").read_text(encoding="utf-8")
+        js_fe = (BASE_DIR / "frontend" / "app.js").read_text(encoding="utf-8")
+        for req_id in ("fundoModalNoticia", "tituloModalNoticia", "conteudoNoticiaModal", "btnFecharNoticiaModal"):
+            self.assertIn(req_id, html_fe)
+        self.assertIn("abrirModalNoticia", js_fe)
+        self.assertIn(".item-popover-alerta", css_fe)
+        self.assertIn(".resumo-item-popover", css_fe)
+
+        rss_vivo = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><item>
+          <title>BNCC Computação e IA na educação - Fundação Telefônica Vivo</title>
+          <link>https://news.google.com/rss/articles/exemplo123</link>
+          <description>BNCC Computação e IA na educação   Fundação Telefônica Vivo</description>
+        </item></channel></rss>"""
+        resp_rss = MagicMock()
+        resp_rss.status_code = 200
+        resp_rss.text = rss_vivo
+        sessao_rss = MagicMock()
+        sessao_rss.get.return_value = resp_rss
+        fonte_vivo = {"orgao": "Fundação Telefônica Vivo", "url": "https://www.fundacaotelefonicavivo.org.br/", "foco": "IA"}
+        with patch.object(ag, "criar_sessao_http", return_value=sessao_rss):
+            cands_v = ag.extrair_candidatos_fonte(fonte_vivo, set(), {})
+        self.assertEqual(len(cands_v), 1)
+        self.assertEqual(cands_v[0].get("is_noticia"), "1")
+        self.assertIn("Inteligência Artificial", cands_v[0].get("contexto_listagem", ""))
+
+        mem = ag.carregar_memoria()
+        md_sem, html_sem = ag.gerar_resumo_executivo_semanal(mem)
+        self.assertIn("Mudanças de Prazo", md_sem)
+        self.assertIn("Top Editais Prioritários", md_sem)
+        self.assertIn("INSTITUTO CAIS", html_sem)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

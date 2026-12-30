@@ -67,6 +67,7 @@ jobs:
           EMAIL_DESTINO: ${{ vars.EMAIL_DESTINO || secrets.EMAIL_DESTINO }}
         run: |
           python agente_editais_cais.py --notificar-ultimo-relatorio
+          if [ "$(date +%u)" = "1" ]; then python agente_editais_cais.py --resumo-semanal; fi
 
       - name: Persistir Base de Conhecimento e Atualizar GitHub Pages
         run: |
@@ -78,6 +79,8 @@ jobs:
           git push origin main
           TMP_DIR=$(mktemp -d)
           cp -f frontend/index.html frontend/style.css frontend/app.js frontend/historico_editais.json pipeline_oportunidades_cais.csv "$TMP_DIR/"
+          CACHE_VER=$(date +%Y%m%d%H%M)
+          sed -i -E "s/(style\.css|app\.js)\?v=[A-Za-z0-9_]+/\1?v=$CACHE_VER/g" "$TMP_DIR/index.html"
           git checkout --orphan gh-pages-clean
           git rm -rf .
           cp -f "$TMP_DIR/"* .
