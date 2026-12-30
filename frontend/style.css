@@ -8269,12 +8269,13 @@ body {
   overflow-y: auto;
 }
 
-.item-popover-noticia {
+.item-popover-noticia,
+.item-popover-alerta {
   width: 100%;
   text-align: left;
   border: none !important;
   border-left: none !important;
-  border-bottom: 1px solid #F1F5F9 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
   border-radius: 0 !important;
   padding: 11px 14px !important;
   background: #FFFFFF !important;
@@ -8282,12 +8283,14 @@ body {
   transition: background-color 140ms ease;
 }
 
-.item-popover-noticia:nth-child(even) {
-  background: #FAFCFF !important;
+.item-popover-noticia:nth-child(even),
+.item-popover-alerta:nth-child(even) {
+  background: #E9F0F8 !important;
 }
 
-.item-popover-noticia:hover {
-  background: #F1F5F9 !important;
+.item-popover-noticia:hover,
+.item-popover-alerta:hover {
+  background: #DCE8F6 !important;
 }
 
 .meta-item-popover {
