@@ -16,7 +16,7 @@ Ele monitora automaticamente **~30 portais oficiais de fomento** (nacionais, est
 
 - **Atualização automática:** Todos os dias às **08h00 (horário de Brasília)** via **Bitbucket Pipelines** (`bitbucket-pipelines.yml`) / GitHub Actions.
 - **Central de Notificações (Sininho):** Alertas de novos editais e prazos críticos + aba **Notícias** com visual minimalista, resumo rápido e card pop-up (incluindo novidades de IA/Tecnologia da Fundação Telefônica Vivo via RSS).
-- **Boletins por E-mail:** Envio diário em HTML + CSV anexo e **Resumo Executivo Semanal** (`--resumo-semanal`) toda segunda-feira focado em prazos críticos ($\le 15$ dias), chamadas estratégicas e Top GO.
+- **Boletins por E-mail:** Envio diário em HTML + CSV anexo e **Resumo Executivo Semanal** (`--resumo-semanal`) toda segunda-feira focado em prazos críticos (≤ 15 dias), chamadas estratégicas e Top GO.
 - **4 modos de visualização:**
   - **Cartões Executivos:** Visão rápida com semáforo de decisão, recurso, prazo e laboratório CAIS indicado.
   - **Tabela Compacta:** Planilha filtrável para comparação lado a lado.
@@ -41,14 +41,14 @@ Cada edital passa por uma avaliação ponderada em **4 critérios** para apoiar 
 | **1. Aderência ao CAIS** | **40%** | Alinhamento com IA, Ciência de Dados, Semicondutores, Sistemas Embarcados, Nuvem/Cibersegurança e Transição Energética. |
 | **2. Chance de Aprovação** | **25%** | Elegibilidade direta de ICTs/associações sem fins lucrativos, histórico e foco regional (Ceará/Nordeste). |
 | **3. Atratividade Financeira** | **20%** | Volume de recursos não reembolsáveis (subvenção/bolsas) versus exigência de contrapartida. |
-| **4. Viabilidade Operacional** | **15%** | Facilidade administrativa e prazo hábil para articular parceiros ($\text{Viabilidade} = 10 - \text{Complexidade}$). |
+| **4. Viabilidade Operacional** | **15%** | Facilidade administrativa e prazo hábil para articular parceiros (`Viabilidade = 10 − Complexidade`). |
 
-$$\text{Nota Final} = (\text{Aderência} \times 0{,}40) + (\text{Chance} \times 0{,}25) + (\text{Financeiro} \times 0{,}20) + (\text{Viabilidade} \times 0{,}15)$$
+> **Fórmula:** `Nota Final = (Aderência × 0,40) + (Chance × 0,25) + (Financeiro × 0,20) + (Viabilidade × 0,15)`
 
 ### Semáforo de Decisão
-- 🟢 **GO ($\ge 8{,}1$):** Alta aderência técnica e financeira — **priorizar submissão**.
-- 🟡 **AVALIAR ($6{,}5 \text{ a } 8{,}0$):** Bom potencial, mas exige **articular empresa ou universidade parceira (ex.: UECE)**.
-- 🔴 **NO-GO ($< 6{,}5$) ou ENCERRADO:** Baixa aderência ou prazo de submissão já encerrado (mantido apenas para histórico).
+- 🟢 **GO (≥ 8,1):** Alta aderência técnica e financeira — **priorizar submissão**.
+- 🟡 **AVALIAR (6,5 a 8,0):** Bom potencial, mas exige **articular empresa ou universidade parceira (ex.: UECE)**.
+- 🔴 **NO-GO (< 6,5) ou ENCERRADO:** Baixa aderência ou prazo de submissão já encerrado (mantido apenas para histórico).
 
 ---
 
