@@ -5062,7 +5062,7 @@ def carregar_destinatarios_email(arquivo_local: Optional[Path] = None) -> List[s
     if email_env:
         brutos.extend(re.split(r"[,;\n]+", email_env))
 
-    arq_dest = arquivo_local or (BASE_DIR / "destinatarios_email.txt")
+    arq_dest = arquivo_local or (DIRETORIO_BASE / "destinatarios_email.txt")
     if arq_dest.exists():
         try:
             for linha in arq_dest.read_text(encoding="utf-8").splitlines():

@@ -495,6 +495,8 @@ class TestRadarCais(unittest.TestCase):
                 clear=False,
             ), patch.object(ag.requests, "get", return_value=resp_mock):
                 lista = ag.carregar_destinatarios_email(arquivo_local=arq)
+                lista_padrao = ag.carregar_destinatarios_email()
+                self.assertIn("joao@institutocais.org.br", lista_padrao)
 
         self.assertEqual(
             lista,
