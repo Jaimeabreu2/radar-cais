@@ -1,143 +1,60 @@
-# 🎯 Radar CAIS — Inteligência de Editais e Fomento em PD&I
+# Radar CAIS
 
-[![Painel Online](https://img.shields.io/badge/Painel_Online-Radar_CAIS-007BBC?style=for-the-badge)](https://jaimeabreu2.github.io/radar-cais/)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0B2A4A?style=for-the-badge&logo=python)](https://www.python.org/)
-[![Testes Automatizados](https://img.shields.io/badge/Quality_Gate-15_Testes_Ativos-059669?style=for-the-badge)](#6-testes-automatizados-quality-gate)
+**Prospecção de editais e oportunidades de pesquisa, desenvolvimento e inovação**
 
-O **Radar CAIS** é a plataforma de inteligência, triagem e gestão de oportunidades de financiamento à Pesquisa, Desenvolvimento e Inovação (PD&I) do **Instituto CAIS (Centro Ágil de Inovação e Saber)**.
+Desenvolvi o Radar CAIS a pedido da equipe de prospecção do CAIS. Fui o único desenvolvedor do projeto, com orientação e supervisão da equipe. Minha responsabilidade ia da coleta das informações à forma como elas chegavam a quem precisava avaliar uma oportunidade.
 
-Ele monitora automaticamente **~30 portais oficiais de fomento** (nacionais, estaduais, internacionais, cláusulas de PD&I e compras públicas de inovação), calcula uma **Nota CAIS (0 a 10)** para cada chamada pública e entrega um plano prático de submissão em um painel web responsivo (computador e celular), além de **Boletim Diário** e **Resumo Executivo Semanal por e-mail**.
+## Minha missão
 
----
+Queria ajudar a equipe a responder a duas perguntas no início de uma consulta. **O que apareceu de novo? O que ainda está dentro do prazo?**
 
-## 🌐 1. Acesso Rápido ao Painel Online
+Para isso, precisei reunir informações publicadas em formatos diferentes, manter um histórico confiável e construir um painel que facilitasse a triagem. A decisão sobre quais oportunidades acompanhar continuou com a equipe.
 
-👉 **[https://jaimeabreu2.github.io/radar-cais/](https://jaimeabreu2.github.io/radar-cais/)**
+## Assistente de IA · da ideia ao edital
 
-- **Atualização automática:** Todos os dias às **08h00 (horário de Brasília)** via **Bitbucket Pipelines** (`bitbucket-pipelines.yml`) / GitHub Actions.
-- **Central de Notificações (Sininho):** Alertas de novos editais e prazos críticos + aba **Notícias** com visual minimalista, resumo rápido e card pop-up (incluindo novidades de IA/Tecnologia da Fundação Telefônica Vivo via RSS).
-- **Boletins por E-mail:** Envio diário em HTML + CSV anexo e **Resumo Executivo Semanal** (`--resumo-semanal`) toda segunda-feira focado em prazos críticos (≤ 15 dias), chamadas estratégicas e Top GO.
-- **4 modos de visualização:**
-  - **Cartões Executivos:** Visão rápida com semáforo de decisão, recurso, prazo e laboratório CAIS indicado.
-  - **Tabela Compacta:** Planilha filtrável para comparação lado a lado.
-  - **Cronograma de Prazos:** Linha do tempo por urgência com botão `+ Agenda (.ics)` para Outlook/Google Agenda.
-  - **Funil CAIS (Kanban):** Gestão interna em 4 etapas (*Em Triagem*, *Articulação*, *Redigindo Proposta*, *Submetido*).
-- **Ferramentas de 1 clique em cada edital:**
-  - **🤖 Copiloto CAIS (`RAG + LLM`):** Busca vetorial semântica (TF-IDF + Similaridade de Cosseno) para responder perguntas em linguagem natural e fazer o *match* automático entre ideias de projeto do laboratório e os editais abertos (com suporte híbrido gratuito ao `gemini-2.5-flash`).
-  - **🔮 Motor Preditivo de Captação (`Machine Learning`):** Calcula o **Índice de ROI do Esforço (`0–100%`)**, estima o **tempo médio de preparo documental (dias úteis)**, alerta sobre **Risco de Gargalo de Prazo** e sugere o **reaproveitamento de propostas** entre editais similares (*Cluster ML*).
-  - **🤝 Copiar Convite para Parceiro:** Dentro dos detalhes do edital, gera e copia em 1 clique uma mensagem natural, clara e personalizada para convidar o parceiro ideal (Indústria/Empresa, Startup, Órgão Público ou Laboratório/UECE), com verba, prazo, ganhos mútuos e divisão de papéis.
-  - **Copiar Sumário Executivo:** Texto formatado pronto para enviar no WhatsApp ou e-mail da diretoria.
-  - **Copiar Minuta Técnica (1-Page):** Rascunho estruturado de pré-projeto (*Concept Note* com pacotes de trabalho) para iniciar a escrita.
-  - **Exportação:** Planilha `.CSV` compatível com Excel e Relatório Executivo em `.PDF`.
+Nem sempre a equipe começa a busca com o nome de um edital. Às vezes, o ponto de partida é só uma ideia de projeto. Por isso, desenvolvi uma forma de consultar o acervo usando uma descrição em linguagem natural.
 
----
+> **Exemplo fictício** — “Quero desenvolver sensores de baixo custo para monitorar a qualidade da água. Que editais vale a pena ler primeiro?”
 
-## 🧠 2. Como a Nota CAIS (0 a 10) é Calculada?
+Na opção **Buscar por Ideia**, o assistente compara a descrição com os textos do acervo e sugere oportunidades relacionadas. A equipe pode abrir os editais sugeridos e conferir os requisitos na publicação oficial. A aba **Top 3 & Prazos** reúne três destaques e ajuda a acompanhar as datas de encerramento.
 
-Cada edital passa por uma avaliação ponderada em **4 critérios** para apoiar a decisão rápida da equipe:
+Implementei a busca para funcionar no próprio navegador, sem depender de uma chave de API. A integração opcional com o **Google Gemini** usa os resultados da busca como contexto para redigir uma resposta. As sugestões ajudam a escolher o que ler primeiro. A confirmação de elegibilidade fica com a equipe.
 
-| Critério | Peso | O que avalia |
-| :--- | :---: | :--- |
-| **1. Aderência ao CAIS** | **40%** | Alinhamento com IA, Ciência de Dados, Semicondutores, Sistemas Embarcados, Nuvem/Cibersegurança e Transição Energética. |
-| **2. Chance de Aprovação** | **25%** | Elegibilidade direta de ICTs/associações sem fins lucrativos, histórico e foco regional (Ceará/Nordeste). |
-| **3. Atratividade Financeira** | **20%** | Volume de recursos não reembolsáveis (subvenção/bolsas) versus exigência de contrapartida. |
-| **4. Viabilidade Operacional** | **15%** | Facilidade administrativa e prazo hábil para articular parceiros (`Viabilidade = 10 − Complexidade`). |
+## Outras funcionalidades e casos de uso
 
-> **Fórmula:** `Nota Final = (Aderência × 0,40) + (Chance × 0,25) + (Financeiro × 0,20) + (Viabilidade × 0,15)`
+| Na rotina de prospecção | Minha contribuição |
+| --- | --- |
+| Identificar novas oportunidades | Automatizei a coleta em páginas públicas, organizei os campos de cada edital e tratei registros repetidos. |
+| Conferir um prazo antes de avaliar um edital | Implementei o tratamento de datas e a indicação de prazos encerrados. Mantive o acesso à publicação original para conferência. |
+| Comparar oportunidades | Desenvolvi um comparador que exibe os editais selecionados lado a lado. |
+| Retomar uma pesquisa | Organizei o histórico e implementei filtros e favoritos para a equipe reencontrar os editais de interesse. |
+| Preparar uma discussão com a equipe | Implementei a exportação de dados em CSV e a geração de um resumo semanal. |
 
-### Semáforo de Decisão
-- 🟢 **GO (≥ 8,1):** Alta aderência técnica e financeira — **priorizar submissão**.
-- 🟡 **AVALIAR (6,5 a 8,0):** Bom potencial, mas exige **articular empresa ou universidade parceira (ex.: UECE)**.
-- 🔴 **NO-GO (< 6,5) ou ENCERRADO:** Baixa aderência ou prazo de submissão já encerrado (mantido apenas para histórico).
+## Tecnologias que usei
 
----
+| Tecnologia | Aplicação no projeto |
+| --- | --- |
+| Python, Requests e Beautiful Soup | Coleta de páginas e extração de informações do HTML |
+| SQLite, JSON e CSV | Persistência do histórico, dados do painel e exportação para planilhas |
+| HTML, CSS e JavaScript | Interface de consulta e adaptação a diferentes tamanhos de tela |
+| JavaScript e recuperação de informação | Busca por similaridade textual e sugestões de editais relacionados |
+| Google Gemini (opcional) | Geração de respostas com base nos editais recuperados pela busca |
+| unittest, do Python | Testes automatizados de prazos, duplicidades e consistência dos registros |
 
-## 🏛️ 3. Portais Monitorados por Ciclo
+## O que aprimorei como desenvolvedor
 
-| Ciclo | Frequência | Principais Portais Auditados (~30 Fontes) |
-| :--- | :--- | :--- |
-| **Diário** | Todos os dias às 08h00 | **FINEP**, **Petrobras**, **ANP**, **MME**, **PNCP (Compras Públicas / CPSI)**, **Transferegov (Emendas)**, **FUNCAP (CE)**, **ETICE (CE)**, **CNPq**, **EMBRAPII**, **CAPES**, **Programa Mover (MDIC/FUNDEP)** e **PDI ANEEL (CELESC / CEMIG)** |
-| **Semanal** | Segundas-feiras | **Sebrae (Catalisa ICT)**, **SENAI (Plataforma Inovação)**, **ABDI**, **BNDES Funtec**, **Banco do Nordeste (FUNDECI)** e **Neoenergia (PERSEO)** |
-| **Quinzenal** | Dias 1 e 15 do mês | **MCTI** e **CONFAP** (Chamadas Internacionais) |
-| **Mensal** | Dia 1 de cada mês | **Horizon Europe (UE)**, **BID Lab**, **Fundação Telefônica Vivo (RSS Notícias)**, **Fundação Lemann**, **Itaú Social** e **Fundação Grupo Boticário** |
+**Busca textual e integração com IA.** Aprendi a separar duas tarefas que, para quem usa o assistente, parecem uma só. A primeira é encontrar editais relacionados à ideia. A segunda é explicar por que vale a pena consultá-los. Essa divisão me ajudou a avaliar a qualidade das sugestões sem confundir uma resposta bem escrita com uma boa seleção de documentos.
+
+**Análise de requisitos.** Aprendi a transformar uma necessidade da equipe em comportamentos que eu conseguia testar. Por exemplo, um edital encerrado precisava continuar disponível para consulta sem aparecer como uma oportunidade em aberto.
+
+**Tratamento de dados.** Trabalhar com páginas de formatos diferentes me fez prestar mais atenção à qualidade do que eu coletava. Passei a verificar se o título estava completo, se o link levava à publicação e se aquela oportunidade já existia no histórico.
+
+**Integração entre dados e interface.** Ao desenvolver tanto a coleta quanto o painel, pude acompanhar o caminho de um registro de ponta a ponta. Isso me ajudou a investigar se uma informação incorreta vinha da extração, do armazenamento ou da exibição na tela.
+
+**Testes e manutenção.** Uma das lições mais úteis foi perceber que uma exportação podia abrir normalmente e ainda assim estar incompleta. Escrevi testes para comparar os registros do banco, do painel e da planilha e identificar divergências antes de compartilhar os resultados.
 
 ---
 
-## 🗂️ 4. Arquitetura e Estrutura do Projeto
+Projeto institucional do **CAIS** · Desenvolvimento de software por **Jaime Abreu**
 
-```text
-radar-cais/
-├── README.md                       # Documentação oficial do projeto
-├── requirements.txt                # Dependências Python do motor de coleta
-├── agente_editais_cais.py          # Motor Back-End: coleta, qualificação, SQLite, CSV e API REST
-├── iniciar_painel.bat              # Atalho Windows (1 clique) para abrir o painel localmente
-├── servidor_local.ps1              # Servidor HTTP local leve e seguro (porta 8080)
-├── historico_editais.json          # Base principal deduplicada de editais auditados
-├── banco_editais_cais.db           # Banco relacional SQLite
-├── pipeline_oportunidades_cais.csv # Planilha pronta para Excel / Google Sheets
-├── frontend/                       # Painel Web Executivo (HTML5 + CSS3 + JS Vanilla, zero dependências)
-│   ├── index.html                  # Estrutura semântica do dashboard e modal de 3 abas
-│   ├── style.css                   # Design System Instituto CAIS (Desktop & Mobile)
-│   ├── app.js                      # Filtros, busca, favoritos, funil Kanban, .ICS e minuta 1-page
-│   └── historico_editais.json      # Espelho sincronizado para o GitHub Pages
-├── tests/                          # Suíte de testes automatizados (Quality Gate)
-│   └── test_radar_cais.py          # 15 testes: dados, fórmulas, conectores, segurança, DOM e mobile
-├── bitbucket-pipelines.yml         # Automação oficial no Bitbucket Pipelines (CAIS)
-└── .github/workflows/
-    └── monitor_editais.yml         # Automação de origem no GitHub Actions
-```
-
----
-
-## 💻 5. Como Rodar no seu Computador
-
-### Pré-requisitos
-- **Python 3.10+** instalado (ou Windows PowerShell para abrir apenas o painel visual).
-
-### Opção A — Abrir o painel no Windows com 2 cliques
-Dê duplo clique no arquivo **`iniciar_painel.bat`**. Ele sobe o servidor local e abre `http://localhost:8080` automaticamente.
-
-### Opção B — Via Terminal (Completa, com Motor de Varredura em Python)
-1. **Instale as dependências:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Inicie o servidor web integrado:**
-   ```bash
-   python agente_editais_cais.py --web
-   ```
-3. **Comandos úteis de coleta:**
-   ```bash
-   # Executar o ciclo automático do dia
-   python agente_editais_cais.py --ciclo auto
-
-   # Executar varredura completa em todas as ~30 fontes
-   python agente_editais_cais.py --ciclo todos
-
-   # Gerar prévia do Resumo Executivo Semanal sem enviar e-mail
-   python agente_editais_cais.py --resumo-semanal --dry-run
-
-   # Simular coleta sem gravar alterações no banco (dry-run)
-   python agente_editais_cais.py --dry-run
-   ```
-
-> **Variáveis de Ambiente Opcionais (`.env`):** Veja o arquivo [`.env.example`](.env.example) caso deseje configurar chave da API Gemini (`GEMINI_API_KEY`) para enriquecimento textual via LLM ou alertas por e-mail/webhook. Sem chave configurada, o sistema utiliza seu classificador heurístico determinístico local.
-
----
-
-## 🛡️ 6. Testes Automatizados (Quality Gate)
-
-A suíte [`tests/test_radar_cais.py`](tests/test_radar_cais.py) funciona como uma **trava de segurança**: ela roda tanto localmente quanto **todos os dias no GitHub Actions** antes de publicar qualquer atualização no site. Se algum portal governamental mudar de layout e gerar dados inválidos, o teste barra a publicação para proteger o painel online.
-
-Para rodar os testes manualmente:
-```bash
-python -m unittest discover -s tests -v
-```
-
-### O que é verificado automaticamente:
-1. **Sincronia de Dados:** `historico_editais.json`, `frontend/historico_editais.json`, `banco_editais_cais.db` e `pipeline_oportunidades_cais.csv` precisam ter exatamente os mesmos registros, sem títulos ou links duplicados.
-2. **Auditoria Factual:** Todos os links devem ser URLs oficiais válidas (`http/https`), sem ruídos de menus ou valores truncados.
-3. **Fórmula Matemática e Prazos:** Recalcula o score ponderado de todos os editais e garante que nenhum edital com prazo encerrado receba status `GO` ou `AVALIAR`.
-4. **Segurança:** Testa a blindagem contra *CSV Formula Injection* no Excel e *Path Traversal* no servidor local.
-5. **Integridade do Front-End & Mobile:** Confere todos os seletores entre `index.html`, `app.js` e `style.css`, incluindo as regras de responsividade para celular.
-6. **Conectores Offline, Notificações & Resumo Semanal:** Testa fixtures HTML/JSON de conectores, modal de novidades, RSS da Fundação Telefônica Vivo e geração do Resumo Executivo Semanal (`test_14` e `test_15`).
+Este registro apresenta minha experiência no projeto. Neste README, descrevo as funcionalidades e os aprendizados sem detalhar fontes específicas ou critérios internos de avaliação.
